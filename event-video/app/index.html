@@ -27,7 +27,7 @@ background:linear-gradient(90deg,#ff5e62,#ff9f1c);box-shadow:0 8px 20px rgba(255
  <input id="k" autocomplete="off" spellcheck="false" placeholder="EV-XXXX-XXXX-XXXX" required>
  <button class="btn" id="b">도우미 열기</button>
  <div class="msg" id="m"></div>
- <div class="hint">· 도우미 인증번호(<b>EV-</b>로 시작) 또는 무비프로 정식 인증번호(<b>TRP-</b>로 시작)를 넣으세요.<br>· 인증번호 1개는 컴퓨터 1대에서만 쓸 수 있어요.<br>· 한 번 넣으면 이 컴퓨터에서는 다음부터 저절로 열려요.<br>· 크롬에서 쓰는 것을 권해요.</div>
+ <div class="hint">· 도우미 인증번호(<b>EV-</b>로 시작) 또는 무비프로 정식 인증번호(<b>TRP-</b>로 시작)를 넣으세요.<br>· 인증번호 1개는 컴퓨터 1대와 휴대폰 1대에서 쓸 수 있어요.<br>· 한 번 넣으면 이 컴퓨터에서는 다음부터 저절로 열려요.<br>· 크롬에서 쓰는 것을 권해요.</div>
  <p class="or">아직 인증번호가 없으세요?</p>
  <a class="btn buy" href="/event-video/">행사영상 도우미 알아보기 · 9,900원</a>
 </form></div>
@@ -35,12 +35,13 @@ background:linear-gradient(90deg,#ff5e62,#ff9f1c);box-shadow:0 8px 20px rgba(255
 const API='https://script.google.com/macros/s/AKfycbwJNvNFB35JbCFyDPEQKDd4QuT5ZBNkR7l476AencWxz9ATOpAqYj05V3dJb6uncaLP/exec';
 const $=id=>document.getElementById(id);
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null}}
+const KIND=((navigator.userAgentData&&navigator.userAgentData.mobile)||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))?'m':'p';
 let dev=ls('ev_dev');if(!dev||dev.length<16){const a=new Uint8Array(16);crypto.getRandomValues(a);dev=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');ls('ev_dev',dev);}
 function busy(on){$('load').style.display=on?'block':'none';$('f').style.display=on?'none':'block';}
 async function open_(key,auto){
   busy(true);$('m').textContent='';
   try{
-    const r=await fetch(API+'?ev=1&key='+encodeURIComponent(key)+'&dev='+dev,{cache:'no-store'});
+    const r=await fetch(API+'?ev=1&key='+encodeURIComponent(key)+'&dev='+dev+'&kind='+KIND,{cache:'no-store'});
     const j=await r.json();
     if(!j.ok){busy(false);if(auto)ls('ev_key',null);$('k').value=key;$('m').textContent=j.msg||'인증번호를 다시 확인해 주세요.';return;}
     ls('ev_key',j.key||key);
