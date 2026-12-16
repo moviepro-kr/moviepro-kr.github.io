@@ -1,49 +1,81 @@
 User-agent: *
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: Yeti
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: Applebot
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /moviepro-program/app/
+Disallow: /event-video/app/
 
 Sitemap: https://moviepro-kr.github.io/sitemap.xml

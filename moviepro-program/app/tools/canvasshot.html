@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 이어 붙여 영상 만들기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Black+Han+Sans&family=Gowun+Dodum&display=swap">
+<style>
+:root{--bg:#14161c;--panel:#1e2129;--card:#262a34;--ink:#eef0f5;--sub:#9aa1b2;--line:#353a47;--accent:#7c5cff;--hot:#ff8a3d;--ok:#3ccf91}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕",sans-serif;font-size:17px;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+header{padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{margin:0 8px 0 0;font-family:Jua,sans-serif;font-size:26px;color:#b8a6ff}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+button{padding:7px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.hot{background:var(--hot);border-color:var(--hot);color:#1a1000;font-weight:700}
+select,input[type=text]{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+.body{flex:1;display:flex;min-height:0}
+#board{flex:1;position:relative;overflow:auto;background:radial-gradient(circle,#2a2e3a 1.2px,transparent 1.2px);background-size:26px 26px}
+#inner{position:relative;width:3000px;height:2000px}
+svg#wires{position:absolute;inset:0;width:3000px;height:2000px;pointer-events:none}
+.node{position:absolute;width:230px;background:var(--card);border:2px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);user-select:none}
+.node.sel{border-color:var(--accent)}
+.node.linking{border-color:var(--hot)}
+.node .hd{padding:7px 10px;cursor:grab;display:flex;justify-content:space-between;align-items:center;background:#2e3340;border-radius:12px 12px 0 0;font-size:15px}
+.node .num{font-family:Jua,sans-serif;font-size:18px;color:#b8a6ff}
+.node .th{height:120px;background:#111 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px;text-align:center;padding:6px;cursor:pointer}
+.node .cap{padding:6px 10px;font-size:14px;min-height:22px;color:#dfe2ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .ft{display:flex;gap:4px;padding:0 8px 8px}
+.node .ft button{font-size:13px;padding:3px 8px;flex:1}
+.port{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);top:50%;transform:translateY(-50%)}
+.port.in{left:-9px}.port.out{right:-9px;background:var(--hot);cursor:crosshair}
+aside{width:340px;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:14px}
+aside h3{margin:4px 0 10px;font-size:18px}
+aside label{display:block;margin:10px 0 4px;color:var(--sub);font-size:14px}
+aside textarea,aside input[type=text],aside select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.hint{color:var(--sub);font-size:14px;line-height:1.5}
+.pv{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:30;flex-direction:column;gap:12px}
+.pv canvas{max-height:78vh;max-width:92vw;border-radius:10px;background:#000}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;border:1px solid var(--line)}
+.toast.show{opacity:1}
+.aibox{background:#232740;border:1px solid #3d3f6a;border-radius:12px;padding:10px;margin-bottom:12px}
+.row{display:flex;gap:6px;align-items:center}
+.cp{font-size:13px;padding:3px 9px}
+</style>
+<script>
+/* 무비 프로 8.15: 도구를 프로그램 안에서 쓰기 위한 연결 — 저장은 다운로드 폴더로, AI 단추는 숨김 */
+window.claude={use:async n=>n==='downloads'?{save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}}:null};
+</script>
+</head>
+<body>
+<header>
+  <h1>🎬 사진 이어 붙이기</h1>
+  <button id="add">➕ 장면 추가</button>
+  <button id="addMany">🖼 사진 여러 장 한꺼번에</button><input type="file" id="many" accept="image/*" multiple hidden>
+  <label>화면 <select id="ratio"><option value="v">세로 9:16</option><option value="h">가로 16:9</option></select></label>
+  <button id="music">🎵 배경 음악</button><input type="file" id="mus" accept="audio/*" hidden><span class="hint" id="mname"></span>
+  <span style="flex:1"></span>
+  <button id="play" class="main">▶ 미리 보기</button>
+  <button id="exp" class="hot">💾 영상으로 저장</button>
+</header>
+<div class="body">
+  <div id="board"><div id="inner"><svg id="wires"></svg></div></div>
+  <aside id="side"></aside>
+</div>
+<input type="file" id="one" accept="image/*" hidden>
+<div class="pv" id="pv"><canvas id="cv"></canvas><div class="row"><span id="pvt" class="hint"></span><button id="pvStop">■ 닫기</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const MOVES=[["in","천천히 다가가기"],["out","천천히 멀어지기"],["left","왼쪽으로 흐르기"],["right","오른쪽으로 흐르기"],["up","위로 올라가기"],["still","가만히"]];
+const FONTS=[["Jua","주아"],["Black Han Sans","검은고딕"],["Gowun Dodum","고운돋움"]];
+const $=s=>document.querySelector(s);
+let nodes=[],links={},sel=null,linkFrom=null,idc=1,music=null,sample=null,dl=null,canImg=false,stopFlag=false;
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove("show"),2400)}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function newNode(o={}){const n=Object.assign({id:"n"+idc++,x:60+nodes.length%5*280,y:80+Math.floor(nodes.length/5)*300,img:null,src:"",cap:"",desc:"",prompt:"",move:"in",dur:3,font:"Jua",color:"#ffffff",bg:"#2b2f3a"},o);
+ const last=order().slice(-1)[0];nodes.push(n);if(last&&!links[last.id])links[last.id]=n.id;draw();select(n);return n}
+// order: start from node with no incoming
+function order(){const inc=new Set(Object.values(links));let start=nodes.find(n=>!inc.has(n.id)&&links[n.id])||nodes.find(n=>!inc.has(n.id));const out=[],seen=new Set();let c=start;while(c&&!seen.has(c.id)){out.push(c);seen.add(c.id);c=nodes.find(n=>n.id===links[c.id])}nodes.forEach(n=>{if(!seen.has(n.id))out.push(n)});return out}
+function draw(){const inner=$("#inner");inner.querySelectorAll(".node").forEach(e=>e.remove());const ord=order();
+ nodes.forEach(n=>{const d=document.createElement("div");d.className="node"+(n===sel?" sel":"")+(n===linkFrom?" linking":"");d.style.left=n.x+"px";d.style.top=n.y+"px";d.id="nd-"+n.id;
+  d.innerHTML=`<div class="hd"><span class="num">장면 ${ord.indexOf(n)+1}</span><span class="hint">${n.dur}초</span></div><div class="th" style="${n.src?`background-image:url(${n.src})`:`background:${n.bg}`}">${n.src?"":esc(n.desc||"사진 넣기 (누르세요)")}</div><div class="cap">${esc(n.cap)||'<span class="hint">자막 없음</span>'}</div><div class="ft"><button data-a="img">사진</button><button data-a="dup">복사</button><button data-a="del">지우기</button></div><span class="port in"></span><span class="port out" title="눌러서 다음 장면과 잇기"></span>`;
+  d.onpointerdown=ev=>{if(ev.target.closest("button,.port"))return;if(linkFrom&&linkFrom!==n){links[linkFrom.id]=n.id;Object.keys(links).forEach(k=>{if(k!==linkFrom.id&&links[k]===n.id)delete links[k]});linkFrom=null;draw();toast("이었습니다");return}select(n);if(ev.target.closest(".hd")){const sx=ev.clientX-n.x,sy=ev.clientY-n.y;const mv=e=>{n.x=Math.max(0,e.clientX-sx);n.y=Math.max(0,e.clientY-sy);d.style.left=n.x+"px";d.style.top=n.y+"px";wires()};const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up)};addEventListener("pointermove",mv);addEventListener("pointerup",up)}};
+  d.querySelector(".th").onclick=()=>pickImg(n);
+  d.querySelector(".port.out").onclick=()=>{linkFrom=linkFrom===n?null:n;draw();if(linkFrom)toast("이제 다음에 올 장면을 누르세요")};
+  d.querySelector(".port.in").onclick=()=>{Object.keys(links).forEach(k=>{if(links[k]===n.id)delete links[k]});draw()};
+  d.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==="img")pickImg(n);if(a==="dup"){const c=newNode({...n,id:undefined,x:n.x+30,y:n.y+30});c.img=n.img}if(a==="del"){nodes=nodes.filter(x=>x!==n);const nx=links[n.id];Object.keys(links).forEach(k=>{if(links[k]===n.id){if(nx)links[k]=nx;else delete links[k]}});delete links[n.id];if(sel===n)sel=null;draw();side()}});
+  inner.appendChild(d)});wires()}
+function wires(){let s="";for(const[a,b]of Object.entries(links)){const A=nodes.find(n=>n.id===a),B=nodes.find(n=>n.id===b);if(!A||!B)continue;const ea=$("#nd-"+a),h=ea?ea.offsetHeight/2:110;const x1=A.x+230,y1=A.y+h,x2=B.x,y2=B.y+h,dx=Math.max(60,Math.abs(x2-x1)/2);s+=`<path d="M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}" stroke="#ff8a3d" stroke-width="3.5" fill="none" opacity=".85"/><circle cx="${x2}" cy="${y2}" r="5" fill="#ff8a3d"/>`}$("#wires").innerHTML=s}
+let pickFor=null;function pickImg(n){pickFor=n;$("#one").click()}
+function loadImg(f){return new Promise(r=>{const src=URL.createObjectURL(f),im=new Image();im.onload=()=>r({im,src,f});im.src=src})}
+$("#one").onchange=async e=>{const f=e.target.files[0];if(!f||!pickFor)return;const{im,src}=await loadImg(f);pickFor.img=im;pickFor.src=src;pickFor.file=f;e.target.value="";draw();if(sel===pickFor)side()};
+$("#many").onchange=async e=>{const fs=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,"ko",{numeric:true}));for(const f of fs){const{im,src}=await loadImg(f);newNode({img:im,src,file:f})}e.target.value="";toast(fs.length+"장을 순서대로 넣었습니다")};
+$("#add").onclick=()=>newNode();$("#addMany").onclick=()=>$("#many").click();
+$("#music").onclick=()=>$("#mus").click();$("#mus").onchange=e=>{const f=e.target.files[0];if(!f)return;music=URL.createObjectURL(f);$("#mname").textContent=f.name};
+function select(n){sel=n;document.querySelectorAll(".node").forEach(e=>e.classList.toggle("sel",e.id==="nd-"+(n&&n.id)));side()}
+function side(){const S=$("#side");const ai=`<div class="aibox"><b>🤖 AI 감독에게 맡기기</b><p class="hint" style="margin:4px 0 6px">영상 아이디어 한 줄을 쓰면 장면들을 짜서 판 위에 놓아 줍니다. 장면마다 그림을 만들 주문 글도 써 줍니다.</p><textarea id="idea" rows="2" placeholder="예: 고양이가 분식집 사장님이 되는 이야기, 6장면"></textarea><button class="main" id="director" style="margin-top:6px;width:100%">장면 짜 줘</button></div>`;
+ if(!sel){S.innerHTML=ai+`<h3>쓰는 법</h3><p class="hint">1. 「장면 추가」나 「사진 여러 장」으로 장면 카드를 만듭니다.<br>2. 카드 위쪽 띠를 잡고 끌어서 자리를 옮깁니다.<br>3. 카드 오른쪽 <span style="color:var(--hot)">주황 점</span>을 누르고 다음 카드를 누르면 이어집니다. (왼쪽 보라 점을 누르면 연결이 끊어집니다)<br>4. 카드를 누르면 여기서 자막·움직임·길이를 정합니다.<br>5. 「미리 보기」로 보고 「영상으로 저장」.</p>`;bindAI();return}
+ const n=sel;S.innerHTML=ai+`<h3>장면 ${order().indexOf(n)+1} 꾸미기</h3>
+ <label>자막 (화면 아래 글자)</label><textarea id="s_cap" rows="2">${esc(n.cap)}</textarea>
+ <div class="row" style="margin-top:6px">${canImg&&n.file?'<button id="s_look" class="cp">🤖 사진 보고 자막 지어 줘</button>':""}</div>
+ <label>카메라 움직임</label><select id="s_move">${MOVES.map(([k,v])=>`<option value="${k}"${k===n.move?" selected":""}>${v}</option>`).join("")}</select>
+ <label>길이: <b id="s_dv">${n.dur}</b>초</label><input type="range" id="s_dur" min="1" max="10" step="0.5" value="${n.dur}" style="width:100%">
+ <label>자막 글씨체 / 색</label><div class="row"><select id="s_font">${FONTS.map(([k,v])=>`<option value="${k}"${k===n.font?" selected":""}>${v}</option>`).join("")}</select><input type="color" id="s_color" value="${n.color}"></div>
+ <label>사진 없을 때 바탕색</label><input type="color" id="s_bg" value="${n.bg}">
+ ${n.desc?`<label>장면 설명 (AI 감독)</label><p class="hint" style="margin:0">${esc(n.desc)}</p>`:""}
+ <label>그림 주문 글 (그림 AI에 붙여 넣기용)</label><textarea id="s_pr" rows="3">${esc(n.prompt)}</textarea><button class="cp" id="s_cp" style="margin-top:4px">📋 주문 글 복사</button>
+ 
+ <button id="s_one" style="width:100%;margin-top:6px">▶ 이 장면만 미리 보기</button>`;
+ const on=(id,k,f=v=>v,re)=>{const e=$("#"+id);e.oninput=()=>{n[k]=f(e.value);if(id==="s_dur")$("#s_dv").textContent=n.dur;draw()}};
+ on("s_cap","cap");on("s_move","move");on("s_dur","dur",Number);on("s_font","font");on("s_color","color");on("s_bg","bg");on("s_pr","prompt");
+ $("#s_cp").onclick=async()=>{try{await navigator.clipboard.writeText(n.prompt);toast("복사했습니다")}catch(e){toast("복사하지 못했습니다")}};
+ $("#s_one").onclick=()=>preview([n]);
+ const lk=$("#s_look");if(lk)lk.onclick=async()=>{lk.disabled=true;lk.textContent="보는 중…";try{const r=await sample("이 사진을 보고 쇼츠 영상 자막을 한국어로 한 줄(20자 안팎) 지어 주세요. 재미있고 따뜻하게. 자막 글만 쓰세요. 따옴표 없이.",{images:[n.file]});n.cap=r.text.trim().replace(/^["'「]|["'」]$/g,"");side();draw()}catch(e){toast("사진을 읽지 못했습니다");lk.disabled=false;lk.textContent="🤖 사진 보고 자막 지어 줘"}};
+ bindAI()}
+function bindAI(){const b=$("#director");if(!sample){const bx=b.closest(".aibox");if(bx)bx.style.display="none";return}
+ b.onclick=async()=>{const idea=$("#idea").value.trim();if(!idea){$("#idea").focus();return}b.disabled=true;b.textContent="장면 짜는 중… (30초쯤)";
+  try{const v=await sample.json(`당신은 쇼츠 영상 감독입니다. 아래 아이디어로 장면 목록을 짜세요.\n아이디어: ${idea}\n화면: ${$("#ratio").value==="v"?"세로 9:16":"가로 16:9"}\n\n규칙: 장면 4~8개(아이디어에 개수가 있으면 따름). 각 장면은 다음 값을 가진 JSON 배열로만 답하세요:\n[{"desc":"장면 설명(한국어, 쉬운 말, 30자 안팎)","cap":"화면 자막(한국어, 20자 안팎, 첫 장면은 궁금하게)","prompt":"그림 AI용 영어 주문 글(인물·장소·분위기·조명·화면 비율 포함, 한 문장)","move":"in|out|left|right|up|still 중 하나","dur":숫자(2~5)}]\n남의 캐릭터·연예인·상표는 쓰지 마세요.`);
+   const arr=Array.isArray(v)?v:(v.scenes||[]);if(!arr.length)throw 0;const baseY=nodes.length?Math.max(...nodes.map(n=>n.y))+320:80;let prev=order().slice(-1)[0];
+   arr.forEach((s,i)=>{const n={id:"n"+idc++,x:60+i%5*280,y:baseY+Math.floor(i/5)*300,img:null,src:"",cap:String(s.cap||""),desc:String(s.desc||""),prompt:String(s.prompt||""),move:MOVES.some(m=>m[0]===s.move)?s.move:"in",dur:Math.min(6,Math.max(1.5,+s.dur||3)),font:"Jua",color:"#ffffff",bg:["#2b2f3a","#3a2b2f","#2b3a33","#2f2b3a"][i%4]};nodes.push(n);if(prev)links[prev.id]=n.id;prev=n});
+   sel=null;draw();side();$("#board").scrollTo({top:baseY-40,behavior:"smooth"});toast(arr.length+"장면을 짰습니다. 장면마다 사진을 넣어 주세요")}
+  catch(e){toast(e&&e.code==="rate_limited"?"잠시 뒤 다시 눌러 주세요":"장면을 짜지 못했습니다");b.disabled=false;b.textContent="장면 짜 줘"}}}
+// render
+const cv=$("#cv"),cx=cv.getContext("2d");
+function dims(){return $("#ratio").value==="v"?[1080,1920]:[1920,1080]}
+function drawShot(n,p,alpha){const[W,H]=dims();cx.save();cx.globalAlpha=alpha;
+ if(n.img){const im=n.img;const base=Math.max(W/im.width,H/im.height);let z=1.12,ox=0,oy=0;const e=p;
+  switch(n.move){case"in":z=1.0+0.15*e;break;case"out":z=1.15-0.15*e;break;case"left":ox=(0.5-e)*0.1;break;case"right":ox=(e-0.5)*0.1;break;case"up":oy=(0.5-e)*0.1;break;case"still":z=1.04}
+  // blurred background for non-fitting photos
+  const fit=Math.min(W/im.width,H/im.height);const cover=Math.abs(im.width/im.height-W/H)<0.25;
+  if(!cover){cx.filter="blur(30px) brightness(.7)";const bw=im.width*base*1.1,bh=im.height*base*1.1;cx.drawImage(im,(W-bw)/2,(H-bh)/2,bw,bh);cx.filter="none";const s=fit*z;const w=im.width*s,h=im.height*s;cx.drawImage(im,(W-w)/2+ox*W,(H-h)/2+oy*H,w,h)}
+  else{const s=base*z;const w=im.width*s,h=im.height*s;cx.drawImage(im,(W-w)/2+ox*W,(H-h)/2+oy*H,w,h)}}
+ else{cx.fillStyle=n.bg;cx.fillRect(0,0,W,H);if(n.desc){cx.fillStyle="rgba(255,255,255,.35)";cx.font=`${W*0.04}px "Gowun Dodum"`;cx.textAlign="center";cx.fillText("("+n.desc+")",W/2,H*0.45)}}
+ if(n.cap){const fs=W*(W<H?0.072:0.05);cx.font=`${fs}px "${n.font}"`;cx.textAlign="center";cx.textBaseline="middle";const lines=wrap(n.cap,W*0.86);const y0=H*(W<H?0.78:0.84)-(lines.length-1)*fs*0.6;
+  lines.forEach((l,i)=>{const y=y0+i*fs*1.2;cx.lineJoin="round";cx.lineWidth=fs*0.18;cx.strokeStyle="rgba(0,0,0,.85)";cx.strokeText(l,W/2,y);cx.fillStyle=n.color;cx.fillText(l,W/2,y)})}
+ cx.restore()}
+function wrap(t,max){const out=[];for(const para of t.split("\n")){let line="";for(const ch of para){if(cx.measureText(line+ch).width>max&&line){out.push(line);line=ch}else line+=ch}out.push(line)}return out}
+const XF=0.5;
+function frameAt(list,t){const[W,H]=dims();cx.fillStyle="#000";cx.fillRect(0,0,W,H);let acc=0;for(let i=0;i<list.length;i++){const n=list[i],s=acc,e=acc+n.dur;if(t>=s&&t<e+(i<list.length-1?XF:0)){const p=Math.min(1,(t-s)/(n.dur+XF));drawShot(n,p,1);const nx=list[i+1];if(nx&&t>e-XF){const q=(t-(e-XF))/XF;drawShot(nx,Math.max(0,(t-e+XF)/(nx.dur+XF))*0.2,Math.min(1,q))}return}acc=e}}
+function total(list){return list.reduce((a,n)=>a+n.dur,0)}
+function preview(list,rec){return new Promise(res=>{const[W,H]=dims();cv.width=W;cv.height=H;$("#pv").style.display="flex";stopFlag=false;const T=total(list);let au=null;
+ if(music&&!rec){au=new Audio(music);au.play().catch(()=>{})}
+ const t0=performance.now();const step=()=>{const t=(performance.now()-t0)/1000;if(stopFlag||t>=T){if(au)au.pause();frameAt(list,Math.min(t,T-0.01));res(!stopFlag);return}frameAt(list,t);$("#pvt").textContent=`${t.toFixed(1)} / ${T.toFixed(1)}초`;requestAnimationFrame(step)};requestAnimationFrame(step)})}
+$("#pvStop").onclick=()=>{stopFlag=true;$("#pv").style.display="none"};
+$("#play").onclick=()=>{const l=order();if(!l.length){toast("먼저 장면을 넣어 주세요");return}preview(l)};
+$("#exp").onclick=async()=>{const l=order();if(!l.length){toast("먼저 장면을 넣어 주세요");return}if(!dl){toast("이 화면에서는 저장할 수 없습니다");return}if(!window.MediaRecorder){toast("크롬에서 열어 주세요");return}
+ const[W,H]=dims();cv.width=W;cv.height=H;frameAt(l,0);const tracks=[...cv.captureStream(30).getVideoTracks()];let au=null,ac=null;
+ if(music){try{ac=new AudioContext();au=new Audio(music);const src=ac.createMediaElementSource(au),dst=ac.createMediaStreamDestination();src.connect(dst);src.connect(ac.destination);tracks.push(...dst.stream.getAudioTracks())}catch(e){}}
+ const mime=["video/mp4;codecs=avc1","video/webm;codecs=vp9,opus","video/webm"].find(m=>MediaRecorder.isTypeSupported(m))||"video/webm";const rec=new MediaRecorder(new MediaStream(tracks),{mimeType:mime,videoBitsPerSecond:8e6});const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ rec.onstop=async()=>{$("#pv").style.display="none";if(au)au.pause();if(stopped){toast("저장을 멈췄습니다");return}const blob=new Blob(ch,{type:mime});try{await dl.save({filename:"캔버스샷."+(mime.includes("mp4")?"mp4":"webm"),data:blob});toast("저장했습니다")}catch(e){toast(e&&e.code==="declined"?"저장을 취소했습니다":"저장하지 못했습니다")}};
+ let stopped=false;toast("녹화 중… 끝까지 재생되면 저장 창이 뜹니다");rec.start();if(au){au.currentTime=0;au.play().catch(()=>{})}const ok=await preview(l,true);stopped=!ok;setTimeout(()=>rec.stop(),150)};
+$("#ratio").onchange=()=>{};
+(async()=>{try{sample=await window.claude?.use?.("sample")}catch(e){}try{dl=await window.claude?.use?.("downloads")}catch(e){}try{canImg=!!(sample&&(await sample.limits()).images)}catch(e){}if(!dl)$("#exp").style.display="none";side()})();
+// starter
+newNode({cap:"여기를 눌러 자막을 바꾸세요",desc:"첫 장면",bg:"#3b2f5c"});newNode({cap:"두 번째 장면",desc:"두 번째 장면",bg:"#2f4a5c",move:"left"});newNode({cap:"끝! 구독 부탁드려요",desc:"마지막 장면",bg:"#5c3b2f",move:"out"});select(null);
+</script>
+</body>
+</html>

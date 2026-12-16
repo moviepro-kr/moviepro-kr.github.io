@@ -1,0 +1,54 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무비프로 웹판 열기 | 무비프로</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:18px/1.6 'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#1d1d1f;
+background:linear-gradient(135deg,#ff9f1c 0%,#ff5e62 45%,#7b2ff7 100%);display:flex;align-items:center;justify-content:center;padding:24px}
+.box{width:100%;max-width:560px;background:#fff;border-radius:28px;box-shadow:0 30px 80px rgba(40,0,80,.35);overflow:hidden}
+.top{background:#1d1033;color:#fff;padding:28px 30px 24px;position:relative}
+.top small{display:inline-block;background:#ffb703;color:#1d1033;font-weight:800;border-radius:99px;padding:3px 12px;font-size:14px}
+.top h1{margin:10px 70px 4px 0;font-size:34px;line-height:1.2;letter-spacing:-1px}.top p{margin:0;opacity:.8;font-size:16px}
+.top .film{position:absolute;right:24px;top:22px;font-size:56px}
+.in{padding:26px 30px 30px}label{font-weight:800;display:block;margin-bottom:8px}
+input{width:100%;font-size:24px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:14px 16px;border:3px solid #ffd6a5;border-radius:14px;outline:none}
+input:focus{border-color:#ff5e62}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:16px;padding:17px;margin-top:14px;font-size:22px;font-weight:800;cursor:pointer;text-decoration:none;color:#fff;
+background:linear-gradient(90deg,#ff5e62,#ff9f1c);box-shadow:0 8px 20px rgba(255,94,98,.35)}
+.btn:disabled{opacity:.6;cursor:wait}.btn.buy{background:#1d1033;box-shadow:none;font-size:19px}
+.msg{min-height:28px;margin-top:12px;font-weight:800;color:#d62839}
+.hint{font-size:15px;color:#555;background:#f6f3ff;border-radius:14px;padding:12px 16px;margin-top:16px}
+.hint b{color:#7b2ff7}.or{text-align:center;color:#999;font-size:15px;margin:18px 0 0}
+.load{display:none;text-align:center;padding:40px 20px}.load .sp{width:54px;height:54px;border:6px solid #ffe0c2;border-top-color:#ff5e62;border-radius:50%;margin:0 auto 14px;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+</style></head><body>
+<div class="box"><div class="top"><span class="film">🎬</span><small>무비프로 정품</small><h1>무비프로 8.46 웹판</h1><p>설치 없이 크롬에서 바로 쓰는 AI 영상 제작 프로그램</p></div>
+<div class="load" id="load"><div class="sp"></div><b>무비프로를 여는 중이에요…</b><br><span style="font-size:15px;color:#777">잠시만 기다려 주세요 (10초쯤)</span></div>
+<form class="in" id="f">
+ <label for="k">인증번호</label>
+ <input id="k" autocomplete="off" spellcheck="false" placeholder="TRP-XXXX-XXXX-XXXX-XXXX" required>
+ <button class="btn" id="b">무비프로 열기</button>
+ <div class="msg" id="m"></div>
+ <div class="hint">· 무비프로 정식 인증번호(<b>TRP-</b>로 시작)를 넣으세요. 번호 1개로 브라우저 3곳까지 쓸 수 있어요.<br>· 한 번 넣으면 이 컴퓨터에서는 다음부터 저절로 열려요.<br>· 크롬에서 쓰세요. 만든 작업은 이 브라우저 안에 저장돼요.<br>· ElevenLabs·FLUX 엔진, 화면 녹화는 설치판(PC 프로그램)에서만 돼요.</div>
+ <p class="or">아직 인증번호가 없으세요?</p>
+ <a class="btn buy" href="/buy/">무비프로 인증번호 사기 · 19,000원</a>
+</form></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbwJNvNFB35JbCFyDPEQKDd4QuT5ZBNkR7l476AencWxz9ATOpAqYj05V3dJb6uncaLP/exec';
+const $=id=>document.getElementById(id);
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null}}
+let dev=ls('ev_dev');if(!dev||dev.length<16){const a=new Uint8Array(16);crypto.getRandomValues(a);dev=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');ls('ev_dev',dev);}
+function busy(on){$('load').style.display=on?'block':'none';$('f').style.display=on?'none':'block';}
+async function open_(key,auto){
+  busy(true);$('m').textContent='';
+  try{
+    const r=await fetch(API+'?mp=1&key='+encodeURIComponent(key)+'&dev='+dev,{cache:'no-store'});
+    const j=await r.json();
+    if(!j.ok){busy(false);if(auto)ls('mp_key',null);$('k').value=key;$('m').textContent=j.msg||'인증번호를 다시 확인해 주세요.';return;}
+    ls('mp_key',j.key||key);
+    document.open();document.write(j.html);document.close();
+  }catch(e){busy(false);$('k').value=key;$('m').textContent='인터넷 연결을 확인하고 다시 눌러 주세요.';}
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();const k=$('k').value.trim();if(k)open_(k,false);});
+const h=location.hash.match(/k=([^&]+)/);
+if(h){history.replaceState(null,'',location.pathname);open_(decodeURIComponent(h[1]),false);}
+else if(ls('mp_key'))open_(ls('mp_key'),true);
+</script></body></html>
