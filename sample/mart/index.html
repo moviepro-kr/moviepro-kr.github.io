@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>싱싱한가득마트 | 견본 홈페이지 (무비프로 제작)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="무비프로가 만든 대형 마트 홈페이지 견본입니다. 가상 가게이며 가격과 정보는 예시입니다.">
+<meta property="og:title" content="싱싱한가득마트 | 마트 홈페이지 견본"><meta property="og:image" content="https://images.unsplash.com/photo-1587393855524-087f83d95bc9?w=1200&q=80&auto=format&fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+:root{--g:#0f9d58;--gd:#0b7a44;--r:#e8344e;--ink:#1a1d1f;--mut:#6b7178;--bg:#f6f7f4;--y:#ffd43b}
+*{box-sizing:border-box;min-width:0}body{margin:0;font-family:"Noto Sans KR",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.hs,.t1,.bg b,h2,.logo{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+.demo{background:#1a1d1f;color:#ffe28a;text-align:center;font-size:13.5px;padding:6px 10px}
+.demo a{color:#fff;text-decoration:underline}
+.top{background:linear-gradient(90deg,#e8344e,#ff7a2f);color:#fff;font-weight:900;text-align:center;padding:10px;font-size:clamp(14px,1.8vw,18px)}
+.top em{font-style:normal;color:var(--y)}
+header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;gap:22px;padding:14px 20px}
+.logo{font-size:30px;color:var(--g);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:40px;height:40px;border-radius:12px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal;font-size:22px}
+.logo span{color:var(--r)}
+.srch{flex:1;display:flex;border:3px solid var(--g);border-radius:999px;overflow:hidden;max-width:520px}
+.srch input{flex:1;border:0;padding:11px 18px;font:inherit;font-size:16px;outline:0}
+.srch button{border:0;background:var(--g);color:#fff;font-weight:900;padding:0 22px;font-size:16px}
+.hq{margin-left:auto;display:flex;gap:16px;font-weight:700;font-size:15px;white-space:nowrap}
+.hq b{color:var(--r)}
+nav{border-top:1px solid #f0f0f0}nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:13px 16px;font-weight:700;font-size:16.5px;border-bottom:3px solid transparent}
+nav a:first-child{color:var(--r);border-color:var(--r)}nav a:hover{color:var(--g)}
+.slider{position:relative}.sl{display:none}.sl.on{display:block;animation:f .5s}@keyframes f{from{opacity:.3}to{opacity:1}}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;min-height:470px;padding-top:28px;padding-bottom:46px}
+.tg{display:inline-block;color:#fff;font-weight:900;padding:6px 16px;border-radius:999px;font-size:16px}
+.t1{font-size:clamp(34px,4.6vw,58px);margin:16px 0 4px;line-height:1.1}
+.bg{display:flex;align-items:flex-end;gap:10px}.bg b{font-size:clamp(76px,10vw,140px);line-height:.95;letter-spacing:-.03em}
+.bg i{font-style:normal;font-weight:900;font-size:34px;margin-bottom:14px}
+.off{color:#fff;border-radius:50%;width:96px;height:96px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:22px;line-height:1.1;margin:0 0 18px 10px;transform:rotate(-10deg);box-shadow:0 10px 24px #0003}
+.was{color:#555;font-size:18px;margin:10px 0 20px}
+.cta{display:inline-block;background:var(--ink);color:#fff;font-weight:900;padding:15px 28px;border-radius:14px;font-size:18px}
+.si{border-radius:28px;overflow:hidden;box-shadow:0 26px 50px #0003;aspect-ratio:4/3.1;border:8px solid #fff;transform:rotate(1.5deg)}
+.si img{width:100%;height:100%;object-fit:cover}
+.dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;background:#fffc;border-radius:999px;padding:6px 10px}
+.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:#bbb}.dots button.on{width:30px;border-radius:6px;background:var(--r)}
+.perk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:-26px auto 0;position:relative;z-index:3}
+.perk div{background:#fff;border-radius:16px;box-shadow:0 10px 26px #0002;padding:16px;display:flex;gap:12px;align-items:center;font-size:14.5px;color:var(--mut)}
+.perk b{display:block;color:var(--ink);font-size:17px}.perk i{font-style:normal;font-size:28px}
+section{padding:54px 0}h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 6px}h2 em{font-style:normal;color:var(--r)}
+.sub{color:var(--mut);margin:0 0 24px;font-size:17px}
+.cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;text-align:center;font-weight:700}
+.cat span{display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;margin-bottom:8px;border:4px solid #fff;box-shadow:0 6px 16px #0002}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.cat:hover img{transform:scale(1.08)}
+#flyer{background:linear-gradient(180deg,#fff8e1,#fff)}
+.fh{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fh .dd{background:var(--r);color:#fff;font-weight:900;border-radius:12px;padding:10px 16px}
+.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.it{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px #0001;padding-bottom:14px;display:flex;flex-direction:column}
+.it .ph{position:relative;aspect-ratio:1;overflow:hidden}.it .ph img{width:100%;height:100%;object-fit:cover}
+.pc{position:absolute;left:10px;top:10px;background:var(--r);color:#fff;font-weight:900;border-radius:10px;padding:4px 10px;font-size:17px}
+.lb{position:absolute;right:10px;top:10px;background:var(--y);color:#3d2c00;font-weight:900;border-radius:10px;padding:4px 10px;font-size:13.5px}
+.nm{margin:12px 14px 2px;font-weight:700;font-size:16.5px}
+.pr{margin:0 14px 10px;display:flex;align-items:baseline;gap:8px}.pr s{color:#999;font-size:14px}
+.pr b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:28px;color:var(--r)}.pr small{font-size:16px}
+.add{margin:auto 14px 0;border:2px solid var(--g);background:#fff;color:var(--g);font-weight:900;border-radius:12px;padding:9px;font-size:15.5px;cursor:pointer}
+.add:hover,.add.ok{background:var(--g);color:#fff}
+.dlv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:linear-gradient(120deg,#0f9d58,#12b886);color:#fff}
+.dlv .tx{padding:40px}.dlv h2{color:#fff}.dlv h2 em{color:var(--y)}.dlv ul{padding-left:20px;font-size:17.5px;line-height:1.9}
+.dlv img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.dlv .cta{background:var(--y);color:#2b2100}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.info div{background:var(--bg);border-radius:20px;padding:24px}.info h3{margin:0 0 8px;font-size:20px}.info p{margin:4px 0;color:#444}
+footer{background:#1a1d1f;color:#aaa;padding:30px 0 90px;font-size:14px}footer b{color:#fff}footer a{color:#ffe28a}
+.bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px;background:#1a1d1ff0}
+.bar a{flex:1;text-align:center;padding:12px;border-radius:12px;font-weight:900;color:#fff;background:var(--g)}.bar a.k{background:#fee500;color:#191600}
+@media(max-width:900px){.hq,.srch{display:none}.sw{grid-template-columns:minmax(0,1fr);min-height:0;gap:18px}.si{order:-1;aspect-ratio:16/10}
+ .perk{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}.cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dlv,.info{grid-template-columns:minmax(0,1fr)}.bar{display:flex}.off{width:78px;height:78px;font-size:18px}}
+</style></head><body>
+<div class="demo">이 홈페이지는 <b>무비프로</b>가 만든 <b>견본</b>입니다. 가게 이름·가격·주소는 모두 예시입니다. <a href="https://moviepro-kr.github.io/homepage/">우리 가게 홈페이지 맡기기 ›</a></div>
+<div class="top">🎉 주말 특가 <em>최대 36% 할인</em> · 3만 원 이상 <em>무료 배달</em> · 오후 4시까지 주문하면 <em>오늘 도착</em></div>
+<header><div class="w hd"><a class="logo" href="#"><i>싱</i>싱싱한<span>가득</span>마트</a>
+<form class="srch" onsubmit="return false"><input placeholder="딸기, 한우, 고등어를 찾아보세요" aria-label="상품 찾기"><button>찾기</button></form>
+<div class="hq"><span>📞 <b>000-0000-0000</b></span><span>🕘 매일 9:00~23:00</span></div></div>
+<nav><div class="w"><a href="#flyer">이번 주 전단</a><a href="#cats">과일·채소</a><a href="#cats">정육·수산</a><a href="#cats">달걀·유제품</a><a href="#cats">빵·간식</a><a href="#delivery">배달 안내</a><a href="#store">매장 안내</a></div></nav></header>
+<div class="slider"><div class="sl on" style="background:linear-gradient(110deg,#ffe3ea,#fff4d6)"><div class="w sw">
+<div class="st"><span class="tg" style="background:#e8344e">주말 특가 · 금~일</span><p class="t1">새콤달콤 설향 딸기</p>
+<div class="bg"><b style="color:#e8344e">5,980</b><i>원</i><span class="off" style="background:#e8344e">33%<br>할인</span></div>
+<p class="was">정상가 <s>8,900원</s> · 500g 1팩 · 1인 3팩까지</p><a class="cta" href="#flyer">이번 주 전단 보기 ›</a></div>
+<div class="si"><img src="https://images.unsplash.com/photo-1587393855524-087f83d95bc9?w=1100&q=80&auto=format&fit=crop" alt="새콤달콤 설향 딸기"></div></div></div><div class="sl" style="background:linear-gradient(110deg,#ffe7dc,#ffeccf)"><div class="w sw">
+<div class="st"><span class="tg" style="background:#c4351b">정육 코너 특가</span><p class="t1">1등급 한우 등심 100g</p>
+<div class="bg"><b style="color:#c4351b">7,980</b><i>원</i><span class="off" style="background:#c4351b">30%<br>할인</span></div>
+<p class="was">정상가 <s>11,400원</s> · 매일 아침 들어오는 냉장육</p><a class="cta" href="#flyer">이번 주 전단 보기 ›</a></div>
+<div class="si"><img src="https://images.unsplash.com/photo-1772285466464-8ccda2c3be92?w=1100&q=80&auto=format&fit=crop" alt="1등급 한우 등심 100g" loading="lazy"></div></div></div><div class="sl" style="background:linear-gradient(110deg,#dff3ff,#e6fff4)"><div class="w sw">
+<div class="st"><span class="tg" style="background:#1468c7">수산 코너 오늘 입고</span><p class="t1">노르웨이 고등어 2손</p>
+<div class="bg"><b style="color:#1468c7">6,900</b><i>원</i><span class="off" style="background:#1468c7">29%<br>할인</span></div>
+<p class="was">정상가 <s>9,800원</s> · 손질 무료 · 얼음 포장</p><a class="cta" href="#flyer">이번 주 전단 보기 ›</a></div>
+<div class="si"><img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1100&q=80&auto=format&fit=crop" alt="노르웨이 고등어 2손" loading="lazy"></div></div></div><div class="dots"><button aria-label="1번 배너" class=on></button><button aria-label="2번 배너"></button><button aria-label="3번 배너"></button></div></div>
+<div class="w"><div class="perk">
+<div><i>🚚</i><p><b>3만 원 이상 무료 배달</b>오후 4시까지 주문 당일 도착</p></div>
+<div><i>🥬</i><p><b>매일 아침 산지 입고</b>과일·채소·정육·수산</p></div>
+<div><i>🅿️</i><p><b>무료 주차 2시간</b>3만 원 이상 구매 시</p></div>
+<div><i>💳</i><p><b>포인트 1% 적립</b>전화번호만 말씀하세요</p></div>
+</div></div>
+<section id="cats"><div class="w"><h2>코너별 <em>장보기</em></h2><p class="sub">오늘 들어온 신선한 상품을 코너별로 만나 보세요.</p><div class="cats"><a href="#flyer" class="cat"><span><img src="https://images.unsplash.com/photo-1725208961101-4c28375bdee7?w=300&q=80&auto=format&fit=crop" alt="과일" loading="lazy"></span>과일</a><a href="#flyer" class="cat"><span><img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?w=300&q=80&auto=format&fit=crop" alt="채소" loading="lazy"></span>채소</a><a href="#flyer" class="cat"><span><img src="https://images.unsplash.com/photo-1623047437095-27418540c288?w=300&q=80&auto=format&fit=crop" alt="정육" loading="lazy"></span>정육</a><a href="#flyer" class="cat"><span><img src="https://images.unsplash.com/photo-1772979919151-51fe768076c3?w=300&q=80&auto=format&fit=crop" alt="수산" loading="lazy"></span>수산</a><a href="#flyer" class="cat"><span><img src="https://images.unsplash.com/photo-1498654077810-12c21d4d6dc3?w=300&q=80&auto=format&fit=crop" alt="달걀·유제품" loading="lazy"></span>달걀·유제품</a><a href="#flyer" class="cat"><span><img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=300&q=80&auto=format&fit=crop" alt="빵·간식" loading="lazy"></span>빵·간식</a><a href="#flyer" class="cat"><span><img src="https://images.unsplash.com/photo-1686820740687-426a7b9b2043?w=300&q=80&auto=format&fit=crop" alt="쌀·잡곡" loading="lazy"></span>쌀·잡곡</a><a href="#flyer" class="cat"><span><img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&q=80&auto=format&fit=crop" alt="음료" loading="lazy"></span>음료</a></div></div></section>
+<section id="flyer"><div class="w"><div class="fh"><div><h2>이번 주 <em>전단 할인</em></h2><p class="sub">12월 18일(금) ~ 12월 24일(목) · 한정 수량, 조기 품절될 수 있어요.</p></div><span class="dd">⏰ 특가 마감까지 D-6</span></div>
+<div class="items"><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1587393855524-087f83d95bc9?w=500&q=80&auto=format&fit=crop" alt="설향 딸기 500g" loading="lazy"><span class="pc">33%</span><span class="lb">주말</span></div>
+<p class="nm">설향 딸기 500g</p><p class="pr"><s>8,900원</s><b>5,980<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1596363505729-4190a9506133?w=500&q=80&auto=format&fit=crop" alt="캠벨 포도 1.5kg" loading="lazy"><span class="pc">25%</span></div>
+<p class="nm">캠벨 포도 1.5kg</p><p class="pr"><s>15,900원</s><b>11,900<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1630563451961-ac2ff27616ab?w=500&q=80&auto=format&fit=crop" alt="부사 사과 6입" loading="lazy"><span class="pc">24%</span><span class="lb">인기</span></div>
+<p class="nm">부사 사과 6입</p><p class="pr"><s>16,800원</s><b>12,800<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1770678817191-c3f8d0c52496?w=500&q=80&auto=format&fit=crop" alt="제주 감귤 3kg" loading="lazy"><span class="pc">30%</span><span class="lb">제철</span></div>
+<p class="nm">제주 감귤 3kg</p><p class="pr"><s>19,900원</s><b>13,900<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1772285466464-8ccda2c3be92?w=500&q=80&auto=format&fit=crop" alt="한우 등심 100g" loading="lazy"><span class="pc">30%</span><span class="lb">주말</span></div>
+<p class="nm">한우 등심 100g</p><p class="pr"><s>11,400원</s><b>7,980<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1623047437095-27418540c288?w=500&q=80&auto=format&fit=crop" alt="국내산 삼겹살 100g" loading="lazy"><span class="pc">33%</span><span class="lb">인기</span></div>
+<p class="nm">국내산 삼겹살 100g</p><p class="pr"><s>2,990원</s><b>1,990<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1772979919151-51fe768076c3?w=500&q=80&auto=format&fit=crop" alt="노르웨이 고등어 2손" loading="lazy"><span class="pc">29%</span></div>
+<p class="nm">노르웨이 고등어 2손</p><p class="pr"><s>9,800원</s><b>6,900<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1498654077810-12c21d4d6dc3?w=500&q=80&auto=format&fit=crop" alt="무항생제 달걀 30구" loading="lazy"><span class="pc">30%</span><span class="lb">1인 1판</span></div>
+<p class="nm">무항생제 달걀 30구</p><p class="pr"><s>9,980원</s><b>6,980<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1686820740687-426a7b9b2043?w=500&q=80&auto=format&fit=crop" alt="햅쌀 10kg" loading="lazy"><span class="pc">19%</span><span class="lb">산지 직송</span></div>
+<p class="nm">햅쌀 10kg</p><p class="pr"><s>36,900원</s><b>29,900<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1696426506268-00a41b06b956?w=500&q=80&auto=format&fit=crop" alt="신고배 5입" loading="lazy"><span class="pc">25%</span></div>
+<p class="nm">신고배 5입</p><p class="pr"><s>19,800원</s><b>14,900<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500&q=80&auto=format&fit=crop" alt="하우스 수박 1통" loading="lazy"><span class="pc">24%</span></div>
+<p class="nm">하우스 수박 1통</p><p class="pr"><s>24,900원</s><b>18,900<small>원</small></b></p><button type="button" class="add">담기</button></div><div class="it"><div class="ph"><img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=500&q=80&auto=format&fit=crop" alt="매장에서 구운 식빵" loading="lazy"><span class="pc">36%</span><span class="lb">오전 10시</span></div>
+<p class="nm">매장에서 구운 식빵</p><p class="pr"><s>4,500원</s><b>2,900<small>원</small></b></p><button type="button" class="add">담기</button></div></div></div></section>
+<section id="delivery"><div class="w"><div class="dlv"><div class="tx"><h2>집까지 <em>무료 배달</em>해 드려요</h2>
+<ul><li>3만 원 이상 구매 시 배달비 무료</li><li>오후 4시까지 주문하면 오늘 저녁 도착</li><li>전화·카카오톡으로 주문 가능</li><li>무거운 쌀·생수도 현관 앞까지</li></ul>
+<a class="cta" href="#">카카오톡으로 주문하기 ›</a></div><img src="https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=900&q=80&auto=format&fit=crop" alt="배달 상자에 담긴 과일" loading="lazy"></div></div></section>
+<section id="store" style="background:#fff"><div class="w"><h2>매장 <em>안내</em></h2><p class="sub">가까운 곳에 있어요. 편하게 들르세요.</p>
+<div class="info"><div><h3>🕘 영업시간</h3><p>매일 오전 9시 ~ 오후 11시</p><p>설·추석 당일만 쉽니다</p></div>
+<div><h3>📍 오시는 길</h3><p>○○시 ○○구 가득로 123 (예시 주소)</p><p>○○역 2번 출구 걸어서 5분</p></div>
+<div><h3>🅿️ 주차·문의</h3><p>지하 1~2층 무료 주차 2시간</p><p>전화 000-0000-0000 (예시)</p></div></div></div></section>
+<footer><div class="w"><p><b>싱싱한가득마트</b> (견본 · 가상 가게) · 사진: Unsplash</p>
+<p>이 홈페이지는 <b>무비프로</b>가 만든 마트 홈페이지 견본입니다. 실제 가게가 아니며 가격·주소·전화번호는 모두 예시입니다.</p>
+<p><a href="https://moviepro-kr.github.io/homepage/">무비프로 홈페이지 제작 안내 보기 ›</a></p></div></footer>
+<div class="bar"><a class="k" href="#">카카오톡 주문</a><a href="#">전화 주문</a></div>
+<script>(function(){var s=document.querySelectorAll('.sl'),d=document.querySelectorAll('.dots button'),c=0,n=s.length,t;
+function go(i){c=(i+n)%n;s.forEach(function(x,k){x.classList.toggle('on',k==c)});d.forEach(function(x,k){x.classList.toggle('on',k==c)})}
+d.forEach(function(x,k){x.onclick=function(){go(k);clearInterval(t);t=setInterval(function(){go(c+1)},4500)}});t=setInterval(function(){go(c+1)},4500);
+document.querySelectorAll('.add').forEach(function(b){b.onclick=function(){b.classList.add('ok');b.textContent='담았어요 ✓'}});})();</script>
+</body></html>
