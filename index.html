@@ -198,7 +198,7 @@ nav a[aria-current]{background:transparent;color:var(--pur);border-bottom-color:
 .arrow{all:unset;cursor:pointer;position:absolute;z-index:5;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;background:#ffffffd9;box-shadow:0 6px 18px #0002;display:grid;place-items:center;font-size:30px;color:var(--ink)}
 .arrow.l{left:14px}.arrow.r{right:14px}
 /* 오른쪽 빠른 메뉴 */
-.quick{position:fixed;right:14px;top:300px;transition:top .05s linear;z-index:35;width:132px;background:#fff;border-radius:18px;box-shadow:0 14px 40px #14162b2e;overflow:hidden;text-align:center;font-size:14px}
+.quick{position:fixed;right:14px;top:300px;z-index:35;width:132px;background:#fff;border-radius:18px;box-shadow:0 14px 40px #14162b2e;overflow:hidden;text-align:center;font-size:14px}
 .quick .qh{background:linear-gradient(160deg,#16c784,#0ea56b);color:#fff;padding:12px 6px;font-weight:800;line-height:1.35}
 .quick .qh b{display:block;font:400 22px "Do Hyeon",sans-serif}
 .quick a{display:block;padding:12px 6px;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.35}
@@ -307,7 +307,7 @@ document.querySelector('.arrow.l').onclick=function(){go(c-1);auto()};document.q
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)auto();})();</script><aside class="quick" aria-label="빠른 메뉴"><div class="qh">상담·견적<b>무료</b></div>
 <a class="k" href="https://pf.kakao.com/_NStNX/chat" target="_blank" rel="noopener">카카오톡<br>상담</a><a href="./#prices">가격표<br>보기</a><a href="./#samples">만든 영상<br>보기</a><a class="t" href="./moviepro-program/">프로그램<br>7일 무료</a></aside><script>(function(){var q=document.querySelector('.quick'),b=document.querySelector('.slider')||document.querySelector('.hero');if(!q||!b)return;
 function f(){var r=b.getBoundingClientRect(),t=r.bottom-q.offsetHeight;q.style.top=Math.max(96,t)+'px';}
-f();addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);})();</script><section style="padding-top:0"><div class="w"><div class="perks">
+f();addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObserver)new ResizeObserver(f).observe(b);})();</script><section style="padding-top:0"><div class="w"><div class="perks">
 <div><i>📷</i><p><b>사진만 보내면 끝</b><span>카톡으로 사진·사연만</span></p></div>
 <div><i>🎵</i><p><b>새로 만든 노래</b><span>사연으로 가사·곡 제작</span></p></div>
 <div><i>💬</i><p><b>상담·견적 무료</b><span>매일 09:00~21:00</span></p></div>
