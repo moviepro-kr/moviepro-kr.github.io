@@ -121,9 +121,151 @@ footer b{color:#fff}footer p{margin:4px 0}footer a{color:#ffb38a}
  nav a{font-size:15px;padding:6px 8px}
 }
 @media(prefers-reduced-motion:reduce){.phone{transition:none}}
+
+/* ===== v3 밝은 상업 사이트 스타일 ===== */
+:root{--navy:#141f5c;--navy2:#0e1747;--pur:#6c3df0;--acc:#ff5a1f;--acc-d:#e04510;--yel:#ffe14d;--bg:#ffffff;--pan:#f5f6fb;--rule:#e6e8f2;--ink:#14162b;--mut:#5c6078}
+body{background:#fff}
+.promo{background:linear-gradient(90deg,#0d1a63 0%,#2a2fa8 55%,#5b2bd6 100%);color:#fff;overflow:hidden;position:relative}
+.promo .w{display:flex;align-items:center;gap:18px;min-height:64px;padding:8px 20px}
+.promo p{margin:0;font-size:clamp(15px,1.9vw,23px);font-weight:800;letter-spacing:-.02em;flex:1}
+.promo p em{font-style:normal;color:var(--yel)}
+.promo .spark{font-size:22px;opacity:.85}
+.promo a{background:#19c8f0;color:#06204a;font-weight:800;text-decoration:none;padding:10px 20px;border-radius:10px;white-space:nowrap;font-size:17px}
+.util{background:var(--navy2);color:#c9cfee;font-size:14.5px}
+.util .w{display:flex;flex-wrap:wrap;gap:4px 22px;padding:9px 20px;align-items:center}
+.util a{color:#c9cfee;text-decoration:none}.util a:hover{color:#fff}
+.util .r{margin-left:auto;display:flex;gap:16px}
+.util .r a{color:#fff}
+header{position:sticky;top:0;z-index:40;background:#fff;backdrop-filter:none;border-bottom:1px solid var(--rule);box-shadow:0 4px 18px #14162b0d}
+header .w{padding:0 20px;gap:0 10px;min-height:78px}
+.logo{color:var(--ink);font-size:34px}
+.logo span{color:var(--acc)}
+.logo small{font:700 13px "Noto Sans KR",sans-serif;color:#fff;background:var(--acc);border-radius:999px;padding:4px 10px;margin-left:6px;letter-spacing:0}
+nav a{color:var(--ink);font-size:17.5px;font-weight:700;padding:26px 14px;border-radius:0;border-bottom:3px solid transparent}
+nav a:hover{background:transparent;color:var(--pur)}
+nav a[aria-current]{background:transparent;color:var(--pur);border-bottom-color:var(--pur)}
+.hbtn{background:var(--navy);color:#fff!important;text-decoration:none;font-weight:800;padding:0 26px;align-self:stretch;display:flex;align-items:center;gap:8px;font-size:17px}
+.hbtn:after{content:"›";font-size:24px;line-height:1}
+/* 탭 + 큰 배너 슬라이드 */
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule);background:#fff}
+.tabs button{all:unset;cursor:pointer;text-align:center;padding:16px 8px 14px;position:relative;color:#9aa0b8}
+.tabs button small{display:block;font-size:14px;font-weight:700;line-height:1.4}
+.tabs button b{display:block;font:400 clamp(18px,2.2vw,28px)/1.25 "Do Hyeon",sans-serif}
+.tabs button:after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:transparent}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true] b{background:linear-gradient(90deg,var(--navy),var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs button[aria-selected=true]:after{background:linear-gradient(90deg,#2a5cff,#19c8a0)}
+.slider{position:relative;overflow:hidden}
+.slide{display:none;position:relative;overflow:hidden}
+.slide.on{display:block;animation:fade .6s ease}
+@keyframes fade{from{opacity:.2}to{opacity:1}}
+.slide .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:center;min-height:620px;padding-top:36px;padding-bottom:70px;position:relative;z-index:1}
+.slide:before,.slide:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+.slide:before{width:420px;height:420px;left:-120px;top:-140px;background:radial-gradient(circle,#ffffffcc,#ffffff00 70%)}
+.slide:after{width:520px;height:520px;right:-160px;bottom:-220px;background:radial-gradient(circle,#ffffffaa,#ffffff00 70%)}
+.s1{background:linear-gradient(115deg,#fff4c9 0%,#ffd9e8 45%,#e7d4ff 100%)}
+.s2{background:linear-gradient(115deg,#dff6ff 0%,#e8e4ff 50%,#ffe0ef 100%)}
+.s3{background:linear-gradient(115deg,#fff0d6 0%,#ffe1cc 45%,#ffd0d8 100%)}
+.s4{background:linear-gradient(115deg,#e9e3ff 0%,#ffdff3 50%,#fff3cc 100%)}
+.s5{background:linear-gradient(115deg,#d9f7ef 0%,#dfe9ff 50%,#efe1ff 100%)}
+.slide .src{font-size:14px;color:#6b6f86;margin:0 0 14px}
+.slide .lbl{display:inline-block;font:400 clamp(22px,2.6vw,32px)/1.2 "Do Hyeon",sans-serif;padding:0 0 10px;margin:0 0 14px;border-bottom:2px solid #7d5cf0;border-top:2px solid #7d5cf0;padding-top:8px;color:var(--ink)}
+.slide .lbl em{font-style:normal;color:var(--pur)}
+.big{font:400 clamp(64px,10vw,138px)/.95 "Do Hyeon",sans-serif;letter-spacing:-.03em;margin:6px 0 4px;background:linear-gradient(100deg,#5b2bd6 0%,#c03ee6 45%,#ff6aa2 75%,#ffb347 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:flex-start;gap:10px}
+.big small{font-size:.38em;margin-top:.25em;-webkit-text-fill-color:#14162b;color:#14162b}
+.slide h2,.slide .h{font:400 clamp(38px,5.2vw,70px)/1.05 "Do Hyeon",sans-serif;color:#111;margin:0 0 18px;letter-spacing:-.02em}
+.slide .desc{font-size:clamp(18px,2vw,24px);color:#2b2e44;margin:0 0 22px;line-height:1.5}
+.slide .desc b{color:var(--pur)}
+.slide .box{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:3px solid #6c3df0;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px #6c3df022}
+.slide .box span{font-weight:800;font-size:18px;color:var(--ink)}
+.slide .box span em{font-style:normal;color:#2a5cff}
+.slide .box .btn{padding:12px 20px;min-height:0}
+.visual{position:relative;height:560px}
+.visual .main{position:absolute;right:8%;top:10px;width:300px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 60px #3a1d6a44;transform:rotate(3deg);background:#000}
+.visual .main img,.visual .sub img{width:100%;height:100%;object-fit:cover}
+.visual .sub{position:absolute;left:4%;top:110px;width:210px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:7px solid #fff;box-shadow:0 24px 46px #3a1d6a33;transform:rotate(-8deg);background:#000}
+.visual .sub.wide{width:330px;aspect-ratio:16/10;top:300px;left:0;transform:rotate(-4deg)}
+.visual .main.wide{width:min(92%,520px);aspect-ratio:16/10;top:90px;right:0;transform:rotate(2deg)}
+.visual a .play{transform:scale(1.15)}
+.sticker{position:absolute;z-index:3;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;font:400 22px/1.15 "Do Hyeon",sans-serif;color:#fff;background:radial-gradient(circle at 30% 30%,#3d3f55,#14162b);box-shadow:0 12px 30px #0005;border:4px solid #fff}
+.sticker em{display:block;font-style:normal;color:var(--yel);font-size:30px}
+.visual .sticker{left:30%;bottom:20px}
+.visual .tag{position:absolute;z-index:3;right:0;top:30px;background:#fff;border-radius:14px;padding:10px 16px;font-weight:800;font-size:16px;box-shadow:0 10px 24px #0002;color:var(--ink)}
+.visual .tag b{color:var(--acc);font-size:22px}
+.sctl{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:52px;display:flex;gap:8px;align-items:center;background:#ffffffcc;border-radius:999px;padding:6px 10px}
+.sctl button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:#b9bdd3}
+.sctl button.on{width:30px;border-radius:6px;background:var(--pur)}
+.arrow{all:unset;cursor:pointer;position:absolute;z-index:5;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;background:#ffffffd9;box-shadow:0 6px 18px #0002;display:grid;place-items:center;font-size:30px;color:var(--ink)}
+.arrow.l{left:14px}.arrow.r{right:14px}
+/* 오른쪽 빠른 메뉴 */
+.quick{position:fixed;right:14px;top:300px;z-index:35;width:132px;background:#fff;border-radius:18px;box-shadow:0 14px 40px #14162b2e;overflow:hidden;text-align:center;font-size:14px}
+.quick .qh{background:linear-gradient(160deg,#16c784,#0ea56b);color:#fff;padding:12px 6px;font-weight:800;line-height:1.35}
+.quick .qh b{display:block;font:400 22px "Do Hyeon",sans-serif}
+.quick a{display:block;padding:12px 6px;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.35}
+.quick a:hover{background:var(--pan)}
+.quick a.k{background:#fee500}
+.quick a.t{background:var(--navy);color:#fff}
+/* 사업별 큰 배너 */
+.banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bn{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:end;min-height:270px;border-radius:24px;overflow:hidden;text-decoration:none;color:var(--ink);padding:28px 0 0 30px;transition:transform .2s,box-shadow .2s}
+.bn:hover{transform:translateY(-4px);box-shadow:0 18px 40px #14162b22}
+.bn .tx{align-self:center;padding-bottom:28px}
+.bn small{display:inline-block;font-weight:800;font-size:14px;background:#fff;border-radius:999px;padding:3px 12px;margin-bottom:10px;color:var(--pur)}
+.bn h3{font-size:clamp(26px,3vw,36px);margin:0 0 6px}
+.bn p{margin:0 0 12px;color:#3a3d55;font-size:16.5px;line-height:1.55}
+.bn .pr{font:400 30px "Do Hyeon",sans-serif;color:var(--acc)}
+.bn .im{height:250px;border-radius:20px 20px 0 0;overflow:hidden;border:6px solid #fff;border-bottom:0;margin-right:24px;background:#fff;box-shadow:0 -8px 30px #0001}
+.bn .im img{width:100%;height:100%;object-fit:cover;object-position:top}
+.b1{background:linear-gradient(135deg,#ffe7c2,#ffc9d9)}.b2{background:linear-gradient(135deg,#d4f1ff,#d9dcff)}
+.bn:last-child:nth-child(odd){grid-column:1/-1}
+.b3{background:linear-gradient(135deg,#e4fbe6,#d2f3ff)}.b4{background:linear-gradient(135deg,#efe2ff,#ffd9f0)}.b5{background:linear-gradient(135deg,#fff5c2,#ffe0c4)}
+/* 혜택 띠 */
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-34px;position:relative;z-index:3}
+.perks div{background:#fff;border-radius:18px;padding:18px 18px;box-shadow:0 12px 30px #14162b18;display:flex;gap:12px;align-items:center}
+.perks i{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--pan)}
+.perks b{display:block;font-size:17px;line-height:1.3}
+.perks span{font-size:14.5px;color:var(--mut);line-height:1.4}
+/* 밝은 톤으로 바꾸기 */
+section.dark{background:linear-gradient(180deg,#141f5c,#0e1747)}
+section.alt{background:var(--pan)}
+.reel figcaption{color:#dfe3ff}
+.hero{background:linear-gradient(115deg,#fff4c9 0%,#ffd9e8 45%,#e7d4ff 100%);color:var(--ink)}
+.hero .lead{color:#2b2e44}.hero .lead b{color:var(--pur)}
+.hero h1{color:#111}.hero h1 em{color:var(--pur)}
+.kicker{background:#fff;border-color:#6c3df055;color:var(--pur)}
+.chips li{background:#fff;color:var(--ink);font-weight:700}
+.btn.ghost{border-color:var(--ink);color:var(--ink)}
+.phone{border-color:#fff}
+.stage .poster{border-color:#fff}
+.card .ph.vids{background:linear-gradient(135deg,#efe2ff,#ffd9e8)}
+.price:first-child{border-color:var(--pur)}
+.price b,.card .from{color:var(--acc)}
+.steps li:before{background:var(--pur)}
+.cta{background:linear-gradient(110deg,#2a2fa8,#6c3df0 60%,#c03ee6)}
+footer{background:#0e1747;color:#aab1d6}
+.bar{background:#0e1747f2}
+@media(max-width:1560px){.quick{display:none}}
+@media(max-width:960px){
+ nav a{padding:10px 9px;font-size:15.5px}
+ header .w{padding:8px 16px}
+ .hbtn{display:none}
+ .util .l{display:none}
+ .slide .w{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:60px}
+ .visual{height:440px;max-width:460px;width:100%;margin:0 auto}
+ .visual .main{width:220px;right:6%}.visual .sub{width:160px;top:80px}
+ .visual .main.wide{width:92%;top:40px}.visual .sub.wide{width:240px;top:250px}
+ .sticker{width:108px;height:108px;font-size:18px}.sticker em{font-size:24px}
+ .banners{grid-template-columns:minmax(0,1fr)}
+ .perks{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+ .tabs b{font-size:16px!important}.tabs small{display:none!important}
+ .arrow{display:none}
+}
+@media(max-width:560px){.bn{grid-template-columns:minmax(0,1fr) 130px;padding:22px 0 0 20px}.bn .im{height:190px;margin-right:14px}.promo .spark{display:none}.promo a{padding:8px 12px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.slide.on{animation:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://moviepro-kr.github.io/#org", "name": "무비프로", "alternateName": ["MoviePro", "영상 제작자 도담", "영상도담"], "url": "https://moviepro-kr.github.io/", "logo": "https://moviepro-kr.github.io/og.png", "image": "https://moviepro-kr.github.io/og.png", "description": "직접 개발한 AI 영상 제작 프로그램으로 부모님 인생 노래 영상, 반려동물 추모 영상, 칠순·팔순 행사 영상, 가게 홍보 쇼츠와 홈페이지를 만들고 일본 직구 대행과 성향 테스트 결과지를 판매하는 사업자 등록 업체.", "founder": {"@type": "Person", "name": "윤성철"}, "foundingDate": "2026-12-03", "taxID": "676-37-01549", "telephone": "+82-10-5559-1322", "email": "biz777@naver.com", "address": {"@type": "PostalAddress", "streetAddress": "주부토로 519, 5층 M24호", "addressLocality": "계양구", "addressRegion": "인천광역시", "addressCountry": "KR"}, "areaServed": {"@type": "Country", "name": "대한민국"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "21:00"}, "sameAs": ["https://www.youtube.com/@moviepro_kr", "https://www.youtube.com/@movieproad", "https://www.youtube.com/@dmpick26", "https://www.youtube.com/channel/UCAiFtf4u7yfNSXVu11mQsIQ", "https://www.youtube.com/channel/UCOnWO1RiBO6UoBPkJQhWkYw", "https://www.youtube.com/channel/UCNHNaDHFOtNxAyzpb0vmFxQ", "https://movie.saeli21.com", "https://kmong.com/gig/910885", "https://kmong.com/gig/910897"], "knowsAbout": ["AI 영상 제작", "유튜브 쇼츠 제작", "부모님 인생 뮤직비디오", "반려동물 추모 영상", "소상공인 홍보 영상", "일본 직구 구매대행"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "부모님 인생 노래 영상(인생 뮤직비디오)", "description": "부모님이 살아오신 이야기를 가사로 써서 새 노래를 만들고, 옛날 사진부터 지금 사진까지 세월 순서대로 넘어가는 노래 영상을 만들어 드립니다. 가사 자막이 노래에 맞춰 나옵니다.", "provider": {"@id": "https://moviepro-kr.github.io/#org"}, "areaServed": "KR", "offers": [{"@type": "Offer", "name": "기본", "price": "49000", "priceCurrency": "KRW", "description": "새 노래 1곡(약 1분 30초), 사진 8장, 움직이는 사진 2컷, 세로 영상, 수정 1회, 3일"}, {"@type": "Offer", "name": "표준", "price": "89000", "priceCurrency": "KRW", "description": "노래 1곡(2~3분), 사진 15장 복원·컬러, 움직이는 사진 6컷, 가사 자막, 수정 2회, 3일"}, {"@type": "Offer", "name": "프리미엄", "price": "149000", "priceCurrency": "KRW", "description": "노래 2곡 시안, 사진 25장, 움직이는 사진 12컷, 세로+가로 2개, 가사 액자 인쇄 파일, 수정 3회, 5일"}]}, {"@type": "Service", "name": "반려동물 추모 영상", "description": "함께한 강아지·고양이의 사진으로 아이를 기억하는 노래와 영상을 만들어 드립니다. 아이 이름과 버릇, 좋아하던 것을 알려 주시면 가사에 담습니다.", "provider": {"@id": "https://moviepro-kr.github.io/#org"}, "areaServed": "KR", "offers": [{"@type": "Offer", "name": "기본", "price": "39000", "priceCurrency": "KRW", "description": "사진 3~5장, 움직이는 사진 3컷, 15~20초, 음악, 수정 1회, 2일"}, {"@type": "Offer", "name": "표준", "price": "79000", "priceCurrency": "KRW", "description": "사진 10장, 움직이는 사진 6컷, 30~60초, 가족 편지 낭독, 수정 2회, 3일"}, {"@type": "Offer", "name": "프리미엄", "price": "129000", "priceCurrency": "KRW", "description": "사진 20장, 움직이는 사진 10컷, 1~2분, 아이 이름 노래, 세로+가로, 수정 3회, 4일"}]}, {"@type": "Service", "name": "칠순·팔순·산악회·동창회 행사 영상", "description": "행사 사진을 모아 음악과 함께 넘어가는 영상으로 만들어 드립니다. 잔치 당일 화면에 틀거나 단체방에 나눠 보기 좋게 만듭니다. 사진은 자르지 않고 보내 주신 순서 그대로 넣습니다.", "provider": {"@id": "https://moviepro-kr.github.io/#org"}, "areaServed": "KR", "offers": [{"@type": "Offer", "name": "기본", "price": "35000", "priceCurrency": "KRW", "description": "사진 수와 길이에 따라 상담 후 확정"}]}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 몇 장 있어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "사진 3장부터 만들 수 있습니다. 옛날 종이 사진은 휴대폰으로 찍어서 보내 주셔도 됩니다."}}, {"@type": "Question", "name": "노래는 기존 노래를 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 사연으로 가사를 새로 쓰고 새 곡을 만듭니다. 저작권 걱정 없이 잔치나 가족 모임에서 트실 수 있습니다."}}, {"@type": "Question", "name": "얼굴이 바뀌거나 사진이 잘리지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "가족 사진은 자르지 않고 보내 주신 순서 그대로 넣습니다. 움직이는 사진은 확인용 영상에서 먼저 보여 드리고, 얼굴이 달라 보이면 원본 사진으로 바꿔 드립니다."}}, {"@type": "Question", "name": "얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 사진과 사연을 받은 뒤 2~3일 안에 확인용 영상을 보내 드립니다. 행사 날짜가 정해져 있으면 먼저 말씀해 주세요."}}, {"@type": "Question", "name": "멀리 살아도 주문할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 모든 과정이 온라인으로 진행되어 전국 어디서나 주문하실 수 있습니다."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무비프로", "item": "https://moviepro-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "추억 영상", "item": "https://moviepro-kr.github.io/memory-video/"}]}</script>
-</head><body><header><div class="w"><a class="logo" href="../"><i></i>무비<span>프로</span></a><nav aria-label="메뉴"><a href="../">처음</a><a href="../memory-video/" aria-current="page">추억 영상</a><a href="../shop-marketing/">가게 홍보</a><a href="../overseas-shopping/">해외구매대행</a><a href="../tests-reports/">성향 테스트·결과지</a><a href="../moviepro-program/">무비프로 프로그램</a></nav></div></header><main><div class="hero"><div class="w"><div>
+</head><body><div class="promo"><div class="w"><p>상담·견적 <em>무료!</em> 사진만 보내 주시면 영상 완성 + <em>무비프로 프로그램 7일 무료 체험</em></p><span class="spark" aria-hidden="true">✦ ✧</span><a href="https://pf.kakao.com/_NStNX/chat" target="_blank" rel="noopener">바로 상담하기 ›</a></div></div><div class="util"><div class="w"><span class="l">부모님 노래 영상 · 반려동물 추모 영상 · 칠순 행사 영상 · 가게 홍보 쇼츠 · 일본 직구 대행</span><span class="r"><a href="tel:01055591322">전화 010-5559-1322</a><a href="../moviepro-program/">프로그램 받기</a><a href="https://pf.kakao.com/_NStNX/chat" target="_blank" rel="noopener">카카오톡 상담</a></span></div></div><header><div class="w"><a class="logo" href="../"><i></i>무비<span>프로</span><small>AI 영상</small></a><nav aria-label="메뉴"><a href="../">처음</a><a href="../memory-video/" aria-current="page">추억 영상</a><a href="../shop-marketing/">가게 홍보</a><a href="../overseas-shopping/">해외구매대행</a><a href="../tests-reports/">성향 테스트·결과지</a><a href="../moviepro-program/">무비프로 프로그램</a></nav><a class="hbtn" href="../#prices">가격표</a></div></header><main><aside class="quick" aria-label="빠른 메뉴"><div class="qh">상담·견적<b>무료</b></div>
+<a class="k" href="https://pf.kakao.com/_NStNX/chat" target="_blank" rel="noopener">카카오톡<br>상담</a><a href="../#prices">가격표<br>보기</a><a href="../#samples">만든 영상<br>보기</a><a class="t" href="../moviepro-program/">프로그램<br>7일 무료</a></aside><div class="hero"><div class="w"><div>
 <span class="kicker">칠순·팔순·생신·추모</span><h1>옛날 사진으로 만드는 부모님 노래 영상, 반려동물 추모 영상</h1><p class="lead">무비프로는 손님이 보내 주신 사진과 사연으로 세상에 하나뿐인 노래를 만들고, 그 노래에 맞춰 사진이 넘어가는 영상을 만들어 드립니다. 칠순·팔순·구순 잔치, 부모님 생신, 결혼식, 반려동물을 떠나보낸 뒤 추모 영상으로 많이 찾으십니다. 카카오톡이나 당근 채팅으로 사진만 보내 주시면 되고, 전국 어디서나 온라인으로 주문하실 수 있습니다.</p>
 <ul class="chips"><li>35,000원부터</li></ul>
 <div class="btns"><a class="btn kakao" href="https://pf.kakao.com/_NStNX/chat" target="_blank" rel="noopener">카카오톡 상담</a><a class="btn ghost" href="#services">가격 보기</a></div>
@@ -133,7 +275,7 @@ footer b{color:#fff}footer p{margin:4px 0}footer a{color:#ffb38a}
 당근 「무비프로」·「영상 제작자 도담」, 크몽 「영상도담」에서도 문의하실 수 있습니다. 답변 시간 매일 09:00~21:00.</p></div>
 <div class="btns"><a class="btn kakao" href="https://pf.kakao.com/_NStNX/chat" target="_blank" rel="noopener">카카오톡 상담</a><a class="btn light" href="tel:01055591322">전화 010-5559-1322</a><a class="btn light" href="mailto:biz777@naver.com">이메일</a></div>
 </div></div></section></main><footer><div class="w">
-<p><b>무비프로</b> · 대표 윤성철 · 사업자등록번호 676-37-01549 · 간이과세자</p>
+<p><b>무비프로</b> · 대표 윤성철 · 사업자등록번호 676-37-01549</p>
 <p>통신판매업 신고 제2026-인천계양-1037호 · 업종 해외직구대행업, 전자상거래 소매업, 일반 영화 및 비디오물 제작업</p>
 <p>주소 인천광역시 계양구 주부토로 519, 5층 M24호 · 전화 010-5559-1322 · 이메일 biz777@naver.com</p>
 <p>최종 수정일 2026-12-16 · <a href="../llms.txt">AI용 회사 정보(llms.txt)</a></p>
