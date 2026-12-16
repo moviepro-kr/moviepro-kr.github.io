@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결고운 원단 | 원단 가게 견본 홈페이지 (무비프로 제작)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="무비프로가 만든 원단 가게 홈페이지 견본입니다. 가상 가게이며 가격과 정보는 예시입니다.">
+<meta property="og:title" content="결고운 원단 | 원단 가게 홈페이지 견본"><meta property="og:image" content="https://images.unsplash.com/photo-1771098403201-8d0d32e2a062?w=1200&q=80&auto=format&fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+:root{--t:#b5583a;--td:#8f3f26;--ink:#2a211c;--mut:#7a6d64;--cr:#faf5ee;--ol:#5d6b4a}
+*{box-sizing:border-box;min-width:0}body{margin:0;font-family:"Noto Sans KR",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.t1,.bg b,h2,.logo{font-family:"Gowun Batang",serif;font-weight:700}
+.demo{background:#2a211c;color:#f5d9a8;text-align:center;font-size:13.5px;padding:6px 10px}.demo a{color:#fff;text-decoration:underline}
+.top{background:var(--t);color:#fff;text-align:center;font-weight:700;padding:10px;font-size:clamp(14px,1.7vw,17px)}.top em{font-style:normal;color:#ffe0b0}
+header{background:#fffdf9;border-bottom:1px solid #eee3d6;position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;gap:22px;padding:16px 20px}
+.logo{font-size:32px;display:flex;align-items:center;gap:10px;white-space:nowrap;letter-spacing:-.02em}
+.logo i{width:42px;height:42px;border-radius:50%;background:var(--t);display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px}
+.logo span{color:var(--t)}
+.hq{margin-left:auto;display:flex;gap:18px;font-weight:700;font-size:15px;white-space:nowrap;align-items:center}
+.hq .wh{background:var(--ol);color:#fff;border-radius:999px;padding:8px 16px}
+nav{border-top:1px solid #f1e8dc}nav .w{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:13px 15px;font-weight:700;font-size:16px;border-bottom:3px solid transparent}
+nav a.on{color:var(--t);border-color:var(--t)}nav a:hover{color:var(--t)}
+.sl{display:none}.sl.on{display:block;animation:f .5s}@keyframes f{from{opacity:.3}to{opacity:1}}.slider{position:relative}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:center;min-height:480px;padding-top:30px;padding-bottom:50px}
+.tg{display:inline-block;background:#fff;color:var(--t);font-weight:900;padding:6px 16px;border-radius:999px;font-size:15px;border:2px solid var(--t)}
+.t1{font-size:clamp(34px,4.4vw,54px);margin:16px 0 6px;line-height:1.15}
+.bg{display:flex;align-items:flex-end;gap:10px}.bg b{font-size:clamp(72px,9vw,124px);line-height:1;color:var(--t);letter-spacing:-.03em}
+.bg i{font-style:normal;font-weight:900;font-size:28px;margin-bottom:16px}
+.was{color:#5c4f46;font-size:18px;margin:8px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.cta{display:inline-block;background:var(--ink);color:#fff;font-weight:900;padding:15px 26px;border-radius:14px;font-size:17px}.cta.ln{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.si{border-radius:200px 200px 28px 28px;overflow:hidden;box-shadow:0 26px 50px #5a3a2533;aspect-ratio:4/3.3;border:8px solid #fff}
+.si img{width:100%;height:100%;object-fit:cover}
+.dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;background:#fffc;border-radius:999px;padding:6px 10px}
+.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:#cbb9a8}.dots button.on{width:30px;border-radius:6px;background:var(--t)}
+.perk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:-28px auto 0;position:relative;z-index:3}
+.perk div{background:#fff;border-radius:16px;box-shadow:0 10px 26px #5a3a2522;padding:16px;display:flex;gap:12px;align-items:center;font-size:14.5px;color:var(--mut)}
+.perk b{display:block;color:var(--ink);font-size:17px}.perk i{font-style:normal;font-size:28px}
+section{padding:56px 0}h2{font-size:clamp(30px,3.6vw,42px);margin:0 0 6px}h2 em{font-style:normal;color:var(--t)}.sub{color:var(--mut);margin:0 0 22px;font-size:17px}
+.ftab{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.ftab button{border:2px solid #e3d6c7;background:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.ftab button.on{background:var(--t);border-color:var(--t);color:#fff}
+#shop{background:var(--cr)}
+.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.it{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px #5a3a2514;padding-bottom:14px;display:flex;flex-direction:column}.it.hide{display:none}
+.it .ph{position:relative;aspect-ratio:1;overflow:hidden}.it .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.it:hover .ph img{transform:scale(1.06)}
+.lb{position:absolute;left:10px;top:10px;background:var(--t);color:#fff;font-weight:900;border-radius:10px;padding:4px 10px;font-size:13.5px}
+.nm{margin:12px 14px 0;font-weight:700;font-size:16.5px}.sp{margin:2px 14px 4px;color:var(--mut);font-size:14px}
+.pr{margin:0 14px 10px;display:flex;align-items:baseline;gap:8px}.pr s{color:#aaa;font-size:14px}.pr b{font-size:24px;color:var(--t);font-weight:900}.pr small{font-size:14px}
+.bt{display:flex;gap:6px;margin:auto 14px 0}.bt button{flex:1;border:2px solid var(--ink);background:#fff;font-weight:900;border-radius:12px;padding:9px 4px;font-size:14.5px;cursor:pointer;font-family:inherit}
+.bt .sw2{border-color:var(--ol);color:var(--ol)}.bt button.ok{background:var(--ink);color:#fff}.bt .sw2.ok{background:var(--ol);color:#fff}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svc a{border-radius:22px;overflow:hidden;position:relative;min-height:300px;display:flex;align-items:flex-end;color:#fff}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.svc a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#000b)}
+.svc div{position:relative;z-index:1;padding:22px}.svc h3{margin:0 0 6px;font-family:"Gowun Batang",serif;font-size:26px}.svc p{margin:0;font-size:15.5px;opacity:.95}
+#swatch .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--ol);color:#fff}
+#swatch .tx{padding:40px}#swatch h2{color:#fff}#swatch h2 em{color:#ffe0b0}#swatch ol{padding-left:22px;font-size:17px;line-height:1.95}
+#swatch img{width:100%;height:100%;object-fit:cover;min-height:300px}#swatch .cta{background:#ffe0b0;color:#2a211c}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.info div{background:var(--cr);border-radius:20px;padding:24px}.info h3{margin:0 0 8px;font-size:20px}.info p{margin:4px 0;color:#4a3f38}
+footer{background:#2a211c;color:#b9aa9c;padding:30px 0 90px;font-size:14px}footer b{color:#fff}footer a{color:#f5d9a8}
+.bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px;background:#2a211cf0}.bar a{flex:1;text-align:center;padding:12px;border-radius:12px;font-weight:900;color:#fff;background:var(--t)}.bar a.k{background:#fee500;color:#191600}
+@media(max-width:900px){.hq{display:none}.sw{grid-template-columns:minmax(0,1fr);min-height:0;gap:18px}.si{order:-1;aspect-ratio:16/11;border-radius:120px 120px 22px 22px}
+.perk{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}.items{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.svc,.info,#swatch .box{grid-template-columns:minmax(0,1fr)}.bar{display:flex}}
+</style></head><body>
+<div class="demo">이 홈페이지는 <b>무비프로</b>가 만든 <b>견본</b>입니다. 가게 이름·가격·주소는 모두 예시입니다. <a href="https://moviepro-kr.github.io/homepage/">우리 가게 홈페이지 맡기기 ›</a></div>
+<div class="top">✂️ 1마(90cm)부터 재단 · 오후 3시까지 주문하면 <em>오늘 발송</em> · 견본 원단 <em>5종 무료</em></div>
+<header><div class="w hd"><a class="logo" href="#"><i>결</i>결고운<span>원단</span></a>
+<div class="hq"><span>📞 000-0000-0000</span><span>🕘 월~토 9:00~18:00</span><a class="wh" href="#store">도매 문의</a></div></div>
+<nav><div class="w"><a href="#shop" data-cat="all" class="on">전체 원단</a><a href="#shop" data-cat="linen">린넨·면</a><a href="#shop" data-cat="print">프린트</a><a href="#shop" data-cat="knit">니트</a><a href="#shop" data-cat="velvet">벨벳·실크</a><a href="#shop" data-cat="denim">데님</a><a href="#shop" data-cat="curtain">커튼·인테리어</a><a href="#service">재단·제작</a><a href="#swatch">견본 신청</a><a href="#store">매장 안내</a></div></nav></header>
+<div class="slider"><div class="sl on" style="background:linear-gradient(115deg,#f6ead8,#fbe3dc)"><div class="w sw">
+<div class="st"><span class="tg">2026 겨울 신상 입고</span><p class="t1">오늘 들어온 원단 120종</p>
+<div class="bg"><b>1마</b><i>부터 재단</i></div><p class="was">필요한 만큼만, 1마(90cm) 단위로 잘라 드려요</p>
+<div class="btns"><a class="cta" href="#shop">원단 보러 가기 ›</a><a class="cta ln" href="#swatch">무료 견본 받기</a></div></div>
+<div class="si"><img src="https://images.unsplash.com/photo-1771098403201-8d0d32e2a062?w=1100&q=80&auto=format&fit=crop" alt="오늘 들어온 원단 120종"></div></div></div><div class="sl" style="background:linear-gradient(115deg,#efe7da,#e5ecdf)"><div class="w sw">
+<div class="st"><span class="tg">이번 주 특가</span><p class="t1">워싱 린넨 내추럴</p>
+<div class="bg"><b>6,900</b><i>원/마</i></div><p class="was">정상가 9,800원 · 폭 145cm · 10색</p>
+<div class="btns"><a class="cta" href="#shop">원단 보러 가기 ›</a><a class="cta ln" href="#swatch">무료 견본 받기</a></div></div>
+<div class="si"><img src="https://images.unsplash.com/photo-1528458909336-e7a0adfed0a5?w=1100&q=80&auto=format&fit=crop" alt="워싱 린넨 내추럴"></div></div></div><div class="sl" style="background:linear-gradient(115deg,#fbe4ea,#f3e8ff)"><div class="w sw">
+<div class="st"><span class="tg">봄 원피스 준비</span><p class="t1">플라워 프린트 면</p>
+<div class="bg"><b>5,500</b><i>원/마</i></div><p class="was">코튼 100% · 폭 110cm · 원피스·앞치마용</p>
+<div class="btns"><a class="cta" href="#shop">원단 보러 가기 ›</a><a class="cta ln" href="#swatch">무료 견본 받기</a></div></div>
+<div class="si"><img src="https://images.unsplash.com/photo-1700607125510-59200dfc860b?w=1100&q=80&auto=format&fit=crop" alt="플라워 프린트 면"></div></div></div><div class="dots"><button aria-label="1번 배너" class=on></button><button aria-label="2번 배너"></button><button aria-label="3번 배너"></button></div></div>
+<div class="w"><div class="perk">
+<div><i>✂️</i><p><b>1마부터 재단</b>필요한 만큼만 주문</p></div>
+<div><i>📦</i><p><b>오후 3시 전 주문 당일 발송</b>전국 택배</p></div>
+<div><i>🧵</i><p><b>견본 원단 5종 무료</b>만져 보고 고르세요</p></div>
+<div><i>🏷️</i><p><b>도매·공방 할인</b>30마 이상 문의</p></div></div></div>
+<section id="shop"><div class="w"><h2>원단 <em>고르기</em></h2><p class="sub">가격은 1마(90cm) 기준입니다. 원하시는 길이를 말씀해 주시면 그만큼 잘라 보내 드려요.</p>
+<div class="ftab"><button data-cat="all" class=on>전체</button><button data-cat="linen">린넨·면</button><button data-cat="print">프린트</button><button data-cat="knit">니트</button><button data-cat="velvet">벨벳·실크</button><button data-cat="denim">데님</button><button data-cat="curtain">커튼·인테리어</button></div><div class="items"><div class="it" data-cat="linen"><div class="ph"><img src="https://images.unsplash.com/photo-1528458909336-e7a0adfed0a5?w=500&q=80&auto=format&fit=crop" alt="워싱 린넨 내추럴" loading="lazy"><span class="lb">특가</span></div>
+<p class="nm">워싱 린넨 내추럴</p><p class="sp">폭 145cm · 10색</p><p class="pr"><s>9,800원</s><b>6,900<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="linen"><div class="ph"><img src="https://images.unsplash.com/photo-1764437835706-ba9d63250bd2?w=500&q=80&auto=format&fit=crop" alt="린넨 코튼 혼방 베이지" loading="lazy"></div>
+<p class="nm">린넨 코튼 혼방 베이지</p><p class="sp">폭 140cm · 8색</p><p class="pr"><s>8,500원</s><b>7,200<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="linen"><div class="ph"><img src="https://images.unsplash.com/photo-1615799998603-7c6270a45196?w=500&q=80&auto=format&fit=crop" alt="코튼 20수 평직 화이트" loading="lazy"><span class="lb">인기</span></div>
+<p class="nm">코튼 20수 평직 화이트</p><p class="sp">폭 110cm · 15색</p><p class="pr"><s>4,500원</s><b>3,900<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="print"><div class="ph"><img src="https://images.unsplash.com/photo-1700607125510-59200dfc860b?w=500&q=80&auto=format&fit=crop" alt="핑크 플라워 프린트" loading="lazy"><span class="lb">신상</span></div>
+<p class="nm">핑크 플라워 프린트</p><p class="sp">폭 110cm · 코튼 100%</p><p class="pr"><s>6,500원</s><b>5,500<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="print"><div class="ph"><img src="https://images.unsplash.com/photo-1779386752783-d1af92a174e2?w=500&q=80&auto=format&fit=crop" alt="보태니컬 가든 프린트" loading="lazy"></div>
+<p class="nm">보태니컬 가든 프린트</p><p class="sp">폭 110cm · 코튼 100%</p><p class="pr"><s>7,500원</s><b>6,500<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="print"><div class="ph"><img src="https://images.unsplash.com/photo-1702632586836-aa9e75e198fb?w=500&q=80&auto=format&fit=crop" alt="빈티지 패턴 프린트" loading="lazy"></div>
+<p class="nm">빈티지 패턴 프린트</p><p class="sp">폭 145cm · 코튼 린넨</p><p class="pr"><s>8,800원</s><b>7,500<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="knit"><div class="ph"><img src="https://images.unsplash.com/photo-1600369672890-ac00f1907858?w=500&q=80&auto=format&fit=crop" alt="스트라이프 쭈리 니트" loading="lazy"></div>
+<p class="nm">스트라이프 쭈리 니트</p><p class="sp">폭 160cm · 신축성 좋음</p><p class="pr"><s>7,900원</s><b>6,500<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="knit"><div class="ph"><img src="https://images.unsplash.com/photo-1595026525047-dfa997df8a4a?w=500&q=80&auto=format&fit=crop" alt="케이블 니트 아이보리" loading="lazy"><span class="lb">겨울</span></div>
+<p class="nm">케이블 니트 아이보리</p><p class="sp">폭 150cm · 겨울 소품용</p><p class="pr"><s>12,000원</s><b>9,800<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="velvet"><div class="ph"><img src="https://images.unsplash.com/photo-1518893063132-36e46dbe2428?w=500&q=80&auto=format&fit=crop" alt="레드 벨벳" loading="lazy"></div>
+<p class="nm">레드 벨벳</p><p class="sp">폭 145cm · 파티복·소품</p><p class="pr"><s>14,000원</s><b>11,900<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="velvet"><div class="ph"><img src="https://images.unsplash.com/photo-1779386158479-97cb5140efa9?w=500&q=80&auto=format&fit=crop" alt="초코 브라운 벨벳" loading="lazy"><span class="lb">인기</span></div>
+<p class="nm">초코 브라운 벨벳</p><p class="sp">폭 145cm · 쿠션·가방</p><p class="pr"><s>14,000원</s><b>11,900<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="velvet"><div class="ph"><img src="https://images.unsplash.com/photo-1619043518800-7f14be467dca?w=500&q=80&auto=format&fit=crop" alt="새틴 실크 화이트" loading="lazy"></div>
+<p class="nm">새틴 실크 화이트</p><p class="sp">폭 140cm · 한복·드레스</p><p class="pr"><s>16,500원</s><b>13,900<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="denim"><div class="ph"><img src="https://images.unsplash.com/photo-1770795263937-cf927f63c001?w=500&q=80&auto=format&fit=crop" alt="인디고 데님 12온스" loading="lazy"></div>
+<p class="nm">인디고 데님 12온스</p><p class="sp">폭 150cm · 바지·가방</p><p class="pr"><s>11,000원</s><b>8,900<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="denim"><div class="ph"><img src="https://images.unsplash.com/photo-1631112230741-446762ee05ac?w=500&q=80&auto=format&fit=crop" alt="라이트 워싱 데님" loading="lazy"></div>
+<p class="nm">라이트 워싱 데님</p><p class="sp">폭 150cm · 셔츠·원피스</p><p class="pr"><s>10,500원</s><b>8,500<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="curtain"><div class="ph"><img src="https://images.unsplash.com/photo-1757382603619-7682803cfc5d?w=500&q=80&auto=format&fit=crop" alt="암막 커튼 원단 베이지" loading="lazy"><span class="lb">맞춤</span></div>
+<p class="nm">암막 커튼 원단 베이지</p><p class="sp">폭 280cm · 맞춤 재단</p><p class="pr"><s>18,000원</s><b>14,900<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div><div class="it" data-cat="curtain"><div class="ph"><img src="https://images.unsplash.com/photo-1534639077088-d702bcf685e7?w=500&q=80&auto=format&fit=crop" alt="쉬폰 커튼 화이트" loading="lazy"></div>
+<p class="nm">쉬폰 커튼 화이트</p><p class="sp">폭 300cm · 속커튼용</p><p class="pr"><s>9,800원</s><b>7,900<small>원/마</small></b></p>
+<div class="bt"><button type="button" class="add">장바구니</button><button type="button" class="sw2">견본 신청</button></div></div></div></div></section>
+<section id="service"><div class="w"><h2>재단·<em>제작</em>도 맡겨 주세요</h2><p class="sub">원단만 사셔도, 완성품까지 맡기셔도 됩니다.</p>
+<div class="svc"><a href="#store"><img src="https://images.unsplash.com/photo-1757382603619-7682803cfc5d?w=700&q=80&auto=format&fit=crop" alt="맞춤 커튼" loading="lazy"><div><h3>맞춤 커튼</h3><p>창문 크기만 알려 주시면 재단·봉제해 보내 드려요</p></div></a>
+<a href="#store"><img src="https://images.unsplash.com/photo-1578353022142-09264fd64295?w=700&q=80&auto=format&fit=crop" alt="재단과 봉제" loading="lazy"><div><h3>쿠션·소품 제작</h3><p>쿠션 커버, 앞치마, 식탁보를 원하는 원단으로</p></div></a>
+<a href="#store"><img src="https://images.unsplash.com/photo-1768734831159-d06eaf3ee38a?w=700&q=80&auto=format&fit=crop" alt="쌓여 있는 원단" loading="lazy"><div><h3>공방·도매</h3><p>30마 이상, 같은 원단 대량 주문은 따로 견적</p></div></a></div></div></section>
+<section id="swatch"><div class="w"><div class="box"><div class="tx"><h2>견본 원단 <em>5종 무료</em></h2>
+<ol><li>마음에 드는 원단의 「견본 신청」을 누르세요</li><li>5종까지 손바닥만 한 조각으로 보내 드려요</li><li>만져 보고 색을 확인한 뒤 주문하세요</li></ol>
+<a class="cta" href="#">카카오톡으로 견본 신청 ›</a></div><img src="https://images.unsplash.com/photo-1781888699751-15f2b304693c?w=900&q=80&auto=format&fit=crop" alt="여러 색 원단 견본" loading="lazy"></div></div></section>
+<section id="store"><div class="w"><h2>매장 <em>안내</em></h2><p class="sub">직접 오셔서 만져 보고 고르셔도 좋아요.</p>
+<div class="info"><div><h3>🕘 영업시간</h3><p>월~토 오전 9시 ~ 오후 6시</p><p>일요일·공휴일 휴무</p></div>
+<div><h3>📍 오시는 길</h3><p>○○시 ○○구 원단로 45, 2층 (예시 주소)</p><p>○○역 3번 출구 걸어서 3분</p></div>
+<div><h3>📞 주문·도매 문의</h3><p>전화 000-0000-0000 (예시)</p><p>카카오톡 「결고운원단」(예시)</p></div></div></div></section>
+<footer><div class="w"><p><b>결고운 원단</b> (견본 · 가상 가게) · 사진: Unsplash</p>
+<p>이 홈페이지는 <b>무비프로</b>가 만든 원단 가게 홈페이지 견본입니다. 실제 가게가 아니며 가격·주소·전화번호는 모두 예시입니다.</p>
+<p><a href="https://moviepro-kr.github.io/homepage/">무비프로 홈페이지 제작 안내 보기 ›</a></p></div></footer>
+<div class="bar"><a class="k" href="#">카카오톡 주문</a><a href="#">전화 주문</a></div>
+<script>(function(){var s=document.querySelectorAll('.sl'),d=document.querySelectorAll('.dots button'),c=0,n=s.length,t;
+function go(i){c=(i+n)%n;s.forEach(function(x,k){x.classList.toggle('on',k==c)});d.forEach(function(x,k){x.classList.toggle('on',k==c)})}
+d.forEach(function(x,k){x.onclick=function(){go(k);clearInterval(t);t=setInterval(function(){go(c+1)},4500)}});t=setInterval(function(){go(c+1)},4500);
+function pick(c){document.querySelectorAll('.it').forEach(function(x){x.classList.toggle('hide',c!='all'&&x.dataset.cat!=c)});
+document.querySelectorAll('.ftab button,nav a').forEach(function(x){x.classList.toggle('on',x.dataset.cat==c)})}
+document.querySelectorAll('.ftab button,nav a[data-cat]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();pick(a.dataset.cat);var f=document.getElementById('shop');scrollTo({top:f.getBoundingClientRect().top+scrollY-110,behavior:'smooth'})})});
+document.querySelectorAll('nav a:not([data-cat])').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('nav a').forEach(function(x){x.classList.remove('on')});a.classList.add('on')})});
+document.querySelectorAll('.add').forEach(function(b){b.onclick=function(){b.classList.add('ok');b.textContent='담았어요 ✓'}});
+document.querySelectorAll('.sw2').forEach(function(b){b.onclick=function(){b.classList.add('ok');b.textContent='신청됨 ✓'}});})();</script>
+</body></html>
