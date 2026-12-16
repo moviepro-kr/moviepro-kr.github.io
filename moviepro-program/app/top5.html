@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무비 프로 · 다섯 가지 소개 쇼츠 1.1</title>
+<style>
+  :root{
+    --ink:#1F2430; --muted:#5C6170; --line:#E6E2D8; --bg:#F6F3EC; --card:#FFFFFF; --accent:#E2703F;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:17px}
+  header{display:flex;align-items:center;gap:14px;padding:18px 28px;background:var(--card);border-bottom:1px solid var(--line)}
+  header .logo{width:44px;height:44px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center}
+  header h1{margin:0;font-size:22px}
+  header span{color:var(--muted);font-size:15px}
+  main{display:flex;flex-wrap:wrap;gap:28px;padding:24px 28px;align-items:flex-start}
+  .panel{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .box h2{margin:0 0 14px;font-size:19px;display:flex;align-items:center;gap:10px}
+  .box h2 .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+  label{display:block;font-weight:700;font-size:15px;margin:10px 0 6px}
+  .hint{font-weight:400;color:var(--muted);font-size:14px}
+  input[type=text],select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #CFCAC0;border-radius:12px;background:#fff;color:var(--ink)}
+  textarea{resize:vertical;min-height:70px;line-height:1.5}
+  input:focus,select:focus,textarea:focus{outline:3px solid #F2B591;border-color:var(--accent)}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .row > div{flex:1 1 200px;min-width:0}
+  .item{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+  .item .head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px}
+  .file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .file small{color:var(--muted)}
+  button{font:inherit;cursor:pointer;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;padding:0 18px;height:52px}
+  button.main{background:var(--ink);color:#fff}
+  button.rec{background:#D43A2F;border-color:#D43A2F;color:#fff}
+  button.small{height:40px;font-size:15px;padding:0 12px;border-radius:10px}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .stage{flex:0 1 440px;position:sticky;top:20px;display:flex;flex-direction:column;gap:14px;align-items:center}
+  canvas{width:100%;max-width:420px;aspect-ratio:9/16;height:auto;border-radius:22px;background:#000;box-shadow:0 18px 40px rgba(31,36,48,.18)}
+  .ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+  .bar{width:100%;max-width:420px;height:10px;background:#E3DED3;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent)}
+  #msg{min-height:24px;font-size:15px;color:var(--muted);text-align:center;max-width:420px}
+  .tip{font-size:14px;color:var(--muted);line-height:1.6;max-width:420px}
+  .chk{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 12px;cursor:pointer}
+  .chk input{width:24px;height:24px;accent-color:var(--ink)}
+  .vinfo{background:#F6F3EC;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+  .vinfo.err{background:#FDECEA;color:#8A1F14}
+  .vlist{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+  .vrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+  .vrow b{min-width:72px}
+  .vrow span{flex:1 1 160px;min-width:0;color:var(--muted);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vrow em{font-style:normal;font-weight:700;font-size:15px}
+  .vrow em.ok{color:#17703F}
+  .vrow em.no{color:#A35F00}
+  .vbtns{display:flex;gap:10px;flex-wrap:wrap}
+  body.embed{background:transparent}
+  body.embed header{display:none}
+  body.embed main{padding:20px}
+  body.embed .stage{position:static}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="13" width="28" height="24" rx="6"></rect><path d="M18 20v10l8-5z"></path><path d="M40 6v8M36 10h8"></path></svg></div>
+  <h1>다섯 가지 소개 쇼츠 틀</h1><span>무비 프로 · 1.1</span>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="box">
+      <h2><span class="n">1</span>기본 설정</h2>
+      <div class="row">
+        <div>
+          <label for="channel">채널 이름 <span class="hint">(아래쪽에 작게 나와요)</span></label>
+          <input type="text" id="channel" value="@만사픽">
+        </div>
+        <div>
+          <label for="theme">색 묶음</label>
+          <select id="theme">
+            <option value="gold">검정 + 노랑 (영상과 같은 느낌)</option>
+            <option value="history">짙은 밤색 + 금색 (천기누설용)</option>
+            <option value="light">크림색 + 주황 (만사픽용)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="sec">한 가지당 보여 줄 시간 <span class="hint">(목소리가 더 길면 목소리에 맞춰 늘어나요)</span></label>
+          <select id="sec">
+            <option value="3">3초 (빠르게)</option>
+            <option value="4" selected>4초 (보통)</option>
+            <option value="5">5초</option>
+            <option value="6">6초 (천천히)</option>
+          </select>
+        </div>
+        <div>
+          <label for="outro">마지막 인사 자막</label>
+          <input type="text" id="outro" value="구독하고 다음 편도 보세요">
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2><span class="n">2</span>첫 장면 (눈길 끄는 말)</h2>
+      <label for="hookTop">위쪽 작은 줄</label>
+      <input type="text" id="hookTop" value="주방 살림템 수천 개">
+      <label for="hookBig">가운데 큰 줄 <span class="hint">(노란 상자 안에 크게)</span></label>
+      <input type="text" id="hookBig" value="진짜 쓸 건 5개">
+      <label for="hookCap">첫 장면 자막</label>
+      <input type="text" id="hookCap" value="수천 개 중에 딱 다섯 개만 골랐어요">
+    </div>
+
+    <div class="box">
+      <h2><span class="n">3</span>다섯 가지 내용</h2>
+      <div id="items"></div>
+    </div>
+
+    <div class="box" id="voiceBox" hidden>
+      <h2><span class="n">4</span>AI 목소리 <span class="hint">(자막을 그대로 읽어요)</span></h2>
+      <label class="chk"><input type="checkbox" id="useVoice" checked> 영상에 목소리 넣기</label>
+      <div id="vInfo" class="vinfo">목소리 설정을 불러오는 중이에요…</div>
+      <div id="vList" class="vlist"></div>
+      <div class="vbtns">
+        <button type="button" class="main" id="vMake">🎙 목소리 만들기</button>
+        <button type="button" id="vStop" hidden>■ 그만 만들기</button>
+      </div>
+      <p class="hint" style="line-height:1.6;margin:12px 0 0">• 목소리·읽는 느낌·음성 모델은 「⚡ 자동 만들기」 → 🎛 공통 조절판 → 🎙 목소리에서 고른 것을 그대로 써요.<br>• 한 번 만든 목소리는 이 컴퓨터에 저장돼요. 자막을 고치지 않으면 다시 만들지 않아서 돈이 더 들지 않아요.<br>• 자막을 고친 장면만 「다시 만들기 필요」로 바뀌어요.</p>
+    </div>
+  </section>
+
+  <section class="stage">
+    <canvas id="cv" width="1080" height="1920" aria-label="쇼츠 미리 보기 화면"></canvas>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="ctrl">
+      <button class="main" id="play">▶ 미리 보기</button>
+      <button id="stop">■ 멈춤</button>
+      <button class="rec" id="rec">● 영상으로 저장</button>
+    </div>
+    <div id="msg">입력칸을 고치면 미리 보기에 바로 반영돼요.</div>
+    <p class="tip" id="tipSilent">• 이 창에서는 영상이 소리 없이 저장돼요. 무비 프로 프로그램 안 「🏆 다섯 가지」 메뉴에서 열면 AI 목소리를 넣을 수 있어요.<br>• 저장할 때는 영상 길이만큼 기다려야 해요. 그동안 이 창을 닫지 마세요.</p>
+    <p class="tip" id="tipVoice" hidden>• 목소리를 넣으면 장면 길이가 목소리 길이에 맞춰지고, 노란 자막 상자도 읽는 속도에 맞춰 따라가요.<br>• 저장할 때는 영상 길이만큼 기다려야 해요. 그동안 이 화면을 떠나지 마세요.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var W = 1080, H = 1920;
+  var cv = document.getElementById('cv');
+  var ctx = cv.getContext('2d');
+  var FONT = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+  var EMBED = /[?&]embed=1/.test(location.search);
+
+  var THEMES = {
+    gold:    {bg:'#0B0B0C', grid:'rgba(255,255,255,0.05)', bar:'rgba(255,255,255,0.18)', accent:'#F5C518', onAccent:'#111111', text:'#FFFFFF', dim:'#8A857A', card:'#1A1A1C', glow:'rgba(245,197,24,0.18)', sub:'#FF3B3B'},
+    history: {bg:'#17110C', grid:'rgba(255,230,190,0.06)', bar:'rgba(255,230,190,0.18)', accent:'#D9A441', onAccent:'#1A120A', text:'#FBF3E6', dim:'#9C8E7A', card:'#241A12', glow:'rgba(217,164,65,0.18)', sub:'#C23B2A'},
+    light:   {bg:'#FBF6EC', grid:'rgba(31,36,48,0.06)', bar:'rgba(31,36,48,0.14)', accent:'#E8642C', onAccent:'#FFFFFF', text:'#1F2430', dim:'#8C8579', card:'#FFFFFF', glow:'rgba(232,100,44,0.14)', sub:'#E23B2F'}
+  };
+
+  var SAMPLE = [
+    {name:'실리콘 만능 뚜껑', sub:'그릇 크기 상관없이 착', cap:'남은 반찬 그릇에 그냥 덮기만 하면 돼요'},
+    {name:'자석 칼꽂이', sub:'벽에 붙이는 칼 보관', cap:'칼을 벽에 착 붙여서 서랍이 넓어져요'},
+    {name:'접이식 설거지통', sub:'안 쓸 땐 납작하게', cap:'다 쓰고 나면 접어서 틈에 쏙 넣어요'},
+    {name:'전자저울 계량컵', sub:'무게까지 한 번에', cap:'컵에 붓기만 하면 무게가 바로 나와요'},
+    {name:'회전 양념 선반', sub:'돌리면 바로 찾는 양념', cap:'빙글 돌리면 찾는 양념이 바로 보여요'}
+  ];
+
+  var items = SAMPLE.map(function(s){ return {name:s.name, sub:s.sub, cap:s.cap, img:null}; });
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ return $(id).value; }
+  function clean(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function setMsg(m){ $('msg').textContent = m; }
+
+  // ---------- 입력칸 만들기 ----------
+  var box = $('items');
+  function buildItems(){
+    box.innerHTML = '';
+    items.forEach(function(it, i){
+      var d = document.createElement('div');
+      d.className = 'item';
+      d.innerHTML =
+        '<div class="head"><span>' + (i+1) + '번째</span></div>' +
+        '<div class="row"><div><label for="nm'+i+'">이름</label><input type="text" id="nm'+i+'"></div>' +
+        '<div><label for="sb'+i+'">작은 설명</label><input type="text" id="sb'+i+'"></div></div>' +
+        '<label for="cp'+i+'">자막 <span class="hint">(목소리가 이 글을 그대로 읽어요 · 낱말마다 노란 상자가 따라가요)</span></label><textarea id="cp'+i+'"></textarea>' +
+        '<div class="file"><label for="im'+i+'" style="margin:0">사진 (안 넣어도 돼요)</label><input type="file" id="im'+i+'" accept="image/*">' +
+        '<button type="button" class="small" id="rm'+i+'">사진 빼기</button><small id="fn'+i+'">사진 없음 → 큰 숫자로 보여 줘요</small></div>';
+      box.appendChild(d);
+      var nm = d.querySelector('#nm'+i), sb = d.querySelector('#sb'+i), cp = d.querySelector('#cp'+i);
+      nm.value = it.name; sb.value = it.sub; cp.value = it.cap;
+      nm.addEventListener('input', function(){ it.name = nm.value; save(); redraw(); });
+      sb.addEventListener('input', function(){ it.sub = sb.value; save(); redraw(); });
+      cp.addEventListener('input', function(){ it.cap = cp.value; save(); textChanged(); });
+      d.querySelector('#im'+i).addEventListener('change', function(e){
+        var f = e.target.files && e.target.files[0];
+        if(!f) return;
+        var r = new FileReader();
+        r.onload = function(){
+          var im = new Image();
+          im.onload = function(){ it.img = im; d.querySelector('#fn'+i).textContent = f.name; jumpTo(i+1); };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+      });
+      d.querySelector('#rm'+i).addEventListener('click', function(){
+        it.img = null; d.querySelector('#im'+i).value = '';
+        d.querySelector('#fn'+i).textContent = '사진 없음 → 큰 숫자로 보여 줘요'; redraw();
+      });
+      [nm, sb, cp].forEach(function(el){ el.addEventListener('focus', function(){ jumpTo(i+1); }); });
+    });
+  }
+
+  var FIELDS = ['channel','theme','sec','outro','hookTop','hookBig','hookCap'];
+
+  // ---------- 글 저장 (이 컴퓨터 안에만) ----------
+  var KEY = 'movierecipe_top5_v1';
+  function save(){
+    try{
+      var o = {items: items.map(function(it){ return {name:it.name, sub:it.sub, cap:it.cap}; }), useVoice: $('useVoice').checked};
+      FIELDS.forEach(function(f){ o[f] = val(f); });
+      localStorage.setItem(KEY, JSON.stringify(o));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if(!o) return;
+      FIELDS.forEach(function(f){ if(o[f] != null) $(f).value = o[f]; });
+      if(o.items && o.items.length === 5){
+        o.items.forEach(function(s, i){ items[i].name = s.name; items[i].sub = s.sub; items[i].cap = s.cap; });
+      }
+      if(o.useVoice === false) $('useVoice').checked = false;
+    }catch(e){}
+  }
+
+  // =====================================================================
+  //  목소리 (무비 프로 본체에 부탁해서 만듦)
+  // =====================================================================
+  // 장면 7개: 0 = 첫 장면, 1~5 = 다섯 가지, 6 = 마지막 인사
+  var SCENE_NAMES = ['첫 장면', '1번', '2번', '3번', '4번', '5번', '마지막'];
+  function sceneText(k){
+    if(k === 0) return clean(val('hookCap'));
+    if(k === 6) return clean(val('outro'));
+    return clean(items[k-1].cap);
+  }
+  var bridgeOK = false, vinfo = null;          // 본체가 알려 준 지금 목소리 설정
+  var voices = [null, null, null, null, null, null, null]; // {key, buf, secs, wav}
+  var actx = null;
+  function audio(){
+    if(!actx){ var AC = window.AudioContext || window.webkitAudioContext; if(AC) actx = new AC(); }
+    if(actx && actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  function hash(s){ var h = 2166136261; for(var i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + '_' + s.length; }
+  function voiceKeyFor(k){ return vinfo ? hash(vinfo.model + '|' + vinfo.voice + '|' + vinfo.style + '|' + sceneText(k)) : ''; }
+  function voiceOf(k){
+    if(!bridgeOK || !$('useVoice').checked) return null;
+    var v = voices[k];
+    if(!v || !vinfo || !sceneText(k) || v.key !== voiceKeyFor(k)) return null;
+    return v;
+  }
+
+  // 본체와 주고받기
+  var reqId = 0, waiting = {};
+  // 4.10: 본체가 「어두운 화면」(화면 뒤집기)일 때 미리 보기 그림 색이 뒤집혀 보이던 문제 — 그림만 다시 뒤집어 진짜 색으로 보여 줌
+  (function(){var st=document.createElement('style');st.textContent='html.mp2-pdark{--ink:#E9ECF1;--muted:#9AA3B2;--line:#2A2F3A;--bg:#0F1115;--card:#171A21;--accent:#3CC9B4;color-scheme:dark}html.mp2-pdark body{background:var(--bg)}html.mp2-pdark body.embed{background:transparent}html.mp2-pdark input[type=text],html.mp2-pdark select,html.mp2-pdark textarea{background:#0c0e12;border-color:#2A2F3A;color:var(--ink)}html.mp2-pdark input:focus,html.mp2-pdark select:focus,html.mp2-pdark textarea:focus{outline:3px solid #123c36;border-color:var(--accent)}html.mp2-pdark button{background:#1E222B;color:var(--ink);border-color:#3a4150}html.mp2-pdark button.main{background:var(--accent);color:#06201c;border-color:var(--accent)}html.mp2-pdark button.rec{background:#D43A2F;border-color:#D43A2F;color:#fff}html.mp2-pdark .box h2 .n{background:var(--accent);color:#06201c}html.mp2-pdark .bar{background:#2A2F3A}html.mp2-pdark .vinfo{background:#1E222B}html.mp2-pdark .vinfo.err{background:#3a1d1a;color:#ffb4a8}html.mp2-pdark .vrow em.ok{color:#5be3a0}html.mp2-pdark .vrow em.no{color:#f5c26b}html.mp2-pdark .chk input{accent-color:var(--accent)}html.mp2-pdark canvas{box-shadow:0 18px 40px rgba(0,0,0,.5)}';document.head.appendChild(st);
+   window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='mp2-dark'&&e.source===parent)document.documentElement.classList.toggle('mp2-pdark',!!d.on);});
+   try{if(parent!==window)parent.postMessage({type:'mp2-dark-ask'},'*');}catch(err){}})();
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if(!d || d.type !== 'top5-voice-res' || e.source !== parent) return;
+    var w = waiting[d.id]; if(!w) return;
+    delete waiting[d.id]; clearTimeout(w.t); w.ok(d);
+  });
+  function ask(msg, ms){
+    return new Promise(function(ok, no){
+      if(!EMBED || parent === window){ no(new Error('no-bridge')); return; }
+      var id = ++reqId; msg.id = id;
+      waiting[id] = {ok: ok, t: setTimeout(function(){ delete waiting[id]; no(new Error('응답이 없어요. 프로그램을 다시 열어 주세요.')); }, ms || 3000)};
+      try{ parent.postMessage(msg, '*'); }catch(err){ delete waiting[id]; no(err); }
+    });
+  }
+
+  // 만든 목소리 보관함 (이 컴퓨터 · IndexedDB)
+  var dbp = null;
+  function db(){
+    if(dbp) return dbp;
+    dbp = new Promise(function(ok){
+      try{
+        var r = indexedDB.open('movierecipe_top5_voice', 1);
+        r.onupgradeneeded = function(){ r.result.createObjectStore('v'); };
+        r.onsuccess = function(){ ok(r.result); };
+        r.onerror = function(){ ok(null); };
+      }catch(e){ ok(null); }
+    });
+    return dbp;
+  }
+  function dbGet(k){ return db().then(function(d){ return new Promise(function(ok){ if(!d) return ok(null); try{ var q = d.transaction('v').objectStore('v').get(k); q.onsuccess = function(){ ok(q.result || null); }; q.onerror = function(){ ok(null); }; }catch(e){ ok(null); } }); }); }
+  function dbPut(k, v){ return db().then(function(d){ return new Promise(function(ok){ if(!d) return ok(false); try{ var t = d.transaction('v', 'readwrite'); t.objectStore('v').put(v, k); t.oncomplete = function(){ ok(true); }; t.onerror = function(){ ok(false); }; }catch(e){ ok(false); } }); }); }
+
+  function decode(wav){
+    var a = audio(); if(!a) return Promise.reject(new Error('이 화면에서는 소리를 낼 수 없어요.'));
+    return new Promise(function(ok, no){ a.decodeAudioData(wav.slice(0), ok, no); });
+  }
+
+  // 저장해 둔 목소리 찾아 붙이기 (돈 안 듦)
+  var restoring = false;
+  function restoreFromStore(){
+    if(!vinfo || restoring) return Promise.resolve();
+    restoring = true;
+    var jobs = [];
+    for(var k=0;k<7;k++){ (function(k){
+      var key = voiceKeyFor(k);
+      if(!sceneText(k) || (voices[k] && voices[k].key === key)) return;
+      jobs.push(dbGet(key).then(function(rec){
+        if(!rec || !rec.wav || key !== voiceKeyFor(k)) return;
+        return decode(rec.wav).then(function(buf){ voices[k] = {key:key, buf:buf, secs:buf.duration, wav:rec.wav}; }).catch(function(){});
+      }));
+    })(k); }
+    return Promise.all(jobs).then(function(){ restoring = false; renderVoice(); redraw(); }, function(){ restoring = false; });
+  }
+
+  function refreshInfo(){
+    var texts = [];
+    for(var k=0;k<7;k++){ if(sceneText(k) && !voiceOf(k)) texts.push(sceneText(k)); }
+    return ask({type:'top5-voice-info', texts:texts}, 3000).then(function(d){
+      if(!d.ok) throw new Error(d.err || '목소리 설정을 못 불러왔어요.');
+      var first = !bridgeOK;
+      bridgeOK = true; vinfo = d.info;
+      if(first){ $('voiceBox').hidden = false; $('tipSilent').hidden = true; $('tipVoice').hidden = false; }
+      renderVoice();
+      return restoreFromStore();
+    });
+  }
+
+  function missing(){ var m = []; for(var k=0;k<7;k++){ if(sceneText(k) && !voiceOf(k)) m.push(k); } return m; }
+
+  var making = false, stopMaking = false, lastSig = '';
+  function renderVoice(){
+    if(!bridgeOK) return;
+    var sig = JSON.stringify([making, $('useVoice').checked, vinfo, [0,1,2,3,4,5,6].map(function(k){ var v = voiceOf(k); return [sceneText(k), v ? v.secs : (voices[k] ? 'old' : '')]; })]);
+    if(sig === lastSig) return;   // 바뀐 것이 없으면 다시 그리지 않음 (누르던 단추가 사라지지 않게)
+    lastSig = sig;
+    var info = $('vInfo'), list = $('vList'), use = $('useVoice').checked;
+    var miss = missing();
+    if(!use){
+      info.className = 'vinfo';
+      info.textContent = '목소리를 넣지 않아요. 영상은 소리 없이 저장돼요.';
+    } else if(!vinfo.hasKey){
+      info.className = 'vinfo err';
+      info.textContent = '목소리를 만들려면 Gemini API 키가 필요해요. 위쪽 「🔑 키 넣기」에서 키를 넣어 주세요.';
+    } else {
+      info.className = 'vinfo';
+      info.innerHTML = '';
+      var a = document.createElement('div'); a.textContent = '목소리: ' + vinfo.voiceLabel;
+      var b = document.createElement('div'); b.textContent = '읽는 느낌: ' + vinfo.styleLabel;
+      var c = document.createElement('div');
+      c.textContent = miss.length ? ('아직 없는 목소리 ' + miss.length + '개 · 예상 요금 약 ' + (vinfo.won || 0).toLocaleString('ko-KR') + '원 (참고값)') : '모든 장면의 목소리가 준비됐어요. 돈이 더 들지 않아요.';
+      c.style.fontWeight = '700';
+      info.appendChild(a); info.appendChild(b); info.appendChild(c);
+    }
+    list.innerHTML = '';
+    for(var k=0;k<7;k++){ (function(k){
+      var row = document.createElement('div'); row.className = 'vrow';
+      var n = document.createElement('b'); n.textContent = SCENE_NAMES[k];
+      var t = document.createElement('span'); t.textContent = sceneText(k) || '(자막 없음)';
+      var st = document.createElement('em'); var v = voiceOf(k);
+      if(!sceneText(k)){ st.textContent = '읽을 글 없음'; }
+      else if(v){ st.className = 'ok'; st.textContent = '✅ ' + v.secs.toFixed(1) + '초'; }
+      else if(voices[k]){ st.className = 'no'; st.textContent = '다시 만들기 필요'; }
+      else { st.className = 'no'; st.textContent = '아직 없음'; }
+      row.appendChild(n); row.appendChild(t); row.appendChild(st);
+      if(v){
+        var p = document.createElement('button'); p.type = 'button'; p.className = 'small'; p.textContent = '▶ 들어 보기';
+        p.addEventListener('click', function(){ playOne(v.buf); jumpTo(k); });
+        row.appendChild(p);
+      }
+      list.appendChild(row);
+    })(k); }
+    $('vMake').disabled = making || !use || !miss.length;
+    $('vMake').textContent = making ? '🎙 만드는 중…' : (miss.length ? '🎙 목소리 만들기 (' + miss.length + '개)' : '🎙 목소리 다 있어요');
+    $('vStop').hidden = !making;
+  }
+
+  var oneSrc = null;
+  function playOne(buf){
+    var a = audio(); if(!a) return;
+    try{ if(oneSrc) oneSrc.stop(); }catch(e){}
+    oneSrc = a.createBufferSource(); oneSrc.buffer = buf; oneSrc.connect(a.destination); oneSrc.start();
+  }
+
+  function makeVoices(){
+    if(making) return;
+    audio();
+    refreshInfo().then(function(){
+      var miss = missing();
+      if(!miss.length){ setMsg('모든 장면의 목소리가 이미 있어요.'); return; }
+      if(!vinfo.hasKey){ setMsg('Gemini API 키를 먼저 넣어 주세요. (위쪽 「🔑 키 넣기」)'); return; }
+      var ok = window.confirm('AI 목소리 ' + miss.length + '개를 만들어요.\n\n목소리: ' + vinfo.voiceLabel + '\n읽는 느낌: ' + vinfo.styleLabel + '\n예상 요금: 약 ' + (vinfo.won || 0).toLocaleString('ko-KR') + '원 (참고값)\n\n한 장면씩 한 번만 부탁하고, 실패해도 저절로 다시 부탁하지 않아요.\n만들까요?');
+      if(!ok){ setMsg('목소리 만들기를 그만뒀어요. 요금은 들지 않았어요.'); return; }
+      making = true; stopMaking = false; renderVoice();
+      var done = 0;
+      var next = function(idx){
+        if(stopMaking || idx >= miss.length){
+          making = false; renderVoice(); redraw();
+          setMsg(stopMaking ? ('그만 만들었어요. ' + done + '개 만들었어요.') : ('목소리 ' + done + '개를 다 만들었어요! ▶ 미리 보기로 들어 보세요.'));
+          return;
+        }
+        var k = miss[idx], text = sceneText(k), key = voiceKeyFor(k);
+        setMsg(SCENE_NAMES[k] + ' 목소리 만드는 중… (' + (idx+1) + '/' + miss.length + ')');
+        ask({type:'top5-voice', text:text}, 240000).then(function(d){
+          if(!d.ok) throw new Error(d.err || '목소리를 못 만들었어요.');
+          var info = d.info || vinfo;
+          var k2 = hash(info.model + '|' + info.voice + '|' + info.style + '|' + text);
+          return dbPut(k2, {wav:d.wav, secs:d.secs, text:text, at:Date.now()}).then(function(){ return decode(d.wav); }).then(function(buf){
+            if(k2 === key) voices[k] = {key:k2, buf:buf, secs:buf.duration, wav:d.wav};
+            done++; renderVoice(); jumpTo(k); next(idx + 1);
+          });
+        }).catch(function(err){
+          making = false; renderVoice();
+          setMsg('⚠ ' + SCENE_NAMES[k] + ' 목소리를 못 만들었어요: ' + (err && err.message || err) + ' (저절로 다시 부탁하지 않아요)');
+        });
+      };
+      next(0);
+    }).catch(function(err){ setMsg('⚠ ' + (err && err.message || err)); });
+  }
+  $('vMake').addEventListener('click', makeVoices);
+  $('vStop').addEventListener('click', function(){ stopMaking = true; setMsg('지금 만드는 장면까지만 만들고 멈춰요.'); });
+  $('useVoice').addEventListener('change', function(){ save(); renderVoice(); redraw(); });
+
+  var tcTimer = 0;
+  function textChanged(){
+    redraw(); renderVoice();
+    clearTimeout(tcTimer);
+    tcTimer = setTimeout(function(){ if(bridgeOK) refreshInfo().catch(function(){}); }, 700);
+  }
+
+  // ---------- 장면 순서 (목소리가 있으면 목소리 길이에 맞춤) ----------
+  var LEAD = [0.5, 0.45, 0.45, 0.45, 0.45, 0.45, 0.5]; // 장면 시작 뒤 목소리가 나오기까지
+  var TAIL = 0.55;                                    // 목소리 끝난 뒤 쉬는 시간
+  function scenes(){
+    var s = Number(val('sec')) || 4;
+    var base = [3.2, s, s, s, s, s, 3];
+    var list = [], t = 0;
+    for(var k=0;k<7;k++){
+      var v = voiceOf(k), dur = base[k];
+      if(v) dur = Math.max(base[k], LEAD[k] + v.secs + TAIL);
+      list.push({type: k === 0 ? 'intro' : (k === 6 ? 'outro' : 'item'), i: k - 1, k: k, dur: dur, start: t, voice: v, lead: LEAD[k]});
+      t += dur;
+    }
+    return {list:list, total:t};
+  }
+
+  // ---------- 그리기 도우미 ----------
+  function ease(t){ t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3); }
+  function back(t){ t = Math.max(0, Math.min(1, t)); var c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(t-1,3) + c1*Math.pow(t-1,2); }
+  function rr(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+    ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+    ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
+  }
+  function font(size, weight){ ctx.font = (weight || 900) + ' ' + size + 'px ' + FONT; }
+  function fitFont(text, maxW, size, weight){
+    font(size, weight);
+    while(ctx.measureText(text).width > maxW && size > 20){ size -= 2; font(size, weight); }
+    return size;
+  }
+
+  function background(T){
+    ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = T.grid; ctx.lineWidth = 2;
+    for(var x = 0; x <= W; x += 72){ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for(var y = 0; y <= H; y += 72){ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    var g = ctx.createRadialGradient(W/2, 260, 40, W/2, 260, 700);
+    g.addColorStop(0, T.glow); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+
+  function tabs(T, active, p){
+    var m = 56, gap = 14, n = 5, w = (W - m*2 - gap*(n-1)) / n, y = 110, h = 128;
+    for(var i=0;i<n;i++){
+      var x = m + i*(w+gap);
+      var done = i < active, now = i === active;
+      ctx.save();
+      if(now){ ctx.shadowColor = T.accent; ctx.shadowBlur = 30; }
+      rr(x, y, w, h, 18);
+      ctx.fillStyle = (now || done) ? T.card : T.accent;
+      ctx.globalAlpha = done ? 0.85 : 1;
+      ctx.fill();
+      ctx.restore();
+      if(now){ rr(x, y, w, h, 18); ctx.strokeStyle = T.accent; ctx.lineWidth = 5; ctx.stroke(); }
+      if(done || now){
+        ctx.fillStyle = now ? T.accent : T.dim; font(34, 900); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.fillText(String(i+1).padStart(2,'0'), x+16, y+50);
+        ctx.fillStyle = now ? T.text : T.dim;
+        var nm = items[i].name || '';
+        fitFont(nm, w-28, 26, 700);
+        ctx.fillText(nm, x+16, y+100);
+      } else {
+        ctx.fillStyle = T.onAccent; font(60, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(i+1), x+w/2, y+h/2+4);
+      }
+    }
+    var tot = W - m*2;
+    ctx.fillStyle = T.bar; rr(m, y+h+22, tot, 10, 5); ctx.fill();
+    ctx.fillStyle = T.accent; rr(m, y+h+22, Math.max(10, tot * ((active + p) / 5)), 10, 5); ctx.fill();
+  }
+
+  // q: 0~1 (얼마나 읽었는지). byVoice=true면 글자 수에 맞춰 목소리 속도대로 따라감
+  function caption(T, text, q, y, byVoice){
+    var words = (text || '').split(/\s+/).filter(Boolean);
+    if(!words.length) return;
+    font(74, 900);
+    var maxW = W - 140, spaceW = ctx.measureText(' ').width + 10, padX = 18, lines = [], line = [], lw = 0;
+    words.forEach(function(wd){
+      var ww = ctx.measureText(wd).width + padX*2;
+      if(line.length && lw + spaceW + ww > maxW){ lines.push({w:line, width:lw}); line = []; lw = 0; }
+      lw += (line.length ? spaceW : 0) + ww; line.push({t:wd, w:ww});
+    });
+    if(line.length) lines.push({w:line, width:lw});
+    var activeIdx;
+    if(byVoice){
+      var total = 0, cum = [];
+      words.forEach(function(wd){ total += wd.length + 0.6; cum.push(total); });
+      var pos = Math.max(0, Math.min(1, q)) * total; activeIdx = words.length - 1;
+      for(var c=0;c<cum.length;c++){ if(pos < cum[c]){ activeIdx = c; break; } }
+      if(q <= 0) activeIdx = 0;
+    } else {
+      activeIdx = Math.min(words.length - 1, Math.floor(ease(q * 1.15) * words.length));
+    }
+    var k = 0, lh = 112, top = y - (lines.length - 1) * lh / 2;
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    lines.forEach(function(L, li){
+      var x = W/2 - L.width/2, cy = top + li*lh;
+      L.w.forEach(function(o, wi){
+        if(wi) x += spaceW;
+        if(k === activeIdx){
+          rr(x, cy - 52, o.w, 104, 16); ctx.fillStyle = T.accent; ctx.fill();
+          ctx.fillStyle = T.onAccent;
+        } else {
+          ctx.fillStyle = k < activeIdx ? T.text : T.dim;
+        }
+        ctx.fillText(o.t, x + o.w/2, cy + 4);
+        x += o.w; k++;
+      });
+    });
+  }
+  function capProgress(sc, lt, startAt, endPad){
+    if(sc.voice) return {q: (lt - sc.lead) / sc.voice.secs, v: true};
+    return {q: Math.max(0, (lt - startAt) / (sc.dur - endPad)), v: false};
+  }
+
+  function channelTag(T){
+    var name = val('channel') || '';
+    if(!name) return;
+    ctx.beginPath(); ctx.arc(92, 1800, 30, 0, Math.PI*2); ctx.fillStyle = T.accent; ctx.fill();
+    ctx.fillStyle = T.onAccent; font(30, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('▶', 94, 1802);
+    ctx.textAlign = 'left'; ctx.fillStyle = T.text; font(36, 700); ctx.fillText(name, 140, 1802);
+  }
+
+  function coverImage(img, x, y, w, h){
+    var r = Math.max(w / img.width, h / img.height);
+    var iw = img.width * r, ih = img.height * r;
+    ctx.drawImage(img, x + (w - iw)/2, y + (h - ih)/2, iw, ih);
+  }
+
+  // ---------- 장면 그리기 ----------
+  function drawIntro(T, sc, lt){
+    background(T);
+    var a1 = ease(lt / 0.5);
+    ctx.globalAlpha = a1; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = T.text; fitFont(val('hookTop'), W-160, 78, 900);
+    ctx.fillText(val('hookTop'), W/2, 640 + (1 - a1) * 40);
+    ctx.globalAlpha = 1;
+    var s = back((lt - 0.35) / 0.55);
+    if(lt > 0.35){
+      ctx.save(); ctx.translate(W/2, 860); ctx.scale(s, s);
+      var big = val('hookBig'); var fs = fitFont(big, W-260, 150, 900);
+      var bw = ctx.measureText(big).width + 90, bh = fs + 90;
+      ctx.setLineDash([18, 14]); ctx.lineWidth = 6; ctx.strokeStyle = T.accent;
+      rr(-bw/2 - 22, -bh/2 - 22, bw + 44, bh + 44, 28); ctx.stroke(); ctx.setLineDash([]);
+      rr(-bw/2, -bh/2, bw, bh, 22); ctx.fillStyle = T.accent; ctx.fill();
+      ctx.fillStyle = T.onAccent; ctx.fillText(big, 0, 6);
+      ctx.restore();
+    }
+    if(lt > 0.9){
+      var b = back((lt - 0.9) / 0.4);
+      ctx.save(); ctx.translate(W - 170, 742); ctx.rotate(-0.12); ctx.scale(b, b);
+      rr(-90, -40, 180, 80, 40); ctx.fillStyle = T.sub; ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; font(40, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('딱 5개', 0, 3);
+      ctx.restore();
+    }
+    var cp = capProgress(sc, lt, 0.8, 1);
+    caption(T, val('hookCap'), cp.q, 1420, cp.v);
+    channelTag(T);
+  }
+
+  function drawItem(T, sc, lt){
+    var i = sc.i;
+    background(T);
+    var it = items[i], p = lt / sc.dur;
+    tabs(T, i, Math.min(1, p));
+    var a = ease(lt / 0.45);
+    ctx.globalAlpha = a; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    var x0 = 60 - (1 - a) * 80;
+    ctx.fillStyle = T.accent; font(108, 900);
+    var num = String(i+1).padStart(2, '0');
+    ctx.fillText(num, x0, 400);
+    var nw = ctx.measureText(num).width + 30;
+    ctx.fillStyle = T.text; fitFont(it.name, W - 120 - nw, 100, 900);
+    ctx.fillText(it.name, x0 + nw, 400);
+    ctx.fillStyle = T.dim; fitFont(it.sub, W - 140, 42, 700);
+    ctx.fillText(it.sub, x0 + 6, 470);
+    ctx.globalAlpha = 1;
+
+    var s = back((lt - 0.2) / 0.6);
+    if(lt > 0.2){
+      var bx = 110, by = 560, bw = W - 220, bh = 660;
+      ctx.save(); ctx.translate(W/2, by + bh/2); ctx.scale(s, s); ctx.translate(-W/2, -(by + bh/2));
+      ctx.shadowColor = T.accent; ctx.shadowBlur = 40;
+      rr(bx, by, bw, bh, 36); ctx.fillStyle = T.card; ctx.fill();
+      ctx.shadowBlur = 0;
+      if(it.img){
+        ctx.save(); rr(bx, by, bw, bh, 36); ctx.clip(); coverImage(it.img, bx, by, bw, bh); ctx.restore();
+      } else {
+        ctx.beginPath(); ctx.arc(W/2, by + bh/2, 210, 0, Math.PI*2); ctx.fillStyle = T.accent; ctx.fill();
+        ctx.fillStyle = T.onAccent; font(260, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(i+1), W/2, by + bh/2 + 14);
+      }
+      rr(bx, by, bw, bh, 36); ctx.lineWidth = 6; ctx.strokeStyle = T.accent; ctx.stroke();
+      var tagT = it.sub || it.name;
+      if(tagT){
+        ctx.save(); ctx.translate(bx + 40, by - 6); ctx.rotate(-0.07);
+        font(40, 900); var tw = ctx.measureText(tagT).width + 50;
+        rr(0, -36, tw, 72, 16); ctx.fillStyle = T.accent; ctx.fill();
+        ctx.fillStyle = T.onAccent; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(tagT, 25, 2);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    var cp = capProgress(sc, lt, 0.4, 0.8);
+    caption(T, it.cap, cp.q, 1420, cp.v);
+    channelTag(T);
+  }
+
+  function drawOutro(T, sc, lt){
+    background(T);
+    var s = back(lt / 0.6), pulse = 1 + Math.sin(lt * 6) * 0.03 * Math.min(1, lt);
+    ctx.save(); ctx.translate(W/2, 880); ctx.scale(s * pulse, s * pulse);
+    ctx.shadowColor = T.sub; ctx.shadowBlur = 50;
+    rr(-260, -95, 520, 190, 95); ctx.fillStyle = T.sub; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.arc(-140, 0, 52, 0, Math.PI*2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.fillStyle = T.sub; font(52, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('▶', -136, 3);
+    ctx.fillStyle = '#FFFFFF'; font(96, 900); ctx.fillText('구독', 60, 6);
+    ctx.restore();
+    var cp = capProgress(sc, lt, 0.5, 0.8);
+    caption(T, val('outro'), cp.q, 1420, cp.v);
+    channelTag(T);
+  }
+
+  function drawAt(t){
+    var T = THEMES[val('theme')] || THEMES.gold;
+    var S = scenes(), list = S.list, sc = list[list.length - 1];
+    for(var k = 0; k < list.length; k++){ if(t < list[k].start + list[k].dur){ sc = list[k]; break; } }
+    var lt = Math.max(0, Math.min(sc.dur, t - sc.start));
+    ctx.save();
+    if(sc.type === 'intro') drawIntro(T, sc, lt);
+    else if(sc.type === 'item') drawItem(T, sc, lt);
+    else drawOutro(T, sc, lt);
+    ctx.restore();
+    if(lt < 0.12 && t > 0.05){ ctx.fillStyle = 'rgba(255,255,255,' + (0.25 * (1 - lt/0.12)) + ')'; ctx.fillRect(0, 0, W, H); }
+    $('prog').style.width = (Math.min(1, t / S.total) * 100) + '%';
+  }
+
+  // ---------- 재생 (목소리가 있으면 소리 시계에 맞춰 그림을 그림) ----------
+  var playing = false, cur = 1.6, raf = 0, onEnd = null, sources = [], clock = null, plan = null;
+  function loop(){
+    var t = Math.max(0, clock());
+    if(t >= plan.total){ drawAt(plan.total - 0.001); stopPlay(); if(onEnd){ var f = onEnd; onEnd = null; f(); } return; }
+    cur = t; drawAt(t); raf = requestAnimationFrame(loop);
+  }
+  function startPlay(dest){
+    stopPlay();
+    plan = scenes();
+    var hasVoice = plan.list.some(function(sc){ return sc.voice; });
+    var a = (hasVoice || dest) ? audio() : null;
+    if(a){
+      var t0 = a.currentTime + 0.15;
+      plan.list.forEach(function(sc){
+        if(!sc.voice) return;
+        var src = a.createBufferSource(); src.buffer = sc.voice.buf;
+        src.connect(a.destination); if(dest) src.connect(dest);
+        src.start(t0 + sc.start + sc.lead); sources.push(src);
+      });
+      clock = function(){ return a.currentTime - t0; };
+    } else {
+      var p0 = performance.now();
+      clock = function(){ return (performance.now() - p0) / 1000; };
+    }
+    playing = true; raf = requestAnimationFrame(loop);
+  }
+  function stopPlay(){
+    playing = false; cancelAnimationFrame(raf);
+    sources.forEach(function(s){ try{ s.stop(); }catch(e){} }); sources = [];
+  }
+  function redraw(){ if(!playing) drawAt(cur); }
+  function jumpTo(k){
+    if(playing) return;
+    var sc = scenes().list[k]; if(!sc) return;
+    cur = sc.start + Math.min(sc.dur * 0.75, 2.6); drawAt(cur);
+  }
+
+  $('play').addEventListener('click', function(){
+    setMsg(missing().length && bridgeOK && $('useVoice').checked && voices.some(Boolean) ? '미리 보기 중이에요. (목소리가 없는 장면은 조용해요)' : '미리 보기 중이에요.');
+    startPlay(null);
+  });
+  $('stop').addEventListener('click', function(){ stopPlay(); onEnd = null; setMsg('멈췄어요.'); });
+
+  // ---------- 영상으로 저장 ----------
+  var recording = false;
+  $('rec').addEventListener('click', function(){
+    if(recording) return;
+    if(!cv.captureStream || !window.MediaRecorder){ setMsg('이 화면에서는 저장이 안 돼요. 크롬이나 엣지로 열어 주세요.'); return; }
+    var wantVoice = bridgeOK && $('useVoice').checked;
+    var have = 0; for(var k=0;k<7;k++) if(voiceOf(k)) have++;
+    var miss = wantVoice ? missing() : [];
+    if(wantVoice && miss.length){
+      var go = window.confirm(have ? ('목소리가 없는 장면이 ' + miss.length + '개 있어요. 그 장면은 소리 없이 저장돼요.\n그대로 저장할까요?\n\n(「🎙 목소리 만들기」를 먼저 누르면 모든 장면에 목소리가 들어가요)')
+                                   : ('아직 목소리를 만들지 않았어요. 소리 없이 저장할까요?\n\n(「🎙 목소리 만들기」를 먼저 누르면 목소리가 들어가요)'));
+      if(!go) return;
+    }
+    var withAudio = have > 0 && wantVoice;
+    var types = withAudio ? ['video/mp4;codecs="avc1.42E01E,mp4a.40.2"', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+                          : ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+    var mime = types.filter(function(t){ return MediaRecorder.isTypeSupported(t); })[0];
+    if(!mime){ setMsg('이 화면에서는 저장이 안 돼요.'); return; }
+    var vstream = cv.captureStream(30), dest = null, tracks = vstream.getVideoTracks();
+    if(withAudio){
+      var a = audio();
+      if(a && a.createMediaStreamDestination){ dest = a.createMediaStreamDestination(); tracks = tracks.concat(dest.stream.getAudioTracks()); }
+    }
+    var stream = new MediaStream(tracks), chunks = [];
+    var rec;
+    try{ rec = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 8000000, audioBitsPerSecond: 160000}); }
+    catch(e){ setMsg('저장을 시작하지 못했어요: ' + e.message); return; }
+    recording = true;
+    var btns = ['play', 'stop', 'rec', 'vMake'].map(function(id){ return $(id); });
+    btns.forEach(function(b){ b.disabled = true; });
+    rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = function(){
+      recording = false;
+      var ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+      var blob = new Blob(chunks, {type: mime.split(';')[0]});
+      var a2 = document.createElement('a');
+      a2.href = URL.createObjectURL(blob);
+      a2.download = '다섯가지쇼츠_' + new Date().toISOString().slice(0,10) + '.' + ext;
+      document.body.appendChild(a2); a2.click(); a2.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a2.href); }, 4000);
+      btns.forEach(function(b){ b.disabled = false; }); lastSig = ''; renderVoice();
+      setMsg('저장했어요! 다운로드 폴더를 확인해 주세요. (' + ext + ' 파일 · ' + (withAudio ? '목소리 있음' : '소리 없음') + ')');
+    };
+    cur = 0; drawAt(0);
+    rec.start(250);
+    setMsg('영상으로 저장하는 중이에요… 약 ' + Math.round(scenes().total) + '초 걸려요.' + (withAudio ? ' (목소리가 같이 나와요)' : ''));
+    onEnd = function(){ setTimeout(function(){ rec.stop(); }, 400); };
+    startPlay(dest);
+  });
+
+  // ---------- 무비 프로 안에 들어갔을 때 ----------
+  if(EMBED){
+    document.body.classList.add('embed');
+    var sendH = function(){ try{ parent.postMessage({type:'top5-height', h: document.documentElement.scrollHeight + 4}, '*'); }catch(e){} };
+    window.addEventListener('load', sendH); window.addEventListener('resize', sendH);
+    try{ new ResizeObserver(sendH).observe(document.body); }catch(e){ setInterval(sendH, 1500); }
+    // 조절판에서 목소리를 바꾸고 돌아오면 다시 확인 (돈 안 듦)
+    window.addEventListener('focus', function(){ if(bridgeOK && !making) refreshInfo().catch(function(){}); });
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden && bridgeOK && !making) refreshInfo().catch(function(){}); });
+  }
+
+  // ---------- 시작 ----------
+  try{
+    if(!localStorage.getItem(KEY)){
+      var br = JSON.parse(localStorage.getItem('trendRadarPRO1.brand') || '{}') || {};
+      if(br.name) $('channel').value = br.name.charAt(0) === '@' ? br.name : '@' + br.name;
+    }
+  }catch(e){}
+  load();
+  buildItems();
+  FIELDS.forEach(function(f){
+    var el = $(f);
+    var isText = (f === 'hookCap' || f === 'outro');
+    el.addEventListener('input', function(){ save(); if(isText) textChanged(); else redraw(); });
+    el.addEventListener('change', function(){ save(); redraw(); });
+  });
+  ['hookTop','hookBig','hookCap'].forEach(function(f){ $(f).addEventListener('focus', function(){ jumpTo(0); }); });
+  $('outro').addEventListener('focus', function(){ jumpTo(6); });
+  drawAt(cur);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+  if(EMBED) refreshInfo().catch(function(){ /* 본체 통로가 없으면 목소리 칸을 숨긴 채로 씀 */ });
+})();
+</script>
+</body>
+</html>

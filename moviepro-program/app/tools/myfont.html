@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 글씨로 폰트 만들기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<script src="opentype.min.js"></script>
+<style>
+:root{--bg:#fbf7f0;--ink:#2a2420;--sub:#857a6e;--line:#eadfce;--accent:#c2410c;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕",sans-serif;font-size:18px;line-height:1.5}
+header{padding:14px 20px;background:#fff;border-bottom:2px solid var(--line)}
+h1{margin:0;font-family:Jua,sans-serif;font-size:30px;color:var(--accent)}
+header p{margin:2px 0 0;color:var(--sub);font-size:16px}
+main{max-width:1150px;margin:0 auto;padding:16px}
+.step{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.step h2{margin:0 0 10px;font-size:20px}
+.step h2 span{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:30px;height:30px;text-align:center;line-height:30px;margin-right:8px;font-size:17px}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button{padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.on{background:#2a2420;border-color:#2a2420;color:#fff}
+input[type=text],textarea{padding:9px;border:2px solid var(--line);border-radius:10px;width:100%}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick button{font-size:15px;padding:4px 11px;border-radius:999px}
+.chars{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ch{width:58px;height:66px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--sub);position:relative;padding:2px}
+.ch img{width:40px;height:40px}
+.ch b{font-size:22px;color:#d6cbbb}
+.ch.cur{border-color:var(--accent);box-shadow:0 0 0 3px #fbd5c2}
+.ch.done{border-color:#9bd3ad}
+.work{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.work{grid-template-columns:1fr}}
+.padwrap{position:relative;width:400px;height:400px;max-width:90vw;max-height:90vw}
+#pad{width:100%;height:100%;border:2px solid var(--line);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+.guide{position:absolute;inset:0;pointer-events:none}
+.big{font-size:42px;font-family:Jua,sans-serif;color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#src{max-width:100%;border:2px dashed var(--line);border-radius:12px;cursor:crosshair;touch-action:none;display:none}
+.prev{font-size:56px;line-height:1.35;padding:14px;border:2px solid var(--line);border-radius:12px;min-height:110px;background:#fff;word-break:break-all}
+.hint{color:var(--sub);font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a2420;color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+.tabs button{border-radius:10px 10px 0 0}
+</style>
+<script>
+/* 무비 프로 8.15: 도구를 프로그램 안에서 쓰기 위한 연결 — 저장은 다운로드 폴더로, AI 단추는 숨김 */
+window.claude={use:async n=>n==='downloads'?{save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}}:null};
+</script>
+</head>
+<body>
+<header>
+  <h1>✍️ 내 글씨로 폰트 만들기</h1>
+  <p>손으로 쓴 글씨나 사진 속 글자로, 컴퓨터에 설치할 수 있는 나만의 글씨체(폰트) 파일을 만듭니다.</p>
+</header>
+<main>
+  <div class="step">
+    <h2><span>1</span>어떤 글자를 만들까요?</h2>
+    <p class="hint" style="margin-top:0">한글은 글자가 1만 개가 넘어서 다 만들기 어렵습니다. <b>자주 쓰는 글자만</b> 골라 만드세요. (예: 채널 이름, 내 이름, 숫자)</p>
+    <input type="text" id="want" value="도담무비프로0123456789">
+    <div class="quick">
+      <button data-q="0123456789">숫자</button>
+      <button data-q="ABCDEFGHIJKLMNOPQRSTUVWXYZ">영어 대문자</button>
+      <button data-q="abcdefghijklmnopqrstuvwxyz">영어 소문자</button>
+      <button data-q="!?.,~♥">기호</button>
+      <button data-q="동물의속마음">동물의 속마음</button>
+      <button data-q="구독좋아요알림설정">구독·좋아요</button>
+    </div>
+    <div class="row"><button class="main" id="setChars">이 글자들로 칸 만들기</button><span class="hint" id="cnt"></span></div>
+    <div class="chars" id="chars"></div>
+  </div>
+
+  <div class="step">
+    <h2><span>2</span>글자 하나씩 채우기 — 지금 글자: <span class="big" id="curCh"></span></h2>
+    <div class="tabs row" style="margin:0 0 6px"><button class="on" data-t="draw">🖊 직접 쓰기</button><button data-t="photo">🖼 사진에서 오려 오기</button></div>
+    <div id="t-draw" class="work">
+      <div>
+        <div class="padwrap"><canvas id="pad" width="200" height="200"></canvas><svg class="guide" viewBox="0 0 200 200"><line x1="0" x2="200" y1="160" y2="160" stroke="#f3b9a0" stroke-dasharray="4 4"/><line x1="0" x2="200" y1="20" y2="20" stroke="#eee" stroke-dasharray="4 4"/><text x="4" y="157" font-size="8" fill="#f3b9a0">글자 바닥선</text></svg></div>
+      </div>
+      <div>
+        <div class="row">펜 굵기 <input type="range" id="pen" min="3" max="30" value="12"><span id="penv">12</span></div>
+        <div class="row"><button id="pPen" class="on">🖊 펜</button><button id="pErase">🧽 지우개</button><button id="pUndo">↶ 한 번 취소</button><button id="pClear">🗑 다 지우기</button></div>
+        <div class="row"><button class="main" id="pSave">✔ 이 글자 저장하고 다음으로</button></div>
+        <p class="hint">마우스나 손가락으로 크게 쓰세요. 점선 <b>「글자 바닥선」</b>에 글자 아래를 맞추면 줄이 고르게 나옵니다. 한글은 칸을 거의 꽉 채워 쓰세요.</p>
+      </div>
+    </div>
+    <div id="t-photo" style="display:none">
+      <div class="row"><button id="pickSrc">사진 고르기</button><input type="file" id="srcIn" accept="image/*" hidden><span class="hint">흰 종이에 검은 펜으로 쓴 글씨가 가장 잘 됩니다.</span></div>
+      <canvas id="src"></canvas>
+      <div class="row">진하기 기준 <input type="range" id="thr" min="20" max="235" value="128"><label><input type="checkbox" id="inv"> 어두운 바탕에 밝은 글씨</label></div>
+      <div class="row"><button class="main" id="cutSave">✔ 네모 친 부분을 지금 글자로</button><span class="hint">사진 위에서 글자 하나를 <b>끌어서 네모</b>로 둘러싸세요.</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2><span>3</span>써 보고 저장하기</h2>
+    <div class="row"><label style="flex:1">글씨체 이름 <input type="text" id="fname" value="도담체"></label></div>
+    <div class="row">글자 사이 간격 <input type="range" id="gap" min="-100" max="200" value="40"> <button class="main" id="build">👀 내 글씨체로 써 보기</button></div>
+    <textarea id="ptext" rows="2">도담무비프로 2026</textarea>
+    <div class="prev" id="prev"><span class="hint" style="font-size:16px">「써 보기」를 누르면 여기에 내 글씨체로 나옵니다. (만들지 않은 글자는 보통 글씨로 나옵니다)</span></div>
+    <div class="row">
+      <button class="main" id="saveTtf">💾 폰트 파일(.ttf) 저장</button>
+      <button id="savePng">📷 이 글씨로 사진 저장</button>
+      <button id="saveProj">📁 하던 것 저장</button>
+      <button id="loadProj">📂 하던 것 불러오기</button><input type="file" id="projIn" accept=".json" hidden>
+    </div>
+    <p class="hint">저장한 .ttf 파일을 두 번 누르고 <b>「설치」</b>를 누르면 컴퓨터에 깔립니다. 그다음 캡컷·한글·파워포인트의 글씨체 목록에서 정한 이름을 고르면 됩니다.</p>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const S=200,BASE=160;
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove("show"),2400)}
+let chars=[],glyphs={},cur=null,dl=null,previewName=null,fontBuf=null;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// chars
+function setChars(str){chars=[...new Set([...str].filter(c=>c.trim()))];if(!cur||!chars.includes(cur))cur=chars[0]||null;drawChars();loadPad()}
+function drawChars(){$("#chars").innerHTML=chars.map(c=>`<div class="ch${c===cur?" cur":""}${glyphs[c]?" done":""}" data-c="${c.replace(/"/g,"&quot;")}">${glyphs[c]?`<img src="${glyphs[c]}">`:`<b>${c.replace(/</g,"&lt;")}</b>`}<span>${glyphs[c]?"완료":"비어 있음"}</span></div>`).join("");
+ document.querySelectorAll(".ch").forEach(d=>d.onclick=()=>{cur=d.dataset.c;drawChars();loadPad()});$("#curCh").textContent=cur||"";const n=chars.filter(c=>glyphs[c]).length;$("#cnt").textContent=chars.length?`${chars.length}글자 중 ${n}개 완료`:"";store.set("mf_state",{want:$("#want").value,glyphs})}
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("#want").value+=b.dataset.q});
+$("#setChars").onclick=()=>setChars($("#want").value);
+// pad
+const pad=$("#pad"),px=pad.getContext("2d");let erase=false,hist=[];
+function clearPad(){px.fillStyle="#fff";px.fillRect(0,0,S,S)}
+function loadPad(){clearPad();hist=[];if(cur&&glyphs[cur]){const im=new Image();im.onload=()=>px.drawImage(im,0,0);im.src=glyphs[cur]}}
+function pp(e){const r=pad.getBoundingClientRect();return[(e.clientX-r.left)/r.width*S,(e.clientY-r.top)/r.height*S]}
+let drawing=false,lastP=null;
+pad.onpointerdown=e=>{hist.push(px.getImageData(0,0,S,S));if(hist.length>30)hist.shift();drawing=true;lastP=pp(e);pad.setPointerCapture(e.pointerId);dot(lastP)};
+pad.onpointermove=e=>{if(!drawing)return;const p=pp(e);px.strokeStyle=erase?"#fff":"#000";px.lineWidth=+$("#pen").value*(erase?2:1);px.lineCap=px.lineJoin="round";px.beginPath();px.moveTo(...lastP);px.lineTo(...p);px.stroke();lastP=p};
+pad.onpointerup=()=>drawing=false;
+function dot(p){px.fillStyle=erase?"#fff":"#000";px.beginPath();px.arc(p[0],p[1],+$("#pen").value*(erase?1:.5),0,7);px.fill()}
+$("#pen").oninput=e=>$("#penv").textContent=e.target.value;
+$("#pPen").onclick=()=>{erase=false;$("#pPen").classList.add("on");$("#pErase").classList.remove("on")};
+$("#pErase").onclick=()=>{erase=true;$("#pErase").classList.add("on");$("#pPen").classList.remove("on")};
+$("#pUndo").onclick=()=>{const h=hist.pop();if(h)px.putImageData(h,0,0)};
+$("#pClear").onclick=()=>{hist.push(px.getImageData(0,0,S,S));clearPad()};
+function hasInk(ctx){const d=ctx.getImageData(0,0,S,S).data;for(let i=0;i<d.length;i+=4)if(d[i]<128)return true;return false}
+function next(){const i=chars.indexOf(cur);const rest=[...chars.slice(i+1),...chars.slice(0,i)].find(c=>!glyphs[c]);if(rest)cur=rest;drawChars();loadPad()}
+$("#pSave").onclick=()=>{if(!cur){toast("먼저 1번에서 칸을 만드세요");return}if(!hasInk(px)){delete glyphs[cur];drawChars();toast("빈 칸이라 지웠습니다");return}glyphs[cur]=pad.toDataURL();toast(`「${cur}」 저장했습니다`);next()};
+// tabs
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x===b));$("#t-draw").style.display=b.dataset.t==="draw"?"":"none";$("#t-photo").style.display=b.dataset.t==="photo"?"":"none"});
+// photo crop
+const src=$("#src"),sx=src.getContext("2d");let srcImg=null,box=null,bd=null;
+$("#pickSrc").onclick=()=>$("#srcIn").click();
+$("#srcIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));src.width=im.width*k;src.height=im.height*k;srcImg=im;box=null;src.style.display="block";redrawSrc()};im.src=URL.createObjectURL(f);e.target.value=""};
+function redrawSrc(){if(!srcImg)return;sx.drawImage(srcImg,0,0,src.width,src.height);if(box){sx.strokeStyle="#c2410c";sx.lineWidth=Math.max(2,src.width/300);sx.setLineDash([10,6]);sx.strokeRect(box.x,box.y,box.w,box.h);sx.setLineDash([])}}
+function sp(e){const r=src.getBoundingClientRect();return[(e.clientX-r.left)/r.width*src.width,(e.clientY-r.top)/r.height*src.height]}
+src.onpointerdown=e=>{bd=sp(e);src.setPointerCapture(e.pointerId)};
+src.onpointermove=e=>{if(!bd)return;const p=sp(e);box={x:Math.min(bd[0],p[0]),y:Math.min(bd[1],p[1]),w:Math.abs(p[0]-bd[0]),h:Math.abs(p[1]-bd[1])};redrawSrc()};
+src.onpointerup=()=>bd=null;
+$("#cutSave").onclick=()=>{if(!cur){toast("먼저 1번에서 칸을 만드세요");return}if(!box||box.w<5||box.h<5){toast("사진 위에서 글자를 네모로 둘러싸 주세요");return}
+ const c=document.createElement("canvas");c.width=box.w;c.height=box.h;const cx=c.getContext("2d");cx.drawImage(src,box.x,box.y,box.w,box.h,0,0,box.w,box.h);// redraw w/o rect
+ cx.drawImage(srcImg,box.x/src.width*srcImg.width,box.y/src.height*srcImg.height,box.w/src.width*srcImg.width,box.h/src.height*srcImg.height,0,0,box.w,box.h);
+ const d=cx.getImageData(0,0,c.width,c.height),thr=+$("#thr").value,inv=$("#inv").checked;let minx=1e9,miny=1e9,maxx=-1,maxy=-1;
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4;let g=(d.data[i]*.3+d.data[i+1]*.59+d.data[i+2]*.11);if(inv)g=255-g;const ink=g<thr;const v=ink?0:255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;if(ink){minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y)}}
+ if(maxx<0){toast("글씨가 안 보입니다. 「진하기 기준」을 움직여 보세요");return}cx.putImageData(d,0,0);
+ const w=maxx-minx+1,h=maxy-miny+1,isWide=/[가-힣]/.test(cur);const room=isWide?150:140;const k=Math.min(room/w,room/h);const dw=w*k,dh=h*k;
+ clearPad();px.imageSmoothingEnabled=true;const top=/[a-z]/.test(cur)?BASE-dh:(isWide?(BASE+10)/2-dh/2+5:BASE-dh);px.drawImage(c,minx,miny,w,h,(S-dw)/2,Math.max(5,top),dw,dh);
+ glyphs[cur]=pad.toDataURL();toast(`「${cur}」 저장했습니다`);next();box=null;redrawSrc()};
+// tracing
+function bitmap(url){return new Promise(r=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.filter="blur(1.2px)";x.fillStyle="#fff";x.fillRect(0,0,S,S);x.drawImage(im,0,0);const d=x.getImageData(0,0,S,S).data;const b=new Uint8Array(S*S);for(let i=0;i<S*S;i++)b[i]=d[i*4]<128?1:0;r(b)};im.src=url})}
+function trace(b){const at=(x,y)=>x>=0&&y>=0&&x<S&&y<S&&b[y*S+x];const edges=new Map();const add=(x1,y1,x2,y2)=>{const k=x1+","+y1;if(!edges.has(k))edges.set(k,[]);edges.get(k).push([x2,y2])};
+ for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(at(x,y)){if(!at(x,y-1))add(x,y,x+1,y);if(!at(x+1,y))add(x+1,y,x+1,y+1);if(!at(x,y+1))add(x+1,y+1,x,y+1);if(!at(x-1,y))add(x,y+1,x,y)}
+ const loops=[];for(const[k,list]of edges){while(list.length){const start=k.split(",").map(Number);let p=start,loop=[start];let nx=list.pop();let guard=0;while(guard++<100000){const kk=nx[0]+","+nx[1];if(nx[0]===start[0]&&nx[1]===start[1])break;loop.push(nx);const l=edges.get(kk);if(!l||!l.length)break;nx=l.pop()}if(loop.length>3)loops.push(loop)}}
+ return loops.map(l=>simplify(l,0.9)).filter(l=>l.length>=3)}
+function simplify(pts,eps){// close loop DP
+ const dp=(a)=>{if(a.length<3)return a;let md=0,mi=0;const[x1,y1]=a[0],[x2,y2]=a[a.length-1];const L=Math.hypot(x2-x1,y2-y1)||1;for(let i=1;i<a.length-1;i++){const d=Math.abs((y2-y1)*a[i][0]-(x2-x1)*a[i][1]+x2*y1-y2*x1)/L;if(d>md){md=d;mi=i}}if(md>eps){const l=dp(a.slice(0,mi+1)),r=dp(a.slice(mi));return l.slice(0,-1).concat(r)}return[a[0],a[a.length-1]]};
+ const h=Math.floor(pts.length/2);const r=dp(pts.slice(0,h+1)).slice(0,-1).concat(dp(pts.slice(h).concat([pts[0]])).slice(0,-1));return r}
+async function makeFont(){if(!window.opentype){toast("폰트 도구를 불러오지 못했습니다. 새로고침 해 주세요");return null}
+ const done=chars.filter(c=>glyphs[c]);Object.keys(glyphs).forEach(c=>{if(!done.includes(c))done.push(c)});if(!done.length){toast("저장한 글자가 아직 없습니다");return null}
+ const U=5,gap=+$("#gap").value;const list=[new opentype.Glyph({name:".notdef",unicode:0,advanceWidth:600,path:new opentype.Path()}),new opentype.Glyph({name:"space",unicode:32,advanceWidth:/[가-힣]/.test(done.join(""))?400:300,path:new opentype.Path()})];
+ for(const c of done){const loops=trace(await bitmap(glyphs[c]));const path=new opentype.Path();let minx=1e9,maxx=-1e9;
+  loops.forEach(l=>{l.forEach(([x])=>{minx=Math.min(minx,x);maxx=Math.max(maxx,x)})});
+  const wide=/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(c);const shift=wide?0:-minx+10;const adv=wide?1000+gap:Math.max(250,(maxx-minx+20)*U+gap);
+  loops.forEach(l=>{l.forEach(([x,y],i)=>{const fx=(x+shift)*U,fy=(BASE-y)*U;i?path.lineTo(fx,fy):path.moveTo(fx,fy)});path.close()});
+  list.push(new opentype.Glyph({name:"u"+c.codePointAt(0).toString(16).toUpperCase(),unicode:c.codePointAt(0),advanceWidth:Math.round(adv),path}))}
+ const fam=($("#fname").value.trim()||"MyFont");const ps="DodamFont"+Date.now().toString(36);
+ const font=new opentype.Font({familyName:fam,styleName:"Regular",unitsPerEm:1000,ascender:800,descender:-200,glyphs:list});font.names.postScriptName={en:ps};
+ return font.toArrayBuffer()}
+$("#build").onclick=async()=>{const b=$("#build");b.disabled=true;b.textContent="만드는 중…";try{const buf=await makeFont();if(buf){fontBuf=buf;previewName="Prev"+Date.now();const ff=new FontFace(previewName,buf);await ff.load();document.fonts.add(ff);showPrev()}}catch(e){console.error(e);toast("만드는 중 문제가 생겼습니다")}b.disabled=false;b.textContent="👀 내 글씨체로 써 보기"};
+function showPrev(){const p=$("#prev");p.textContent=$("#ptext").value;p.style.fontFamily=previewName?`"${previewName}", "Malgun Gothic", sans-serif`:""}
+$("#ptext").oninput=()=>{if(previewName)showPrev()};
+async function save(name,blob){if(!dl){toast("이 화면에서는 저장할 수 없습니다");return}try{await dl.save({filename:name,data:blob});toast("저장했습니다")}catch(e){toast(e&&e.code==="declined"?"저장을 취소했습니다":"저장하지 못했습니다")}}
+$("#saveTtf").onclick=async()=>{const buf=await makeFont();if(!buf)return;save(($("#fname").value.trim()||"내글씨체")+".ttf",new Blob([buf],{type:"font/ttf"}))};
+$("#savePng").onclick=async()=>{if(!previewName){toast("먼저 「써 보기」를 눌러 주세요");return}const t=$("#ptext").value||" ";const c=document.createElement("canvas"),x=c.getContext("2d");const fs=200;x.font=`${fs}px "${previewName}", sans-serif`;const lines=t.split("\n");const w=Math.max(...lines.map(l=>x.measureText(l).width))+80;c.width=Math.ceil(w);c.height=Math.ceil(lines.length*fs*1.25+60);x.font=`${fs}px "${previewName}", sans-serif`;x.fillStyle="#000";x.textBaseline="top";lines.forEach((l,i)=>x.fillText(l,40,30+i*fs*1.25));c.toBlob(b=>save("내글씨.png",b),"image/png")};
+$("#saveProj").onclick=()=>save("내글씨체_작업.json",new Blob([JSON.stringify({want:$("#want").value,fname:$("#fname").value,glyphs})],{type:"application/json"}));
+$("#loadProj").onclick=()=>$("#projIn").click();
+$("#projIn").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);glyphs=d.glyphs||{};$("#want").value=d.want||"";if(d.fname)$("#fname").value=d.fname;setChars($("#want").value);toast("불러왔습니다")}catch(er){toast("이 파일은 열 수 없습니다")}});e.target.value=""};
+(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){}if(!dl)["#saveTtf","#savePng","#saveProj"].forEach(s=>$(s).style.display="none")})();
+const st=store.get("mf_state",null);if(st){glyphs=st.glyphs||{};if(st.want)$("#want").value=st.want}
+setChars($("#want").value);
+</script>
+</body>
+</html>

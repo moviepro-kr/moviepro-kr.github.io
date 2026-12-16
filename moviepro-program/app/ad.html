@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무비 프로 · 광고 대행</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1f2328; --sub:#5b6270; --line:#e2ddd2;
+  --red:#e8553f; --orange:#f29b30; --green:#2f9e6b; --blue:#2f6fde; --purple:#7a55d4; --teal:#1595a3; --gray:#6b7280;
+  --main:var(--red);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:18px;line-height:1.6;padding-bottom:80px}
+header{background:var(--main);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+header h1{margin:0;font-size:24px}
+header .ver{opacity:.85;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:18px}
+.screen{display:none}
+.screen.on{display:block}
+h2{font-size:26px;margin:6px 0 4px}
+.lead{color:var(--sub);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:21px}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+label small{font-weight:normal;color:var(--sub)}
+input[type=text],input[type=number],input[type=password],input[type=tel],input[type=email],textarea,select{
+  width:100%;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff;font-family:inherit}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--main)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.row,.row3{grid-template-columns:1fr}}
+button{font-size:18px;font-family:inherit;border:none;border-radius:12px;padding:13px 20px;cursor:pointer;background:var(--main);color:#fff;font-weight:bold}
+button.big{font-size:21px;padding:16px 26px;width:100%;margin-top:16px}
+button.sub{background:#fff;color:var(--ink);border:2px solid var(--line)}
+button.small{font-size:15px;padding:7px 12px;border-radius:8px}
+button.danger{background:#fff;color:#c0392b;border:2px solid #f0c4bd}
+button:disabled{opacity:.5;cursor:wait}
+.status{margin-top:10px;font-weight:bold;color:var(--main);min-height:4px}
+.status.err{color:#c0392b}
+.status.ok{color:var(--green)}
+/* 처음 화면 타일 */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{border-radius:20px;padding:22px;color:#fff;cursor:pointer;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.tile:active{transform:translateY(2px)}
+.tile .ic{font-size:40px}
+.tile b{font-size:22px;display:block}
+.tile span{font-size:15px;opacity:.95}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px}
+.stat span{color:var(--sub);font-size:15px}
+/* 아래 고정 메뉴 */
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:center;z-index:10}
+nav button{flex:1;max-width:150px;background:none;color:var(--sub);border-radius:0;padding:5px 2px 6px;font-size:14px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button .ni{font-size:20px}
+nav button.on{color:var(--main);border-top:4px solid var(--main);margin-top:-2px}
+/* 결과 */
+.result h3{font-size:22px}
+.pill{display:inline-block;background:#f1eee7;border-radius:20px;padding:3px 12px;margin:2px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+th{background:#f4f1ea}
+.prompt{background:#f7f7fb;border:1px dashed #c9c9dd;border-radius:8px;padding:8px;font-size:14px;font-family:Consolas,monospace;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.fmtpick{border:1px solid var(--line);border-radius:12px;padding:10px} .fmttabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px} .fmttabs button{margin:0;padding:8px 12px;font-size:16px;border-radius:10px;background:var(--line,#333);color:inherit;width:auto} .fmttabs button.on{background:var(--main);color:#fff;font-weight:bold} .fmttabs button .no{margin-left:4px} .fmtdesc{color:var(--sub);font-size:14px;margin:0 2px 6px} .fmtgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px} .fmtgrid label{border:1px solid var(--line)!important;border-radius:10px;padding:8px 10px!important} @media(max-width:700px){.fmtgrid{grid-template-columns:1fr}}
+.fmtpick label{display:flex;align-items:center;gap:10px;padding:7px 4px;margin:0;font-weight:normal;cursor:pointer;border-bottom:1px solid var(--line)}
+.fmtpick label:last-child{border-bottom:0}
+.fmtpick input{width:22px;height:22px;flex:none;margin:0}
+.fmtpick label.on{color:var(--main);font-weight:bold}
+.fmtpick .no{display:inline-block;min-width:22px;text-align:center;border-radius:11px;background:var(--main);color:#fff;font-size:13px;padding:1px 6px}
+.tpl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:700px){.tpl{grid-template-columns:1fr}}
+.tplc{border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.tplc b{font-size:19px}
+.tplc p{margin:6px 0;color:var(--sub);font-size:15px}
+.tplc ol{margin:6px 0 10px;padding-left:22px;font-size:15px}
+.note{background:#fff8e6;border:1px solid #f3dc9c;border-radius:12px;padding:12px;font-size:16px}
+.empty{color:var(--sub);text-align:center;padding:24px}
+.list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.list-item:last-child{border-bottom:none}
+.out{white-space:pre-wrap;background:#fbfaf7;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:17px}
+.st-상담{background:#eef3ff}.st-제작중{background:#fff4e0}.st-보냄{background:#eaf7f0}.st-수정{background:#fde9e7}.st-입금완료{background:#e3e3e3}
+/* ===== 어두운 화면 ===== */
+html[data-theme=dark]{--bg:#16181d;--card:#22252c;--ink:#eceef2;--sub:#a5abb8;--line:#383c46}
+html[data-theme=dark] input,html[data-theme=dark] textarea,html[data-theme=dark] select{background:#1b1e24;color:var(--ink)}
+html[data-theme=dark] button.sub{background:#2b2f37;color:var(--ink)}
+html[data-theme=dark] button.danger{background:#2b2f37;color:#ff8a7a;border-color:#5a3a36}
+html[data-theme=dark] nav{background:#1b1e24}
+html[data-theme=dark] .stat div,html[data-theme=dark] .tplc{background:#22252c}
+html[data-theme=dark] .pill{background:#343844;color:var(--ink)}
+html[data-theme=dark] th{background:#2b2f37}
+html[data-theme=dark] .prompt{background:#1b1e24;border-color:#4a4f60;color:#cfd4e0}
+html[data-theme=dark] .note{background:#3a3220;border-color:#6b5a2c;color:#f3e6c4}
+html[data-theme=dark] .out{background:#1b1e24}
+html[data-theme=dark] .st-상담{background:#1f2a40}html[data-theme=dark] .st-제작중{background:#3a2f1a}html[data-theme=dark] .st-보냄{background:#1c3329}html[data-theme=dark] .st-수정{background:#3d2421}html[data-theme=dark] .st-입금완료{background:#2e3036}
+html[data-theme=dark] .status.err{color:#ff8a7a}
+html[data-theme=dark] .status.ok{color:#5fd39a}
+/* ===== 결과 넘겨 보기 ===== */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0;border-bottom:3px solid var(--line)}
+.tabs button{background:none;color:var(--sub);border-radius:10px 10px 0 0;padding:9px 11px;font-size:16px}
+.tabs button.on{background:var(--main);color:#fff}
+.tabpane{display:none;padding-top:14px}.tabpane.on{display:block}
+.scene{display:none;border:2px solid var(--line);border-radius:14px;padding:16px}.scene.on{display:block}
+.scene .sh{font-size:20px;font-weight:bold;margin-bottom:8px}
+.scene .row2{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:18px}
+.scene .row2 b{color:var(--sub);font-weight:bold}
+.navrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.navrow .num{min-width:44px;padding:8px 0}
+.navrow .num.on{background:var(--main);color:#fff;border-color:var(--main)}
+.plist{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px 10px;align-items:center}
+details.pv summary{cursor:pointer;color:var(--sub);font-size:15px;margin-top:8px}
+/* ===== 무비 프로 안에 끼워 넣었을 때 ===== */
+body.embed header{display:none}
+body.embed main{padding-top:6px}
+body.embed .only-solo{display:none!important}
+body:not(.embed) .only-embed{display:none!important}
+.fmtgrp{margin:10px 4px 4px;padding:6px 8px;font-weight:700;font-size:.92em;color:var(--accent,#2dd4bf);border-bottom:1px solid rgba(127,127,127,.35)}
+</style>
+</head>
+<body>
+<header><h1>📣 광고 대행</h1><span class="ver">무비 프로 · 인공지능 광고 숏폼 대행 도우미</span><button id="themeBtn" class="small" onclick="toggleTheme()" style="margin-left:auto;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.6)">🌙 어두운 화면</button></header>
+
+<main>
+
+<!-- ============ 홈 ============ -->
+<section class="screen on" id="s-home">
+  <h2>안녕하세요, 사장님들 광고를 대신 만들어 드리는 프로그램입니다</h2>
+  <p class="lead">아래 큰 칸 중에서 하실 일을 누르세요.</p>
+  <div class="tiles">
+    <div class="tile" style="background:var(--red)" onclick="go('plan')"><div class="ic">🎬</div><div><b>광고 만들기</b><span>제품 사진 넣고 30초 광고 기획</span></div></div>
+    <div class="tile" style="background:var(--orange)" onclick="go('copy')"><div class="ic">⭐</div><div><b>잘된 영상 따라 만들기</b><span>인기 영상 구조에 내 제품 넣기</span></div></div>
+    <div class="tile" style="background:var(--green)" onclick="go('box')"><div class="ic">📂</div><div><b>작업함</b><span>만든 기획 다시 보기·고치기</span></div></div>
+    <div class="tile" style="background:var(--blue)" onclick="go('cust')"><div class="ic">🧾</div><div><b>손님·주문</b><span>가게 목록, 카톡 답장 비서, 받을 돈</span></div></div>
+    <div class="tile" style="background:var(--purple)" onclick="go('sales')"><div class="ic">✉️</div><div><b>영업 글·작품집</b><span>사장님께 보낼 글, 내 소개 페이지</span></div></div>
+    <div class="tile" style="background:var(--gray)" onclick="go('set')"><div class="ic">⚙️</div><div><b>설정·설명서</b><span>인공지능 열쇠 넣기, 내 정보, 백업</span></div></div>
+  </div>
+  <div class="stat" id="homeStat"></div>
+  <div class="note only-solo" id="keyNote" style="margin-top:16px;display:none">⚠️ 아직 구글 인공지능 열쇠가 없습니다. <b>설정</b>에서 먼저 넣어 주세요. 손님·주문과 작품집 만들기는 열쇠 없이도 됩니다.</div>
+</section>
+
+<!-- ============ 광고 만들기 ============ -->
+<section class="screen" id="s-plan">
+  <h2>🎬 광고 만들기</h2>
+  <p class="lead">제품을 알려 주면 인공지능이 30초 광고의 대본·장면·등장인물과 이미지·영상 명령문까지 짜 줍니다.</p>
+  <div class="card" style="border:2px solid var(--main)">
+    <h3>📂 이전 작품 불러오기</h3>
+    <p style="margin:0 0 8px;color:var(--sub)">예전에 만든 광고의 제품·사진·설정을 다시 채우고, <b>그때 만든 기획과 시안까지</b> 맨 아래에 다시 보여 줍니다. 바로 무비 프로로 보내도 되고, 조금 바꿔서 새로 만들어도 됩니다. <b>적던 내용은 저절로 기억되니</b> 프로그램을 닫았다 열어도 그대로 남아 있습니다.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <select id="p-prev" style="flex:1;min-width:240px"></select>
+      <button type="button" onclick="loadPrev()">불러오기</button>
+      <button type="button" class="sub" onclick="clearPlanForm()">🧹 칸 모두 비우기</button>
+    </div>
+    <div class="status" id="prev-status"></div>
+  </div>
+  <div class="card">
+    <h3>1. 제품 알려 주기</h3>
+    <div class="row">
+      <div><label>제품 이름</label><input type="text" id="p-name"></div>
+      <div><label>어느 손님 일인가요? <small>(없으면 비워 두세요)</small></label><select id="p-cust"></select></div>
+    </div>
+    <label>🏪 가게 이름·위치·전화 <small>(광고에 꼭 들어갈 내용)</small></label>
+    <input type="text" id="p-shop">
+    <div id="p-shopSug" style="display:none;margin-top:6px;padding:8px 12px;border-radius:10px;border:1px solid #FFE27A;background:rgba(255,226,122,.12)"></div>
+    <label>제품 설명 <small>(좋은 점, 가격, 파는 곳 등 아는 대로)</small></label>
+    <textarea id="p-desc"></textarea>
+    <label>제품 사진 <small>(있으면 넣어 주세요. 사장님께 받으시면 됩니다)</small></label>
+    <input type="file" id="p-img" accept="image/*" multiple style="display:none">
+    <div id="p-drop" style="border:3px dashed var(--line);border-radius:14px;padding:18px;text-align:center">
+      <button type="button" onclick="$('p-img').click()">📷 사진 고르기</button>
+      <button type="button" class="sub" id="p-imgdel" onclick="clearImg()" style="display:none;margin-left:8px">사진 빼기</button>
+      <div id="p-imgname" style="margin-top:8px;color:var(--sub)">아직 고른 사진이 없습니다. 사진 파일을 이 칸에 끌어다 놓아도 됩니다.</div>
+      <div id="p-imgview" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🎯 누가, 왜 살까? 손님 분석 <small style="font-weight:normal;color:var(--sub)">(선택 · 먼저 해 두면 광고가 더 잘 팔립니다)</small></h3>
+    <p style="margin:0 0 8px;color:var(--sub)">잘 팔리는 광고는 예쁜 영상이 아니라 <b>"이 사람이 왜 사고 싶은가"</b>를 건드립니다. 위의 제품 이름·설명과 아래 <b>상세페이지 캡처(사진 여러 장이나 PDF)</b>를 보고, 이 제품을 <b>누가·언제·왜</b> 필요로 하는지, 그 사람의 <b>불편함·걱정·바람</b>과 <b>핵심 카피</b>를 뽑아 줍니다. 마음에 드는 손님을 고르면 그 손님 맞춤으로 광고를 짭니다.</p>
+    <input type="file" id="an-file" accept="image/*,application/pdf" multiple style="display:none">
+    <div class="btns" style="margin-top:0"><button type="button" class="sub" onclick="$('an-file').click()">📄 상세페이지 캡처·PDF 넣기 (선택)</button><button type="button" class="sub" id="an-del" onclick="anClear()" style="display:none">빼기</button></div>
+    <div id="an-files" style="margin-top:6px;color:var(--sub);font-size:15px">상세페이지가 없으면 제품 설명만으로도 됩니다. 긴 캡처 사진은 저절로 잘라서 읽습니다.</div>
+    <button class="big" id="an-go" onclick="analyzeTarget()" style="background:var(--blue)">🎯 손님 분석하기 <small style="font-weight:normal">(약 1~3원)</small></button>
+    <div class="status" id="an-status"></div>
+    <div id="an-result"></div>
+  </div>
+  <div class="card">
+    <h3>2. 어떤 광고로 만들까요?</h3>
+    <div>
+      <div><label>광고 형식 <small>(위의 묶음 단추를 눌러 고르세요 · 한 번 누르면 체크, 다시 누르면 빠집니다 · 여러 개 골라도 됩니다)</small></label>
+        <select id="p-format" style="display:none"></select><input type="hidden" id="p-formats">
+        <div id="p-fmtPick" class="fmtpick"></div>
+        <select id="p-mix" onchange="renderFmtPick()" style="margin-top:8px"><option value="split" selected>따로따로 — 고른 형식마다 광고를 하나씩 따로 (추천)</option><option value="mix">섞어서 — 고른 형식을 광고 하나에 모두 섞기</option></select>
+        <div id="p-fmtSum" style="margin-top:6px;color:var(--sub);font-size:15px"></div></div>
+    </div>
+    <div class="row">
+      <div><label>길이</label><select id="p-len"><option value="15">15초</option><option value="30" selected>30초</option><option value="45">45초</option><option value="60">60초</option><option value="180">3분 (롱폼 · 이야기 3편)</option><option value="300">5분 (롱폼 · 이야기 4편)</option><option value="600">10분 (롱폼 · 이야기 6편)</option></select></div>
+      <div><label>화면 모양</label><select id="p-shape"><option value="auto" selected>저절로 (60초까지 세로 · 3분부터 가로)</option><option value="tall">📱 세로 (쇼츠 · 9:16)</option><option value="wide">🖥 가로 (유튜브 · 16:9)</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>보는 사람 <small>(누가 사면 좋을까요)</small></label><input type="text" id="p-target"></div>
+      <div><label>장면 수 <small>(인스타툰은 컷 수)</small></label><select id="p-scenes"><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option></select><div id="p-scenesAuto" style="display:none;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-weight:700"></div></div>
+    </div>
+    <div id="p-areaBox" style="display:none">
+      <label>🏨 숙소 주변 상황 <small>(숙소 광고일 때만 · 광고에서 무엇을 내세울지 정해집니다)</small></label>
+      <select id="p-area">
+        <option value="">잘 모르겠음</option>
+        <option value="A">가: 손님은 많은데 숙소가 적은 곳 → 가성비·편리함 강조</option>
+        <option value="B">나: 손님도 많고 숙소도 많은 곳 → 남들과 다른 점(차별화) 강조</option>
+        <option value="C">다: 손님은 적은데 숙소는 많은 곳 → 일부러 찾아오게 만드는 콘셉트·인스타·유튜브 화제성 강조</option>
+      </select>
+      <label>🏨 숙소 자랑거리 <small>(선택 · 사우나, 대욕장, 테라피, 루프톱, 한옥 느낌 등)</small></label>
+      <input type="text" id="p-perks">
+    </div>
+    <label>계절·명절 분위기 <small>(선택 · 다이소 소품처럼 작은 장식으로 분위기를 냅니다)</small></label>
+    <select id="p-season"><option value="">따로 없음</option><option>크리스마스</option><option>설날</option><option>추석</option><option>봄 벚꽃</option><option>여름 휴가</option><option>가을 단풍</option><option>겨울 눈</option></select>
+    <label>대사·자막 언어 <small>(외국인 손님용 숙소 광고는 영어 등으로 바꾸세요)</small></label>
+    <select id="p-lang"><option value="ko">한국어</option><option value="en">영어 (미국·유럽 손님)</option><option value="ja">일본어</option><option value="zh-TW">중국어 번체 (대만·홍콩 손님)</option></select>
+    <label>더 하고 싶은 말 <small>(선택)</small></label>
+    <input type="text" id="p-extra">
+    <label>몇 개 받아 볼까요?</label>
+    <select id="p-count"><option value="5" selected>시안 5개 받고 골라서 자세히 만들기 (추천 · 약 2~6원)</option><option value="1">바로 1개 자세히 만들기 (약 1~3원)</option></select>
+    <button class="big" id="p-go" onclick="makePlan()">🎬 광고 기획 만들기</button>
+    <i id="p-statusHome" hidden></i><div class="status" id="p-status"></div>
+  </div>
+  <i id="p-resultHome" hidden></i><div id="p-result"></div>
+</section>
+
+<!-- ============ 따라 만들기 ============ -->
+<section class="screen" id="s-copy">
+  <h2>⭐ 잘된 영상 따라 만들기</h2>
+  <p class="lead">처음에는 새로 지어내지 말고, 잘된 영상의 <b>짜임새(구조)</b>만 빌려 와서 내 제품을 넣는 것이 제일 빠릅니다. 내용·대사를 그대로 베끼지는 않습니다.</p>
+  <div class="card">
+    <h3>A. 요즘 잘되는 구조 고르기</h3>
+    <div class="tpl" id="tplList"></div>
+  </div>
+  <div class="card">
+    <h3>B. 내가 찾은 잘된 영상 분석하기</h3>
+    <p style="margin:0;color:var(--sub)">유튜브 주소를 넣거나, <b>내려받은 광고 영상 파일</b>을 넣거나, 영상의 대사·줄거리를 적어 주세요. 여러 개 넣으면 더 정확합니다.</p>
+    <details style="margin:8px 0"><summary style="cursor:pointer;color:var(--main)">💡 잘 팔리는 경쟁 광고는 어디서 찾나요?</summary>
+      <p style="margin:6px 0;color:var(--sub)">· <b>메타(페이스북·인스타) 광고 라이브러리</b> (facebook.com/ads/library)에서 경쟁 가게·브랜드 이름을 검색하면, 지금 돌고 있는 광고를 누구나 볼 수 있습니다.<br>· <b>오래 걸려 있는 광고</b>(게재 시작일이 몇 달 전인 것)일수록 돈이 되니까 계속 트는 광고입니다. 그런 것을 고르세요.<br>· 영상을 내려받아 아래 「광고 영상 파일」에 넣으면, AI가 <b>컷마다 무엇을 하는지</b>까지 나눠 줍니다. 내용·대사는 베끼지 않고 짜임새만 가져옵니다.</p></details>
+    <label>유튜브 주소 <small>(공개 영상만 됩니다)</small></label>
+    <input type="text" id="c-url" placeholder="유튜브 영상 주소를 여기에 붙여 넣으세요">
+    <label>광고 영상 파일 <small>(선택 · MP4 등, 20MB까지 · 보통 1분 안쪽 광고는 됩니다)</small></label>
+    <input type="file" id="c-file" accept="video/*" style="display:none">
+    <div class="btns" style="margin-top:0"><button type="button" class="sub" onclick="$('c-file').click()">🎞 영상 파일 고르기</button><button type="button" class="sub" id="c-filedel" style="display:none" onclick="cFile=null;$('c-file').value='';$('c-filename').textContent='';this.style.display='none'">빼기</button></div>
+    <div id="c-filename" style="color:var(--sub);font-size:15px;margin-top:4px"></div>
+    <label>대사·줄거리 <small>(선택)</small></label>
+    <textarea id="c-text"></textarea>
+    <button class="big" id="c-go" onclick="analyzeVideo()" style="background:var(--orange)">🔍 짜임새 분석하기</button>
+    <div class="status" id="c-status"></div>
+    <div id="c-result"></div>
+  </div>
+  <div class="card">
+    <h3>C. 🎤 사장님·원장님 이야기에서 연재 소재 10개 뽑기</h3>
+    <p style="margin:0;color:var(--sub)">손님과 이야기 나눈 내용(받아 적은 것, 녹음을 글로 옮긴 것)을 붙여 넣으면, 인스타툰·숏폼으로 연재할 소재를 10개 뽑아 줍니다. 손님이 쓰는 말투와 전문 용어도 살립니다.</p>
+    <label>손님 이야기 <small>(길어도 됩니다)</small></label>
+    <textarea id="i-text" style="min-height:160px"></textarea>
+    <div class="row">
+      <div><label>손님 업종</label><input type="text" id="i-type"></div>
+      <div><label>어떤 걸로 연재하나요?</label><select id="i-kind"><option value="toon1">인스타툰 (일상 이야기)</option><option value="toon2">인스타툰 (사건·사례)</option><option value="story">숏폼 영상 (사장님 사연)</option></select></div>
+    </div>
+    <button class="big" id="i-go" onclick="pickTopics()" style="background:var(--orange)">🎤 연재 소재 뽑기</button>
+    <div class="status" id="i-status"></div>
+    <div id="i-result"></div>
+  </div>
+</section>
+
+
+<!-- ============ 작업함 ============ -->
+<section class="screen" id="s-box">
+  <h2>📂 작업함</h2>
+  <p class="lead">만든 광고 기획이 모두 여기 저장됩니다. 눌러서 다시 보고 고칠 수 있습니다.</p>
+  <div class="card" id="boxList"></div>
+  <div id="boxView"></div>
+</section>
+
+<!-- ============ 손님·주문 ============ -->
+<section class="screen" id="s-cust">
+  <h2>🧾 손님·주문</h2>
+  <p class="lead">맡겨 주신 가게와 주문을 적어 두면, 받을 돈과 이번 달 매출이 저절로 계산됩니다.</p>
+  <div class="stat" id="custStat"></div>
+  <div class="card" style="margin-top:16px">
+    <h3>💬 카톡 답장 비서</h3>
+    <p style="margin:0 0 8px;color:var(--sub)">사장님들과 나눈 카톡 대화를 복사해서 붙여 넣으면, AI가 <b>① 답장해야 할 것 ② 내가 할 일 ③ 답장 안 해도 되는 것</b>으로 나누고, 답장할 것에는 <b>평소 그 사장님과 주고받던 말투로</b> 답장 초안 2개를 써 줍니다. 마음에 드는 초안을 복사해서 카톡에 붙여 보내세요. <b>보내는 것은 꼭 내가 직접</b> 합니다 (AI가 엉뚱한 말을 보내는 사고를 막기 위해).</p>
+    <details style="margin:0 0 8px"><summary style="cursor:pointer;color:var(--main)">카톡 대화는 어떻게 복사하나요?</summary>
+      <p style="margin:6px 0;color:var(--sub)">· PC 카톡: 대화방에서 <b>Ctrl+A</b>(모두 고르기) → <b>Ctrl+C</b>(복사) → 아래 칸에 <b>Ctrl+V</b>(붙여 넣기).<br>· 또는 대화방 오른쪽 위 ≡ 메뉴 → <b>대화 내보내기</b>로 받은 글 파일을 열어 복사.<br>· 여러 방을 한꺼번에 넣어도 됩니다 (방 사이에 빈 줄). 최근 대화만 넣어도 충분합니다.</p></details>
+    <div class="row">
+      <div><label>내 카톡 이름 <small>(대화에서 내가 보낸 말을 알아보는 데 씀)</small></label><input type="text" id="kk-me"></div>
+      <div><label>어느 손님 대화인가요? <small>(선택)</small></label><select id="kk-cust"></select></div>
+    </div>
+    <label>카톡 대화 붙여 넣기</label>
+    <textarea id="kk-text" style="min-height:150px"></textarea>
+    <button class="big" id="kk-go" onclick="kakaoSort()" style="background:var(--blue)">💬 정리하고 답장 초안 받기 <small style="font-weight:normal">(약 1~2원)</small></button>
+    <div class="status" id="kk-status"></div>
+    <div id="kk-result"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>주문 목록</h3>
+    <div id="orderList"></div>
+  </div>
+  <div class="row">
+    <div class="card">
+      <h3>➕ 새 주문 적기</h3>
+      <label>손님(가게)</label><select id="o-cust"></select>
+      <label>무슨 영상인가요?</label><input type="text" id="o-title">
+      <div class="row">
+        <div><label>몇 편</label><input type="number" id="o-count" value="1" min="1"></div>
+        <div><label>한 편 값(원)</label><input type="number" id="o-price" step="10000"></div>
+      </div>
+      <label>메모 <small>(선택)</small></label><input type="text" id="o-memo">
+      <button class="big" onclick="addOrder()" style="background:var(--blue)">주문 저장</button>
+      <div class="status" id="o-status"></div>
+    </div>
+    <div class="card">
+      <h3>➕ 새 손님 적기</h3>
+      <label>가게 이름</label><input type="text" id="u-name">
+      <label>사장님 성함</label><input type="text" id="u-owner">
+      <label>연락처 <small>(카톡·전화·메일)</small></label><input type="text" id="u-phone">
+      <label>업종</label><input type="text" id="u-type">
+      <button class="big" onclick="addCust()" style="background:var(--blue)">손님 저장</button>
+      <div class="status" id="u-status"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>손님 목록</h3>
+    <div id="custList"></div>
+  </div>
+</section>
+
+<!-- ============ 영업 글·작품집 ============ -->
+<section class="screen" id="s-sales">
+  <h2>✉️ 영업 글·작품집</h2>
+  <p class="lead">사장님께 보낼 첫 제안 글을 인공지능이 써 주고, 내 작품을 모아 보여 줄 소개 페이지를 만들어 줍니다.</p>
+  <div class="card">
+    <h3>A. 영업 글 쓰기</h3>
+    <div class="row">
+      <div><label>글 종류</label>
+        <select id="w-kind">
+          <option>카톡·문자 첫 인사 (짧게)</option>
+          <option>이메일 제안서</option>
+          <option>콜드 메일 (처음 보는 브랜드 담당자께 보내는 짧은 제안 메일)</option>
+          <option>견적·가격 안내 답장</option>
+          <option>수정 요청에 대한 답장</option>
+          <option>작업 끝난 뒤 다음 주문 부탁</option>
+          <option>재능 시장(크몽 등) 서비스 소개 글</option>
+          <option>숙박업 사장님께 (외국인 손님 늘리는 숙소 영상 제안)</option>
+          <option>단기임대 호스트께 (교환학생 방 소개 영상·사진 보정 제안)</option>
+          <option>공인중개사·경매 학원·법무사·세무사께 (정보 쇼츠로 상담 손님 늘리기 제안)</option>
+          <option>인테리어·수리 업체 사장님께 (공사 전후 영상 제안)</option>
+          <option>병원·한의원·법무법인께 인스타툰 연재 제안서 (등기 우편용)</option>
+          <option>쇼핑몰 셀러께 (쿠팡 밖에서 손님 데려오는 숏폼 제안)</option>
+          <option>스터디카페·독서실·학원 원장님께 (오픈·모집 시기 광고 제안)</option>
+        </select></div>
+      <div><label>말투</label><select id="w-tone"><option>정중하게</option><option>친근하게</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>상대 업종</label><input type="text" id="w-type"></div>
+      <div><label>가게 이름 <small>(선택)</small></label><input type="text" id="w-shop"></div>
+    </div>
+    <label>꼭 넣을 내용 <small>(선택)</small></label>
+    <input type="text" id="w-extra">
+    <label>이 업체에 대해 찾아본 것 <small>(선택 · 블로그·누리집·네이버 플레이스·손님 후기에서 본 것)</small></label>
+    <textarea id="w-info" style="min-height:80px"></textarea>
+    <button class="big" id="w-go" onclick="writeSales()" style="background:var(--purple)">✉️ 글 써 주세요</button>
+    <div class="status" id="w-status"></div>
+    <div id="w-result"></div>
+  </div>
+  <div class="card">
+    <h3>B. 내 작품집(소개 페이지) 만들기</h3>
+    <p style="margin:0;color:var(--sub)">인공지능 없이 바로 만들어집니다. 받은 파일을 사장님께 보내거나 홈페이지에 올리시면 됩니다.</p>
+    <div class="row">
+      <div><label>내 상호(이름)</label><input type="text" id="f-brand"></div>
+      <div><label>한 줄 소개</label><input type="text" id="f-intro"></div>
+    </div>
+    <div class="row3">
+      <div><label>기본 가격</label><input type="text" id="f-p1"></div>
+      <div><label>묶음 가격</label><input type="text" id="f-p2"></div>
+      <div><label>특별 가격</label><input type="text" id="f-p3"></div>
+    </div>
+    <label>내 작품 유튜브 주소 <small>(한 줄에 하나씩)</small></label>
+    <textarea id="f-links" placeholder="유튜브 영상 주소를 한 줄에 하나씩 붙여 넣으세요"></textarea>
+    <label>연락처</label><input type="text" id="f-contact" placeholder="카톡 아이디, 전화, 메일">
+    <button class="big" onclick="makeFolio()" style="background:var(--purple)">📄 작품집 파일 만들기</button>
+    <div class="status" id="f-status"></div>
+  </div>
+  <div class="card">
+    <h3>C. 🏠 방 소개글·사진 보정 명령문 <small style="font-weight:normal;color:var(--sub)">(단기임대·숙소 손님께 덤으로 해 드리기 좋음)</small></h3>
+    <p style="margin:0;color:var(--sub)">방 정보를 넣으면 숙소 사이트에 올릴 <b>영어 소개글</b>과, 챗GPT·제미나이에 방 사진과 함께 넣을 <b>사진 보정 명령문</b>을 만들어 줍니다.</p>
+    <div class="row">
+      <div><label>방 종류</label><select id="r-type"><option>원룸</option><option>투룸</option><option>쓰리룸</option><option>오피스텔</option><option>호스텔·게스트하우스 방</option></select></div>
+      <div><label>손님</label><select id="r-guest"><option>외국인 교환학생 (한 학기~1년)</option><option>외국인 여행객 (며칠)</option><option>한국인 단기 거주 (한 달 살기)</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>가까운 학교·역·관광지</label><input type="text" id="r-near"></div>
+      <div><label>소개글 언어</label><select id="r-lang"><option value="en">영어</option><option value="ja">일본어</option><option value="zh-TW">중국어 번체</option><option value="ko">한국어</option></select></div>
+    </div>
+    <label>방에 있는 것 <small>(아는 대로)</small></label>
+    <input type="text" id="r-items">
+    <label>좋은 점·꾸민 느낌 <small>(선택)</small></label>
+    <input type="text" id="r-perks">
+    <div class="row">
+      <div><label>체크인 시간 <small>(자동 메시지용)</small></label><input type="text" id="r-in"></div>
+      <div><label>체크아웃 시간</label><input type="text" id="r-out"></div>
+    </div>
+    <button class="big" id="r-go" onclick="makeRoomText()" style="background:var(--purple)">🏠 소개글·보정 명령문 만들기</button>
+    <button class="big sub" id="r-msg" onclick="makeGuestMsgs()">💬 손님 자동 메시지 5종 만들기</button>
+    <div class="status" id="r-status"></div>
+    <div id="r-result"></div>
+  </div>
+  <div class="card">
+    <h3>D. 🛍 해외 판매 상품 글·답장 <small style="font-weight:normal;color:var(--sub)">(바이마처럼 일본에 파는 손님께 덤으로 해 드리기 좋음)</small></h3>
+    <p style="margin:0;color:var(--sub)">상품 정보를 넣으면 <b>짧은 상품명</b>, 한 번 만들어 두고 계속 붙여 쓰는 <b>상품 설명 틀</b>(구매 전 안내·발송·정품·구성품), 가장 많이 오는 질문 두 가지(재고·배송)에 대한 <b>답장</b>을 만들어 줍니다.</p>
+    <div class="row">
+      <div><label>브랜드</label><input type="text" id="g-brand"></div>
+      <div><label>상품</label><input type="text" id="g-item"></div>
+    </div>
+    <div class="row">
+      <div><label>색·사이즈·소재 <small>(아는 대로)</small></label><input type="text" id="g-spec"></div>
+      <div><label>보내는 데 걸리는 날</label><input type="text" id="g-ship"></div>
+    </div>
+    <div class="row">
+      <div><label>어디서 사서 보내나요? <small>(정품 안내용)</small></label><input type="text" id="g-from"></div>
+      <div><label>글 언어</label><select id="g-lang"><option value="ja">일본어</option><option value="en">영어</option><option value="zh-TW">중국어 번체</option></select></div>
+    </div>
+    <button class="big" id="g-go" onclick="makeShopText()" style="background:var(--purple)">🛍 상품 글·답장 만들기</button>
+    <div class="status" id="g-status"></div>
+    <div id="g-result"></div>
+  </div>
+  <div class="card">
+    <h3>E. 🛒 쇼핑몰 상품 도우미 <small style="font-weight:normal;color:var(--sub)">(쿠팡·스마트스토어 셀러께 덤으로 해 드리기 좋음)</small></h3>
+    <p style="margin:0;color:var(--sub)">상품 정보를 넣으면 <b>잘 읽히는 상품명</b>(브랜드 → 꾸미는 말 → 세부 낱말 → 핵심 낱말 순서), 눌러 보고 싶게 만드는 <b>대표 사진 문구</b>, 사고 싶게 만드는 <b>상세 페이지 순서</b>, 블로그 <b>체험단 모집 글</b>을 만들어 줍니다.</p>
+    <div class="row">
+      <div><label>상품</label><input type="text" id="k-item"></div>
+      <div><label>브랜드 <small>(없으면 비워 두세요)</small></label><input type="text" id="k-brand"></div>
+    </div>
+    <div class="row">
+      <div><label>핵심 검색 낱말</label><input type="text" id="k-main"></div>
+      <div><label>세부 낱말 <small>(쉼표로)</small></label><input type="text" id="k-sub"></div>
+    </div>
+    <label>좋은 점·다른 상품과 다른 점 <small>(아는 대로)</small></label>
+    <input type="text" id="k-perk">
+    <button class="big" id="k-go" onclick="makeMallText()" style="background:var(--purple)">🛒 상품 도우미 글 만들기</button>
+    <div class="status" id="k-status"></div>
+    <div id="k-result"></div>
+  </div>
+  <div class="card">
+    <h3>F. 📢 오픈 현수막·전단 문구 <small style="font-weight:normal;color:var(--sub)">(가게 문 열 때·모집 시기에 영상과 함께 해 드리기 좋음)</small></h3>
+    <p style="margin:0;color:var(--sub)">멀리서도 한눈에 읽히는 <b>현수막 문구</b>, <b>전단 앞뒷면 구성</b>, <b>사전 예약 받을 때 물어볼 것</b>을 만들어 줍니다. 스터디카페·학원·식당·미용실 등 어떤 가게에도 쓸 수 있습니다.</p>
+    <div class="row">
+      <div><label>가게 종류</label><input type="text" id="b-type"></div>
+      <div><label>가게 이름</label><input type="text" id="b-name"></div>
+    </div>
+    <div class="row">
+      <div><label>오픈일·모집 기간</label><input type="text" id="b-date"></div>
+      <div><label>연락처·위치</label><input type="text" id="b-contact"></div>
+    </div>
+    <label>내세울 혜택·좋은 점 <small>(아는 대로)</small></label>
+    <input type="text" id="b-perk">
+    <button class="big" id="b-go" onclick="makeBanner()" style="background:var(--purple)">📢 현수막·전단 문구 만들기</button>
+    <div class="status" id="b2-status"></div>
+    <div id="b-result"></div>
+  </div>
+  <div class="card">
+    <h3>G. 🧵 스레드 제휴 글 묶음 <small style="font-weight:normal;color:var(--sub)">(쿠팡 파트너스 등 · 하루 여러 개 올릴 글을 한 번에)</small></h3>
+    <p style="margin:0 0 8px;color:var(--sub)"><b>내가 찍은 물건 사진</b>을 넣거나, 상품 이름과 내 제휴 링크를 한 줄에 하나씩 적으면, 스레드에서 반응이 좋은 <b>친구에게 말하듯 쓴 짧은 글</b>을 써 줍니다. 글은 <b>본문</b>(맨 앞에 수수료 안내 문구)과 <b>이어지는 칸</b>(링크) 두 개로 나눠 줍니다. 본문은 스레드 글칸에, 이어지는 칸은 「스레드에 추가」로 생긴 아래 칸에 붙여 넣으세요.</p>
+    <label>글 종류</label>
+    <select id="th-mode"><option value="product">🛍 제품 글 (링크 달기)</option><option value="daily">☕ 일상 글 (링크 없음 · 새 계정은 처음 일주일 이것만)</option></select>
+    <div id="th-prodbox">
+      <label>📷 내가 찍은 물건 사진 <small>(선택 · 1~2장 · 첫 장은 물건 전체, 둘째 장은 가까이 · 남의 사진·쇼핑몰 사진은 쓰지 마세요)</small></label>
+      <input type="file" id="th-file" accept="image/*" multiple style="display:none">
+      <div class="btns" style="margin-top:0"><button type="button" class="sub" onclick="$('th-file').click()">📷 사진 고르기</button><button type="button" class="sub" id="th-filedel" style="display:none" onclick="thImgs=[];thShowImgs()">사진 빼기</button></div>
+      <div id="th-imgs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"></div>
+      <label>상품과 링크 <small>(한 줄에 하나 · 「상품 이름 | 링크 | 내가 써 보고 좋았던 점(선택)」 · 사진만 넣었으면 링크만 적어도 됩니다)</small></label>
+    </div>
+    <label id="th-daylab" style="display:none">글감 <small>(한 줄에 하나 · 예: 월요일 아침, 비 오는 날, 월급날, 국밥이냐 샐러드냐)</small></label>
+    <textarea id="th-items" style="min-height:110px"></textarea>
+    <div class="row">
+      <div id="th-kindbox"><label>글 느낌</label><select id="th-kind"><option value="mix">섞어서 (추천)</option><option value="friend">써 본 후기형 (나 요즘 이거 쓰는데 좋더라)</option><option value="problem">문제 해결형 (이런 불편 있죠?)</option><option value="list">모음형 (○○할 때 쓸 만한 것 3가지)</option></select></div>
+      <div><label>말투</label><select id="th-tone"><option value="ban">반말 (스레드 기본)</option><option value="jon">존댓말</option></select></div>
+      <div><label>몇 개씩</label><select id="th-n"><option>1</option><option selected>2</option><option>3</option></select></div>
+    </div>
+    <label>누가 쓰는 글인가요? <small>(계정 컨셉 · 말투가 그 사람처럼 나옵니다)</small></label>
+    <input type="text" id="th-who">
+    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:normal"><input type="checkbox" id="th-first4" checked style="width:22px;height:22px"> 첫 줄을 4가지로 더 받기 <small style="color:var(--sub)">(내 상황 · 질문 · 숫자 · 솔직한 한마디 → 내 말 같은 것으로 바꿔 쓰기)</small></label>
+    <button class="big" id="th-go" onclick="makeThreads()" style="background:var(--purple)">🧵 스레드 글 만들기 <small style="font-weight:normal">(약 1~2원)</small></button>
+    <div class="status" id="th-status"></div>
+    <div id="th-result"></div>
+    <p style="color:var(--sub);font-size:15px;margin-top:8px">⚠ 수수료 안내 문구는 <b>본문 맨 앞</b>에 있어야 합니다(공정위·쿠팡 규정). 확인 안 된 효과(「눈이 좋아진다」 등)가 들어가 있으면 지우세요. 써 보지 않은 물건을 써 본 것처럼 쓰지 마세요. 일상 글 2~3개에 제품 글 1개 정도로 섞고, 올리는 시간도 매일 조금씩 다르게 하세요.</p>
+  </div>
+</section>
+
+<!-- 방 소개글은 영업 글 화면 안에 넣음 -->
+<!-- ============ 설정 ============ -->
+<section class="screen" id="s-set">
+  <h2>⚙️ 설정·설명서</h2>
+  <div class="card only-embed">
+    <h3>구글 인공지능 열쇠</h3>
+    <p style="margin:0">무비 프로 <b>⚙️ 설정</b>에 넣은 Gemini 키를 그대로 씁니다. 따로 넣을 필요가 없습니다.</p>
+  </div>
+  <div class="card only-solo">
+    <h3>구글 인공지능 열쇠 (제미나이 열쇠)</h3>
+    <p style="margin:0;color:var(--sub)">구글 인공지능 스튜디오 누리집에서 무료로 받을 수 있습니다. (인터넷 주소창에 <b>aistudio.google.com</b> 을 그대로 치면 됩니다. 인터넷 주소라서 이것만은 영어입니다.) 열쇠는 이 컴퓨터에만 저장되고 다른 곳으로 보내지 않습니다.</p>
+    <label>열쇠</label><input type="password" id="s-key" placeholder="구글에서 받은 긴 글자를 붙여 넣으세요">
+    <label>인공지능 종류 <small>(잘 모르시면 그대로 두세요)</small></label>
+    <select id="s-model"><option value="auto">자동으로 고르기 (추천)</option></select>
+    <button class="small sub" id="s-load" onclick="loadModelList()" style="margin-top:8px">🔄 쓸 수 있는 종류 구글에서 불러오기</button>
+    <div style="color:var(--sub);font-size:15px;margin-top:4px" id="s-modelnow"></div>
+    <button class="big" onclick="saveSettings()" style="background:var(--gray)">저장</button>
+    <button class="big sub" id="s-test" onclick="testKey()">열쇠가 잘 되는지 시험 (요금 거의 없음)</button>
+    <div class="status" id="s-status"></div>
+  </div>
+  <div class="card only-solo">
+    <h3>화면 밝기</h3>
+    <div class="btns" style="margin-top:0">
+      <button class="sub" onclick="setTheme('light')">☀️ 밝은 화면</button>
+      <button class="sub" onclick="setTheme('dark')">🌙 어두운 화면</button>
+    </div>
+    <p style="margin:8px 0 0;color:var(--sub);font-size:16px">맨 위 오른쪽 버튼으로도 바꿀 수 있습니다. 고른 화면은 다음에 열 때도 그대로 나옵니다.</p>
+  </div>
+  <div class="card">
+    <h3>내 정보 <small style="font-weight:normal;color:var(--sub)">(견적서·영업 글에 들어갑니다)</small></h3>
+    <div class="row">
+      <div><label>상호(이름)</label><input type="text" id="s-myname"></div>
+      <div><label>연락처</label><input type="text" id="s-myphone"></div>
+    </div>
+    <div class="row">
+      <div><label>입금 계좌 <small>(견적서에만 표시)</small></label><input type="text" id="s-bank"></div>
+      <div><label>기본 한 편 값(원)</label><input type="number" id="s-price" step="10000"></div>
+    </div>
+    <button class="big" onclick="saveSettings()" style="background:var(--gray)">저장</button>
+    <div class="status" id="s-status2"></div>
+  </div>
+  <div class="card">
+    <h3>백업 (꼭 가끔 해 두세요)</h3>
+    <p style="margin:0;color:var(--sub)">손님·주문·작업함은 이 컴퓨터의 인터넷 창 안에 저장됩니다. 인터넷 기록을 지우면 사라질 수 있으니 가끔 백업 파일로 받아 두세요.</p>
+    <div class="btns">
+      <button onclick="exportData()" style="background:var(--teal)">💾 백업 파일 받기</button>
+      <button class="sub" onclick="document.getElementById('importFile').click()">📥 백업 파일 불러오기</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(this)">
+    </div>
+    <div class="status" id="b-status"></div>
+  </div>
+  <div class="card">
+    <h3>📖 간단 사용 설명서</h3>
+    <ol>
+      <li class="only-solo"><b>설정</b>에서 구글 인공지능 열쇠를 넣고 저장합니다.</li>
+      <li><b>잘된 영상 따라 만들기</b>에서 구조를 고르거나, <b>광고 만들기</b>에서 바로 제품을 넣습니다.</li>
+      <li>인공지능이 만든 <b>장면별 이미지 명령문·영상 명령문</b>을 복사해서 구글 플로우, 힉스필드 같은 영상 사이트나 무비 프로에 붙여 넣어 영상을 만듭니다.</li>
+      <li>마음에 안 드는 곳은 결과 아래 <b>"고쳐 주세요"</b> 칸에 말로 적으면 다시 짜 줍니다.</li>
+      <li>처음 몇 편은 무료로 만들어 <b>작품집</b>을 채우고, <b>영업 글</b>로 사장님들께 연락합니다.</li>
+      <li>주문이 들어오면 <b>손님·주문</b>에 적고, 견적서를 뽑아 보냅니다.</li>
+    </ol>
+    <div class="note">⚖️ <b>꼭 지킬 것</b><br>
+      · 남의 영상 내용·대사·얼굴을 그대로 베끼지 마세요. 짜임새만 빌려 옵니다.<br>
+      · 연예인·실제 인물 얼굴이나 목소리를 흉내 내지 마세요.<br>
+      · "병이 낫는다", "무조건 살 빠진다" 같은 과장 광고는 법에 걸립니다.<br>
+      · 인공지능으로 만든 영상은 유튜브·인스타에 올릴 때 <b>인공지능 생성 표시</b>를 켜 두세요.<br>
+      · 돈을 받고 만든 광고는 "광고" 또는 "유료 광고 포함" 표시가 필요합니다.</div>
+  </div>
+</section>
+
+</main>
+
+<nav id="nav">
+  <button data-s="home" class="on" onclick="go('home')"><span class="ni">🏠</span>홈</button>
+  <button data-s="plan" onclick="go('plan')"><span class="ni">🎬</span>광고 만들기</button>
+  <button data-s="copy" onclick="go('copy')"><span class="ni">⭐</span>따라 만들기</button>
+  <button data-s="box" onclick="go('box')"><span class="ni">📂</span>작업함</button>
+  <button data-s="cust" onclick="go('cust')"><span class="ni">🧾</span>손님·주문</button>
+  <button data-s="sales" onclick="go('sales')"><span class="ni">✉️</span>영업 글</button>
+  <button data-s="set" onclick="go('set')"><span class="ni">⚙️</span>설정</button>
+</nav>
+
+<script>
+/* 7.52: 403 오류 까닭을 쉬운 말로 */
+function why403(m){m=String(m||'');
+ if(/leak/i.test(m))return '이 열쇠가 인터넷에 새어 나간 것으로 보고 구글이 막았습니다. 구글 AI 스튜디오(aistudio.google.com)에서 새 열쇠를 만들어 ⚙️ 설정에 넣어 주세요.';
+ /* 7.65: 결제 오류를 까닭별로 나눠서 안내 */
+ if(/prepay|credit|balance|insufficient|exhausted/i.test(m))return '💳 구글 AI 스튜디오의 선불 잔액이 다 떨어졌습니다. aistudio.google.com → 결제(Billing)에서 충전한 뒤 다시 눌러 주세요.';
+ if(/suspend|closed|delinquent|declin|payment method|billing account|BILLING_DISABLED|disabled billing/i.test(m))return '💳 구글 결제 계정이 멈춰 있습니다. 선불 돈이 남아 있어도, 등록된 카드가 거절되면 구글이 계정 전체를 멈춥니다. console.cloud.google.com/billing → 결제 수단 관리에서 카드를 「다시 시도」하거나 쓸 수 있는 카드를 등록해 주세요. (돈이 나가는 것이 아니라 카드 확인만 합니다)';
+ if(/billing|BILLING|payment/i.test(m))return '💳 구글 결제 쪽 문제입니다. ① 선불 잔액이 남았는지 ② 결제 계정에 「거래 거부됨」 표시가 없는지 확인해 주세요. 구글이 보낸 말: '+m.slice(0,120);
+ if(/SERVICE_DISABLED|has not been used|is disabled|not enabled/i.test(m))return '이 열쇠의 프로젝트에서 Gemini API가 꺼져 있습니다. 구글 AI 스튜디오에서 새 열쇠를 만들면 저절로 켜집니다.';
+ if(/location|region|country/i.test(m))return '지금 있는 곳(지역)에서는 이 기능을 쓸 수 없다고 합니다.';
+ if(/referer|referrer|IP address|restrict/i.test(m))return '이 열쇠에 사용 제한(웹사이트·IP 제한)이 걸려 있습니다. 제한 없는 열쇠를 새로 만들어 넣어 주세요.';
+ return '이 열쇠로는 쓸 수 없습니다. 열쇠나 결제(크레딧)를 확인해 주세요.'+(m?' (구글 안내: '+m.slice(0,140)+')':'');}
+
+/* ================= 저장소 ================= */
+const STORE_KEY = 'gwbs_v1';
+const COLORS = {home:'#e8553f',plan:'#e8553f',copy:'#f29b30',box:'#2f9e6b',cust:'#2f6fde',sales:'#7a55d4',set:'#6b7280'};
+let DB = loadDB();
+function loadDB(){
+  let d = null;
+  try{ d = JSON.parse(localStorage.getItem(STORE_KEY)); }catch(e){}
+  d = d || {};
+  if(d.settings && /^gemini-2\.5/.test(d.settings.model||'')) d.settings.model = 'auto';
+  d.settings = Object.assign({apiKey:'',model:'auto',resolved:'',myName:'',myPhone:'',bank:'',price:500000}, d.settings||{});
+  d.customers = d.customers || [];
+  d.orders = d.orders || [];
+  d.works = d.works || [];
+  d.customFormats = d.customFormats || [];
+  return d;
+}
+const EMBED = /[?&]embed=1/.test(location.search) && window.parent !== window;
+function saveDB(){
+  if(EMBED){ const keep = DB.settings.apiKey, keepM = DB.settings.model; DB.settings.apiKey=''; if(DB.settings.fromMP) DB.settings.model='auto';
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }catch(e){}
+    DB.settings.apiKey = keep; DB.settings.model = keepM; return; }
+  setTimeout(() => { if(typeof fillPrevSelect==='function' && $('p-prev')){ const v=$('p-prev').value; fillPrevSelect(); $('p-prev').value=v; } }, 0);
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }
+  catch(e){ alert('저장 공간이 꽉 찼습니다. 설정에서 백업을 받은 뒤 오래된 작업을 지워 주세요.'); }
+}
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = n => (Number(n)||0).toLocaleString('ko-KR') + '원';
+const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+
+/* ================= 화면 이동 ================= */
+function go(s){
+  document.querySelectorAll('.screen').forEach(x => x.classList.remove('on'));
+  $('s-'+s).classList.add('on');
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.s===s));
+  document.documentElement.style.setProperty('--main', COLORS[s]);
+  if(s==='home') renderHome();
+  if(s==='plan'){ fillPlanSelects(); fillPrevSelect(); }
+  if(s==='box') renderBox();
+  if(s==='cust'){ renderCust(); kakaoFill(); }
+  if(s==='set') fillSettings();
+  window.scrollTo(0,0);
+}
+function setStatus(id, msg, kind){
+  const el = $(id); delete el.dataset.base; el.textContent = msg || ''; el.className = 'status' + (kind ? ' '+kind : '');
+}
+
+/* ================= 구글 인공지능 부르기 =================
+   - 바쁠 때(503/429/500)는 화면에 아무 말 없이 5초마다 다시 시도 (최대 11번)
+   - 버튼은 일하는 동안 잠가서 두 번 눌러 요금이 두 번 나가지 않게 함 */
+const busy = {};
+/* 무비 프로에게 Gemini 키와 대본 AI 종류를 받아 씀 */
+let mpWait = null;
+function ensureKey(){
+  if(!EMBED) return Promise.resolve();
+  return new Promise(ok => {
+    const t = setTimeout(() => { mpWait = null; ok(); }, 1500);
+    mpWait = d => { clearTimeout(t); mpWait = null;
+      DB.settings.apiKey = d.key || '';
+      if(d.model && (DB.settings.model==='auto' || DB.settings.fromMP)){ DB.settings.model = d.model; DB.settings.fromMP = true; }
+      ok(); };
+    try{ parent.postMessage({type:'ad-key-ask'}, '*'); }catch(e){ clearTimeout(t); ok(); }
+  });
+}
+window.addEventListener('message', ev => {
+  const d = ev.data; if(!EMBED || ev.source !== parent || !d || typeof d !== 'object') return;
+  if(d.type==='ad-key' && mpWait) mpWait(d);
+  if(d.type==='mp2-dark') setTheme(d.on ? 'dark' : 'light');
+});
+async function askAI(parts, opt){
+  opt = opt || {};
+  if(EMBED) await ensureKey();
+  if(EMBED && !(DB.settings.apiKey||'').trim()) throw new Error('무비 프로 ⚙️ 설정에서 Gemini 키를 먼저 넣어 주세요.');
+  const key = (DB.settings.apiKey||'').trim();
+  if(!key) throw new Error('설정에서 구글 인공지능 열쇠(API 키)를 먼저 넣어 주세요.');
+  let model = DB.settings.model==='auto' || !DB.settings.model ? (DB.settings.resolved || await resolveModel(key)) : DB.settings.model;
+  for(let tries=0; tries<4; tries++){
+    try{ return await callModel(key, model, parts, opt); }
+    catch(e){
+      if(e.code!==404) throw e;
+      // 이 종류를 못 쓰면 구글에 물어서 다른 종류로 저절로 바꿈
+      DB.settings.bad = (DB.settings.bad||[]).concat(model); DB.settings.resolved=''; if(DB.settings.model!=='auto') DB.settings.model='auto'; DB.settings.fromMP=false; saveDB();
+      model = await resolveModel(key);
+    }
+  }
+  throw new Error('쓸 수 있는 인공지능 종류를 찾지 못했습니다. 설정에서 열쇠를 다시 확인해 주세요.');
+}
+const koModel = id => { if(!id || id==='auto') return '자동으로 고르기'; return id.replace(/^models\//,'').replace(/^gemini-/,'제미나이 ').replace(/-flash-lite/,' 플래시 라이트').replace(/-flash/,' 플래시').replace(/-pro/,' 프로').replace(/-preview/,' (미리보기)').replace(/-/g,' '); };
+async function listModels(key){
+  const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 20000);
+  let res;
+  try{ res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=' + encodeURIComponent(key), {signal: ctrl.signal}); }
+  catch(e){ throw new Error('구글에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.'); }
+  finally{ clearTimeout(tm); }
+  if(!res.ok){ if(res.status===400||res.status===403) throw new Error('인공지능 열쇠가 맞지 않습니다. 설정에서 다시 확인해 주세요.'); throw new Error('인공지능 종류 목록을 받지 못했습니다. ('+res.status+')'); }
+  const d = await res.json();
+  const skip = /(image|tts|live|audio|embed|thinking|exp|computer|transcribe|omni|banana|aqa|learnlm|gemma|robotics|veo|imagen|translate|nano)/i;
+  const ver = n => { const m = n.match(/gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+  return (d.models||[]).filter(m => (m.supportedGenerationMethods||[]).includes('generateContent') && /gemini/.test(m.name) && !skip.test(m.name))
+    .map(m => m.name.replace(/^models\//,''))
+    .sort((a,b) => { const sc = n => ver(n)*10 + (/flash/.test(n)&&!/lite/.test(n)?3:/lite/.test(n)?2:1) - (/preview/.test(n)?0.5:0); return sc(b)-sc(a); });
+}
+async function resolveModel(key){
+  const list = (await listModels(key)).filter(m => !(DB.settings.bad||[]).includes(m));
+  const pick = list.find(n => /flash/.test(n) && !/lite|pro|preview/.test(n)) || list.find(n => /flash/.test(n) && !/pro/.test(n)) || list[0];
+  if(!pick) throw new Error('이 열쇠로 쓸 수 있는 인공지능 종류가 없습니다.');
+  DB.settings.resolved = pick; saveDB(); return pick;
+}
+async function loadModelList(){
+  saveSettings();
+  await runBusy('s-load','s-status', async () => {
+    const key = (DB.settings.apiKey||'').trim(); if(!key) throw new Error('먼저 열쇠를 넣어 주세요.');
+    const list = await listModels(key);
+    $('s-model').innerHTML = '<option value="auto">자동으로 고르기 (추천)</option>' + list.map(m => `<option value="${esc(m)}">${esc(koModel(m))}</option>`).join('');
+    $('s-model').value = DB.settings.model; if(!$('s-model').value) $('s-model').value='auto';
+    setStatus('s-status','✅ 쓸 수 있는 종류 ' + list.length + '가지를 불러왔습니다. 잘 모르시면 「자동으로 고르기」 그대로 두세요.','ok');
+  });
+}
+let cancelCtrl = null;   // 「그만두기」 버튼용
+// 다시 보내는 규칙 (무비 프로와 같은 방식): 5초마다 10번 → 20초 쉬기 → 다시 5초마다 10번 … (화면에는 다시 보낸다는 말 없이 조용히)
+var RETRY_SHORT = 5000, RETRY_LONG = 20000, RETRY_PER_ROUND = 10, IDLE_LIMIT = 45000, TOTAL_LIMIT = 30*60*1000;
+class RetryableError extends Error {}
+async function streamOnce(url, body){
+  const ctrl = new AbortController();
+  const onCancel = () => ctrl.abort();
+  if(cancelCtrl) cancelCtrl.signal.addEventListener('abort', onCancel);
+  let idleTimer = null, idle = false;
+  const kick = () => { clearTimeout(idleTimer); idleTimer = setTimeout(() => { idle = true; ctrl.abort(); }, IDLE_LIMIT); };
+  kick();
+  try{
+    let res;
+    try{ res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body), signal: ctrl.signal}); }
+    catch(e){ if(cancelCtrl && cancelCtrl.signal.aborted) throw new Error('그만두었습니다.'); throw new RetryableError(idle ? 'idle' : 'net'); }
+    if(!res.ok){
+      let msg = ''; try{ msg = (await res.json()).error.message || ''; }catch(e){}
+      return {status: res.status, msg};
+    }
+    // 글자가 조금씩 들어오는 동안은 계속 기다림
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = '', text = '', blocked = '';
+    while(true){
+      let r;
+      try{ r = await reader.read(); }
+      catch(e){ if(cancelCtrl && cancelCtrl.signal.aborted) throw new Error('그만두었습니다.'); throw new RetryableError(idle ? 'idle' : 'net'); }
+      if(r.done) break;
+      kick();
+      buf += dec.decode(r.value, {stream:true});
+      let i;
+      while((i = buf.indexOf('\n')) >= 0){
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i+1);
+        if(!line.startsWith('data:')) continue;
+        try{
+          const d = JSON.parse(line.slice(5));
+          const c = d.candidates && d.candidates[0];
+          if(c && c.content && c.content.parts) text += c.content.parts.filter(p => !p.thought).map(p => p.text||'').join('');
+          if(d.promptFeedback && d.promptFeedback.blockReason) blocked = d.promptFeedback.blockReason;
+        }catch(e){}
+      }
+    }
+    if(!text && blocked) throw new Error('인공지능이 이 내용으로는 만들 수 없다고 합니다. 내용을 조금 바꿔서 다시 눌러 주세요.');
+    if(!text) throw new RetryableError('empty');
+    return {status: 200, text};
+  } finally {
+    clearTimeout(idleTimer);
+    if(cancelCtrl) cancelCtrl.signal.removeEventListener('abort', onCancel);
+  }
+}
+async function callModel(key, model, parts, opt){
+  const body = { contents:[{role:'user', parts}], generationConfig:{ temperature: opt.temp ?? 0.9 } };
+  if(opt.json) body.generationConfig.responseMimeType = 'application/json';
+  let thinking = /gemini-([3-9]|\d\d)/.test(model) ? {thinkingLevel:'low'} : (/gemini-2\.5-flash/.test(model) ? {thinkingBudget:0} : null);
+  if(thinking) body.generationConfig.thinkingConfig = thinking;
+  const t0 = Date.now(); let fails = 0, idleRow = 0;
+  while(true){
+    if(cancelCtrl && cancelCtrl.signal.aborted) throw new Error('그만두었습니다.');
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':streamGenerateContent?alt=sse&key=' + encodeURIComponent(key);
+    let r = null, retry = false;
+    try{ r = await streamOnce(url, body); }
+    catch(e){
+      if(!(e instanceof RetryableError)) throw e;
+      retry = true;
+      if(e.message==='idle') idleRow++; else idleRow = 0;
+      // 3번 연속 대답이 없으면 더 빠른 종류로 바꿔 봄 (자동 고르기일 때만)
+      if(idleRow >= 3 && DB.settings.model==='auto'){
+        try{
+          const list = await listModels(key);
+          const faster = list.find(n => n!==model && /lite/.test(n) && !/preview/.test(n)) || list.find(n => n!==model && /lite/.test(n)) || list.find(n => n!==model);
+          if(faster){ model = faster; DB.settings.resolved = faster; saveDB(); idleRow = 0;
+            thinking = /gemini-([3-9]|\d\d)/.test(model) ? {thinkingLevel:'low'} : (/gemini-2\.5-flash/.test(model) ? {thinkingBudget:0} : null);
+            if(thinking) body.generationConfig.thinkingConfig = thinking; else delete body.generationConfig.thinkingConfig; }
+        }catch(e2){}
+      }
+    }
+    if(r && r.status===200) return r.text;
+    if(r){
+      const msg = r.msg || '';
+      if(r.status===400 && body.generationConfig.thinkingConfig && /think/i.test(msg)){ delete body.generationConfig.thinkingConfig; continue; }
+      if(r.status===429 && /quota|exhaust|limit/i.test(msg) && /day|daily|per_day|PerDay/i.test(msg)) throw new Error('오늘 이 열쇠로 쓸 수 있는 양을 다 썼습니다. 내일 다시 하시거나, 구글 인공지능 스튜디오에서 결제(크레딧)를 확인해 주세요.');
+      if([429,500,502,503,504].includes(r.status)) retry = true;
+      else if(r.status===400 && /API key/i.test(msg)) throw new Error('인공지능 열쇠가 맞지 않습니다. 설정에서 다시 확인해 주세요.');
+      else if(r.status===403) throw new Error(why403(msg));
+      else if(r.status===404){ const er = new Error('이 인공지능 종류는 쓸 수 없습니다.'); er.code=404; throw er; }
+      else if(r.status===400 && opt.video) throw new Error('이 유튜브 영상은 인공지능이 볼 수 없습니다. 대사·줄거리를 직접 적어 주세요.');
+      else throw new Error('인공지능 요청이 실패했습니다. (' + r.status + ') ' + msg.slice(0,120));
+    }
+    if(!retry) continue;
+    if(Date.now() - t0 > TOTAL_LIMIT) throw new Error('30분 동안 인공지능이 대답하지 않았습니다. 인터넷과 열쇠를 확인하고 잠시 뒤 다시 눌러 주세요.');
+    fails++;
+    await waitCancelable(fails % RETRY_PER_ROUND === 0 ? RETRY_LONG : RETRY_SHORT);
+  }
+}
+function waitCancelable(ms){
+  return new Promise((ok, no) => {
+    const t = setTimeout(ok, ms);
+    if(cancelCtrl) cancelCtrl.signal.addEventListener('abort', () => { clearTimeout(t); no(new Error('그만두었습니다.')); }, {once:true});
+  });
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function parseJSON(t){
+  t = t.trim().replace(/^```(json)?/i,'').replace(/```$/,'').trim();
+  try{ return JSON.parse(t); }catch(e){}
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if(a>=0 && b>a){ try{ return JSON.parse(t.slice(a,b+1)); }catch(e){} }
+  throw new Error('인공지능 답이 흐트러져 왔습니다. 한 번 더 눌러 주세요.');
+}
+/* 💬 카톡 답장 비서 (7.33) — 붙여 넣은 대화를 나누고 답장 초안만 써 줌. 보내기는 사람이 직접 */
+let kakaoLast = null;
+function kakaoFill(){ if($('kk-cust')) fillCustSelect('kk-cust', true); if($('kk-me') && !$('kk-me').value) $('kk-me').value = DB.settings.kakaoMe || ''; }
+async function kakaoSort(){
+  const txt = $('kk-text').value.trim(), me = $('kk-me').value.trim();
+  if(txt.length < 10){ setStatus('kk-status','카톡 대화를 먼저 붙여 넣어 주세요.','err'); $('kk-text').focus(); return; }
+  if(me !== (DB.settings.kakaoMe||'')){ DB.settings.kakaoMe = me; saveDB(); }
+  const c = DB.customers.find(x => x.id===$('kk-cust').value);
+  await runBusy('kk-go','kk-status', async () => {
+    setStatus('kk-status','⏳ 인공지능이 대화를 읽고 나누는 중입니다');
+    const prompt = `너는 광고 영상 대행을 하는 사람의 카톡 비서다. 아래는 손님(가게 사장님 등)과 나눈 카카오톡 대화를 복사한 것이다.
+[나] 대화에서 "${me || '(이름 모름 — 대행하는 쪽으로 보이는 사람)'}" 이(가) 나다.${c ? '\n[손님] ' + c.name + (c.owner ? ' (' + c.owner + ' 사장님)' : '') + (c.type ? ' · ' + c.type : '') : ''}
+할 일:
+1) 내가 아직 답하지 않은 상대방 메시지를 찾아 하나씩 나눠라:
+   - "reply": 내가 답장해야 하는 것 (질문, 요청, 확인 부탁, 일정 묻기 등)
+   - "todo": 답장보다 내가 직접 해야 할 일 (영상 고치기, 파일 보내기, 견적서 만들기, 입금 확인 등). 답장도 필요하면 reply에도 넣어라.
+   - "skip": 답장 안 해도 되는 것 (인사, 이모티콘, "넵", 광고·알림, 이미 내가 답한 것)
+2) reply마다 답장 초안 2개를 써라. 핵심: 대화에서 내가 그 사람에게 평소 쓰던 말투(존댓말·반말, 물결표 ~, 이모티콘, 문장 길이, 호칭)를 그대로 따라 해라. 처음 보는 사이면 정중한 존댓말.
+3) 초안에는 내가 모르는 사실(날짜, 가격, 약속)을 지어내지 마라. 모르면 [날짜], [금액] 처럼 빈칸으로 남겨라.
+4) 반말·욕설로 따지는 메시지에도 차분하고 공손하게.
+JSON만: {"summary":"전체 상황 한두 줄","reply":[{"who":"보낸 사람","msg":"받은 말 요약","drafts":["초안1","초안2"]}],"todo":[{"who":"누구 일","task":"할 일","due":"기한(대화에 있으면, 없으면 빈 글자)"}],"skip":[{"who":"보낸 사람","msg":"짧게"}]}
+[카톡 대화]
+${txt.slice(-15000)}`;
+    const r = parseJSON(await askAI([{text: prompt}], {json:true}));
+    kakaoLast = r; renderKakao();
+    const n = (r.reply||[]).length, t = (r.todo||[]).length;
+    setStatus('kk-status', '✅ 정리했습니다. 답장할 것 ' + n + '개 · 내가 할 일 ' + t + '개. 초안을 「복사」해서 카톡에 붙여 보내세요.','ok');
+  });
+}
+function renderKakao(){
+  const r = kakaoLast; if(!r){ $('kk-result').innerHTML=''; return; }
+  const sec = (title, color, body) => `<div style="margin-top:14px;border-left:6px solid ${color};padding:4px 0 4px 12px"><h4 style="margin:0 0 6px">${title}</h4>${body}</div>`;
+  const rep = (r.reply||[]).map((x,i) => `<div class="list-item" style="display:block"><b>${esc(x.who||'')}</b>: ${esc(x.msg||'')}
+      ${(x.drafts||[]).map((d,j) => `<div style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><div style="flex:1;background:var(--bg);border-radius:10px;padding:8px 10px;white-space:pre-wrap">${esc(d)}</div><button class="small" onclick="copyText(kakaoLast.reply[${i}].drafts[${j}], this)">📋 복사</button></div>`).join('')}</div>`).join('') || '<p style="color:var(--sub);margin:0">답장할 것이 없습니다.</p>';
+  const todo = (r.todo||[]).map((x,i) => `<div class="list-item"><div><b>${esc(x.task||'')}</b><br><small style="color:var(--sub)">${esc(x.who||'')}${x.due?' · 기한: '+esc(x.due):''}</small></div><button class="small sub" onclick="kakaoToOrder(${i})">➕ 주문으로 적기</button></div>`).join('') || '<p style="color:var(--sub);margin:0">따로 할 일이 없습니다.</p>';
+  const skip = (r.skip||[]).length ? `<details><summary style="cursor:pointer;color:var(--sub)">${r.skip.length}개 보기</summary>${r.skip.map(x => `<div style="color:var(--sub);padding:2px 0">· ${esc(x.who||'')}: ${esc(x.msg||'')}</div>`).join('')}</details>` : '<p style="color:var(--sub);margin:0">없습니다.</p>';
+  $('kk-result').innerHTML = (r.summary ? `<div class="note" style="margin-top:12px">📌 ${esc(r.summary)}</div>` : '') +
+    sec('🔴 답장해야 할 것', '#e5533d', rep) + sec('🟡 내가 할 일', '#f0a030', todo) + sec('⚪ 답장 안 해도 되는 것', '#999', skip) +
+    `<p style="color:var(--sub);font-size:15px;margin-top:12px">⚠ 보내기 전에 꼭 한 번 읽어 보세요. [날짜]·[금액] 같은 빈칸은 직접 채우세요.</p>`;
+}
+function kakaoToOrder(i){
+  const x = (kakaoLast && kakaoLast.todo || [])[i]; if(!x) return;
+  if($('kk-cust').value) $('o-cust').value = $('kk-cust').value;
+  $('o-title').value = x.task || ''; $('o-memo').value = x.due ? x.due + '까지' : '';
+  $('o-title').scrollIntoView({behavior:'smooth', block:'center'}); $('o-title').focus();
+  setStatus('o-status','💬 카톡에서 찾은 할 일을 채웠습니다. 몇 편·값을 적고 「주문 저장」을 누르세요.','ok');
+}
+async function runBusy(btnId, statusId, fn){
+  if(busy[btnId]) return;
+  busy[btnId] = true; $(btnId).disabled = true;
+  cancelCtrl = new AbortController();
+  // 버튼 바로 밑에 「몇 초 지남」과 「그만두기」를 보여 줌 (멈춘 게 아니라는 표시)
+  const t0 = Date.now(); const st = $(statusId);
+  const tick = setInterval(() => {
+    if(!st.textContent.startsWith('⏳')) return;
+    const sec = Math.round((Date.now()-t0)/1000);
+    const base = st.dataset.base || st.textContent;
+    st.dataset.base = base;
+    const tm = sec < 60 ? sec + '초' : Math.floor(sec/60) + '분 ' + (sec%60) + '초';
+    st.innerHTML = esc(base) + ' <span style="color:var(--sub);font-weight:normal">· ' + tm + ' 지남</span> <button class="small sub" style="margin-left:6px" onclick="cancelCtrl&&cancelCtrl.abort()">■ 그만두기</button>';
+  }, 1000);
+  setTimeout(() => { if(st.textContent.startsWith('⏳') && !st.dataset.base){ st.dataset.base = st.textContent; st.innerHTML = esc(st.textContent) + ' <span style="color:var(--sub);font-weight:normal">· 0초 지남</span> <button class="small sub" style="margin-left:6px" onclick="cancelCtrl&&cancelCtrl.abort()">■ 그만두기</button>'; } }, 50);
+  try{ await fn(); }
+  catch(e){ setStatus(statusId, '❌ ' + e.message, 'err'); }
+  finally{ clearInterval(tick); delete st.dataset.base; busy[btnId] = false; const b = $(btnId); if(b) b.disabled = false; cancelCtrl = null; }
+}
+
+/* ================= 광고 형식(잘되는 구조) ================= */
+const FORMATS = [
+  {id:'gobu', name:'고부 갈등 숏드라마', desc:'시어머니·며느리 오해로 시작해 제품으로 풀리는 이야기. 5060이 가장 많이 보는 형식.',
+   beats:['첫 3초: 시어머니가 며느리에게 버럭 (센 대사로 시작)','오해가 커지는 장면 (가족들 눈치)','숨은 사연 공개 (며느리가 왜 그랬는지)','제품이 자연스럽게 등장해 마음이 풀림','따뜻한 마무리 + 제품 이름 한 번']},
+  {id:'joseon', name:'조선시대로 간다면', desc:'현대인이 조선 장터로 떨어져 제품 하나로 사람들을 놀라게 하는 이야기. 조회수 잘 나오는 시리즈형.',
+   beats:['첫 3초: 현대인이 조선 장터에 뚝 떨어져 당황','사람들이 "그 요상한 물건은 뭐냐" 의심','제품을 직접 써 보여 줌 (놀라는 표정)','줄 서서 사려는 사람들, "조선에서도 품절"','지금 우리 시대에서 살 수 있다는 마무리']},
+  {id:'drink', name:'술자리·모임 상황극', desc:'친구·동창 모임에서 벌어지는 짧은 웃긴 상황. 50대 남성 반응이 좋음.',
+   beats:['첫 3초: 모임에서 누군가 곤란한 상황','친구들의 티격태격 대사','제품이 해결사로 등장','다들 "이거 어디서 샀냐"','웃긴 한마디로 마무리']},
+  {id:'story', name:'사장님 사연 이야기', desc:'가게를 연 이유, 고생한 이야기로 믿음을 주는 형식. 동네 가게·식당에 잘 맞음.',
+   beats:['첫 3초: 사장님의 한마디 ("30년 전 그날...")','가게를 시작한 사연','고집하는 재료·방법','손님들의 반응','오늘도 문을 엽니다 + 가게 이름']},
+  {id:'grandma', name:'할머니·손주 반응', desc:'할머니가 먹어 보거나 손주가 써 보고 반응하는 따뜻한 형식. 음식·생활용품에 좋음.',
+   beats:['첫 3초: 할머니의 의심하는 표정','한 입(한 번) 써 봄','표정이 확 바뀜','추억 이야기 한 줄','가족이 함께 웃는 마무리']},
+  {id:'before', name:'쓰기 전·쓴 뒤 비교', desc:'불편한 상황 → 제품 사용 → 달라진 모습. 화장품·청소용품·생활용품.',
+   beats:['첫 3초: 불편해서 짜증 나는 장면','이것저것 해 봐도 안 됨','제품 등장, 쓰는 모습','확 달라진 결과 (과장 금지)','제품 이름과 사는 곳']},
+  {id:'twist', name:'반전 오해 이야기', desc:'처음엔 나쁜 일처럼 보이지만 마지막에 반전되는 이야기. 끝까지 보게 만듦.',
+   beats:['첫 3초: 오해받을 만한 장면','주변 사람들이 수군거림','긴장감 최고조','반전: 사실은 제품 때문에 생긴 좋은 일','웃음·감동 마무리']},
+  {id:'stay1', name:'🏨 숙소 여행객 하루 (외국인 시점)', desc:'외국인 여행객이 숙소에 도착해 하루를 보내는 모습. 호스텔·게스트하우스·에어비앤비 광고. 외국인은 한글 간판보다 사진·영상을 보고 숙소를 고릅니다.',
+   beats:['첫 3초: 큰 캐리어를 끌고 낯선 골목에 선 여행객 (막막한 표정)','친절한 맞이 — 짐 들어 주기, 쉬운 체크인','방 공개: 깨끗한 침대·욕실, 음악과 향기로 편안한 분위기','숙소에서 가까운 관광지·맛집으로 나가는 모습','밤에 돌아와 친구들과 웃으며 쉬는 장면 + 숙소 이름·지역']},
+  {id:'stay2', name:'🏨 숙소 한 바퀴 둘러보기 (방 소개)', desc:'입구부터 방·욕실·공용 공간까지 한 바퀴 보여 주는 형식. 단체 손님에게 침대 수·인원·가격을 분명히 알려 줌.',
+   beats:['첫 3초: "10명이 같이 자도 넉넉한 숙소?" 같은 질문','입구·현관 (찾아오기 쉬운 길)','방마다 침대 수와 모습, 욕실 개수','공용 공간·작은 배려 (짐 보관, 충전기, 안내 책자)','위치 자랑 (역·바다·관광지까지 몇 분) + 예약 안내']},
+  {id:'stay3', name:'🏨 우리 동네 여행 + 숙소', desc:'숙소 주변 볼거리(예: 부산 바다·문화마을·시장)를 여행 영상처럼 보여 주고 마지막에 숙소를 소개. 여행 정보로 보게 만들어 거부감이 적음.',
+   beats:['첫 3초: "부산에 오면 꼭 가야 할 곳 3곳"','볼거리 1','볼거리 2','볼거리 3','"이곳들 모두 걸어서 갈 수 있는 숙소" + 숙소 이름']},
+  {id:'stay4', name:'🏨 콘셉트 숙소 체험 (놀이공원처럼)', desc:'동굴 호텔, 비행기 호텔처럼 들어가는 순간부터 이야기가 시작되는 숙소. 손님이 "여기 가 보고 싶다"고 찾아오게 만드는 형식. 숙소가 많은 곳(나·다 상권)에서 특히 효과적.',
+   beats:['첫 3초: 문을 여는 순간 다른 세상 (놀라는 얼굴)','안내받는 특별한 체험 (예: 티켓 발권, 등불 들고 방 찾아가기)','방 안의 숨은 즐거움 (프라이빗 사우나, 조명, 향기)','친구·연인과 사진 찍으며 웃는 장면','"이런 숙소 처음이야" + 숙소 이름·예약 안내']},
+  {id:'stay5', name:'🏨 숙소 안 즐길 거리 자랑 (부대시설)', desc:'방보다 대욕장·사우나·테라피·라운지 같은 부대시설을 앞세워 "이 값에 이것까지?"를 보여 주는 형식. 가성비 숙소·캡슐 호텔에 잘 맞음.',
+   beats:['첫 3초: "하룻밤 5만 원에 사우나까지?" 같은 놀라운 질문','부대시설 1 (예: 냉탕·온탕·사우나 대욕장)','부대시설 2 (예: 테라피, 라운지, 세탁기)','편안하게 잠드는 방·캡슐 모습','가격과 위치 정리 + 예약 안내']},
+  {id:'stay6', name:'🏨 교환학생 방 소개 (한 달~1년 살 집)', desc:'외국인 교환학생이 한 학기~1년 살 방을 보여 주는 형식. 화려함보다 "있을 건 다 있고 편안한 내 방" 느낌. 단기임대·원룸·투룸 호스트용.',
+   beats:['첫 3초: 큰 캐리어를 든 교환학생이 문을 열고 "여기가 내 방?"','공부 책상·의자, 넓어 보이는 방 전체 (아늑한 조명)','생활 필수품 한 바퀴 (세탁기, 전자레인지, 텔레비전, 에어컨, 영어 안내문)','학교·지하철·서울역까지 가까운 길, 주말 여행 떠나는 모습','"한 학기 살기 딱 좋은 방" + 예약 안내 (몇 달 단위 계약)']},
+  {id:'stay7', name:'🏨 한국 문화 체험 숙소 (웰컴 선물)', desc:'약과 같은 한국 간식, 딱지치기·제기차기·공기놀이 도구 등 한국적인 맞이로 외국인 가족·친구 손님을 사로잡는 형식. 주변에 한국적 숙소가 없을 때 큰 차별화.',
+   beats:['첫 3초: 문을 열자 식탁 위 약과와 한국 놀이 도구 (놀라는 외국인 가족)','한국 느낌 소품으로 꾸민 방 한 바퀴','가족·친구가 딱지치기·공기놀이 하며 깔깔 웃는 장면','역에서 몇 분, 주변 관광지 (명동·이태원 등)','"한국에서 살아 보는 며칠" + 숙소 이름·예약 안내']},
+  {id:'home1', name:'🔨 썩은 집이 새 집으로 (공사 전후 변신)', desc:'곰팡이·누수로 망가진 집이 깔끔하게 바뀌는 과정을 보여 주는 형식. 인테리어·수리 업체 광고. "이 정도 집도 살릴 수 있다"는 믿음을 줌.',
+   beats:['첫 3초: 곰팡이 핀 벽, 녹슨 배관 — "이 집, 살릴 수 있을까?"','철거·누수 잡기·곰팡이 긁어내기 (빠르게 넘기는 공사 장면)','주방과 화장실이 새것으로 바뀌는 순간','넓어진 거실, 무난하고 밝은 마무리 한 바퀴','"견적 먼저 받아 보세요" + 업체 이름·연락처']},
+  {id:'home2', name:'🏠 새로 고친 집 소개 (매물 홍보)', desc:'수리를 마친 빌라·집을 사거나 세 들 사람에게 보여 주는 형식. 사람들이 가장 많이 보는 주방·화장실을 먼저, 그다음 채광·수납·동네.',
+   beats:['첫 3초: "이 값에 이 집이요?" 놀라는 얼굴로 현관 문 열기','새로 한 주방','새로 한 화장실','방·거실 채광과 수납, 몇 평인지','가까운 역·시장·학교 + 문의 안내']},
+  {id:'toon1', name:'✏️ 인스타툰: 원장님·대표님 일상 이야기', desc:'영상이 아니라 인스타그램 만화. 한의원·피부과·동물병원·법무법인처럼 눈에 보이는 상품이 없는 전문가의 하루·고민·보람을 손그림 느낌 만화로 연재. 쌓일수록 믿음과 친밀감이 생김.',
+   beats:['1컷: 공감 가는 상황으로 시작 (예: 아침 출근길, 진료 전 긴장)','2~3컷: 그날 만난 고민·작은 사건','중간 컷: 전문가로서 생각하는 것 (쉬운 말 한마디 정보)','끝 2컷: 따뜻하거나 피식 웃긴 마무리','마지막 아래 설명: 오늘의 한 줄 생각 (홍보 문구 없이)']},
+  {id:'toon2', name:'✏️ 인스타툰: 사건·사례 이야기 (케이스 스터디)', desc:'"주차 자리 맡아 두기 사건"처럼 실제로 있을 법한 사례와 해결 과정을 만화로 보여 주는 형식. 결과를 자랑하지 않아도 믿음을 줌. 법률·의료·세무 전문가용.',
+   beats:['1컷: "이런 일, 겪어 보셨나요?" 하는 상황','2~3컷: 갈등이 커지는 과정','중간 컷: 전문가가 보는 핵심 (쉬운 말로)','해결 컷: 어떻게 풀렸는지 (과장 없이)','마지막: "비슷한 일이 생기면 이것만은 기억하세요" 한 줄']},
+  {id:'toon3', name:'✏️ 인스타툰: 가게 사장님 일상툰', desc:'빵집·카페·애견미용 같은 가게 사장님의 하루를 손그림 만화로. 손님과의 작은 일화, 재료 고르는 고집 등. 자극적인 소재 없이 오래 가는 연재용.',
+   beats:['1컷: 가게 문 여는 아침 풍경','2~3컷: 오늘의 작은 일 (손님 일화, 재료 이야기)','중간 컷: 사장님의 고집이나 진심 한마디','끝 컷: 피식 웃게 하는 마무리','마지막 아래 설명: 오늘의 메뉴·가게 이야기 한 줄']},
+  {id:'shop1', name:'🛍 한국 브랜드를 일본에 소개 (해외 판매용)', desc:'한국 옷·잡화·굿즈를 일본 손님에게 보여 주는 형식. "한국에서 요즘 유행하는", "일본에는 잘 없는" 느낌을 살림. 대사·자막 언어를 일본어로 바꿔서 쓰세요.',
+   beats:['첫 3초: "한국에서 요즘 다들 입는 이것" — 서울 거리 느낌의 착용 모습','브랜드와 상품 한 줄 소개 (일본에는 잘 없다는 점)','가까이서 보는 소재·색·디테일','사이즈 느낌과 코디 두세 가지','"한국에서 바로 보내 드려요" + 판매처 안내']},
+  {id:'shop2', name:'🛒 쇼핑몰 상품 숏폼 (쿠팡·스마트스토어 셀러용)', desc:'쿠팡·스마트스토어에서 파는 생활용품을 쇼츠·릴스로 알려 쇼핑몰 밖에서 손님을 데려오는 형식. 불편한 상황 → 이 상품으로 해결 → 좋은 점 → "쿠팡에서 ○○ 검색".',
+   beats:['첫 3초: 누구나 겪는 불편한 순간 (짜증 나는 얼굴)','이 상품 등장 — 쓰는 모습을 가까이서','좋은 점 두세 가지를 화면으로 보여 주기','다른 것과 다른 점 한 가지','"쿠팡(스마트스토어)에서 ○○ 검색하세요" + 상품 이름']},
+  {id:'study1', name:'📖 스터디카페·독서실 오픈 광고 (사전 예약 모집)', desc:'문 열기 전에 사전 예약을 모으는 광고. 집에서는 공부가 안 되는 고민 → 휴대폰 맡기고 집중 → 출석 관리·교시제 → 깔끔한 자리 → "오픈 전 사전 예약 혜택". 학원·공부방에도 맞음.',
+   beats:['첫 3초: 집에서 휴대폰만 보다가 한숨 쉬는 수험생 (얼굴은 뒷모습·옆모습으로)','입구에서 휴대폰을 맡기고 내 자리에 앉는 모습','관리 장면: 출석 확인, 쉬는 시간 종, 조용한 공부방','자리·조명·쉬는 공간 한 바퀴','"○월 ○일 오픈 · 사전 예약 혜택" + 위치·연락처']},
+  {id:'toon4', name:'✏️ 인스타툰: 내 이야기 연재 (내 계정용)', desc:'대행이 아니라 내 인스타 계정에 매일 올리는 연재. 육아·직장·노후 같은 내 이야기를 친구에게 수다 떨듯 풀어냄. 팔로워가 1만 명쯤 되면 협찬·광고 문의가 올 수 있음.',
+   beats:['1컷: "있잖아, 오늘 무슨 일이 있었냐면…" 하듯 시작','2~3컷: 그날 있었던 일 (작고 사소해도 됨)','중간 컷: 그때 내 속마음 (피식 웃기거나 짠하게)','끝 컷: 한 줄 깨달음이나 웃긴 마무리','아래 설명: "여러분도 이런 적 있나요?" 처럼 댓글을 부르는 한 줄']},
+  {id:'info1', name:'📚 알면 돈 되는 제도 이야기 (전문가 광고)', desc:'농지연금·경매·세금처럼 "모르면 손해, 알면 이득"인 제도를 쉽게 알려 주고 마지막에 상담을 권하는 형식. 공인중개사·경매 학원·법무사·세무사 사무소 손님용. 5060이 아주 많이 봄.',
+   beats:['첫 3초: "60세 넘으면 이거 꼭 알아보세요" 같은 질문','제도를 한 줄로 쉽게 설명 (어려운 말 없이)','받을 수 있는 조건 2~3가지 (나이·보유 기간 등)','주의할 점 하나 (이것 모르면 탈락·손해)','"내 경우는 될까?" → 상담 안내 + 사무소 이름']},
+  {id:'info2', name:'📚 실제 사례로 보는 상담 이야기', desc:'"버려진 땅을 싸게 사서…", "부모님 노후를…"처럼 한 사람의 사례를 짧은 이야기로 보여 주고 전문가 상담으로 이어 주는 형식. 믿음을 주는 데 좋음.',
+   beats:['첫 3초: 고민하는 사람의 한마디 ("노후 준비를 하나도 못 했어요")','고민 상황 (돈 걱정, 놀고 있는 땅 등)','전문가를 만나 방법을 알게 됨','달라진 모습 (숫자는 과장하지 않고 "이런 방법도 있다" 정도로)','"비슷한 고민 있으시면" → 상담 안내']},
+  {id:'three', name:'○○ 하는 이유 3가지', desc:'짧고 분명하게 좋은 점 세 가지를 보여 주는 정보형. 만들기 가장 쉬움.',
+   beats:['첫 3초: "이거 아직 모르세요?"','이유 1','이유 2','이유 3','어디서 사는지 안내']}
+];
+const FMT_GROUPS = [
+  {title:'① 이야기형 — 미용실·식당·빵집 등 아무 가게나', ids:['gobu','joseon','drink','story','grandma','before','twist','three']},
+  {title:'② 숙소 — 펜션·게스트하우스·민박·원룸', ids:['stay1','stay2','stay3','stay4','stay5','stay6','stay7']},
+  {title:'③ 집·부동산 — 인테리어·집수리·부동산', ids:['home1','home2']},
+  {title:'④ 인스타툰 — 만화 그림으로', ids:['toon1','toon2','toon3','toon4']},
+  {title:'⑤ 쇼핑몰 — 인터넷으로 물건 파는 곳', ids:['shop1','shop2']},
+  {title:'⑥ 학원·공부방', ids:['study1']},
+  {title:'⑦ 전문가 — 세무사·보험·중개사 등', ids:['info1','info2']}
+];
+function allFormats(){ return FORMATS.concat(DB.customFormats); }
+
+function renderTemplates(){
+  $('tplList').innerHTML = FORMATS.map(f => `
+    <div class="tplc"><b>${esc(f.name)}</b><p>${esc(f.desc)}</p>
+    <ol>${f.beats.map(b=>'<li>'+esc(b)+'</li>').join('')}</ol>
+    <button class="small" style="background:var(--orange)" onclick="useFormat('${f.id}')">이 구조로 만들기 →</button></div>`).join('');
+}
+function useFormat(id){ go('plan'); setFormats([id]); saveDraft(); $('p-name').focus(); }
+
+/* ================= 광고 만들기 ================= */
+let imgData = null; // {mime, data(base64), url} — 첫 번째 사진 (예전 기능용)
+/* 제품 사진 여러 장 (7.39) — 모두 보여 주고, 모두 AI에게 보내고, 모두 무비 프로로 넘김 */
+let imgList = []; const IMG_MAX = 8;
+function imgParts(list){ return (list||imgList).map(x => ({inlineData:{mimeType:x.mime, data:x.data}})); }
+function renderImgs(){
+  imgData = imgList[0] || null;
+  $('p-imgview').innerHTML = imgList.length ? '<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">' + imgList.map((x,i) =>
+    `<div style="position:relative"><img src="${x.url}" style="height:150px;max-width:220px;object-fit:cover;border-radius:10px;border:1px solid #ddd;display:block"><button type="button" onclick="delImg(${i})" title="이 사진 빼기" style="position:absolute;top:4px;right:4px;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:34px">✕</button><div style="font-size:13px;color:var(--sub);margin-top:2px">${i+1}번 <select onchange="setImgKind(${i},this.value)" style="font-size:14px;padding:2px 4px;width:auto;display:inline-block;margin:0">${IMG_KINDS.map(k => `<option value="${k[0]}"${(x.kind||'product')===k[0]?' selected':''}>${k[1]}</option>`).join('')}</select></div></div>`).join('') + '</div>' : '';
+  $('p-imgdel').style.display = imgList.length ? 'inline-block' : 'none';
+  $('p-imgname').textContent = imgList.length ? '✅ 넣은 사진 ' + imgList.length + '장' + (imgList.length < IMG_MAX ? ' (더 넣으려면 「사진 고르기」를 또 누르세요 · ' + IMG_MAX + '장까지)' : ' (' + IMG_MAX + '장까지 넣었습니다)') : '아직 고른 사진이 없습니다. 사진 파일을 이 칸에 끌어다 놓아도 됩니다.';
+}
+function delImg(i){ imgList.splice(i,1); renderImgs(); saveDraft(); }
+/* 7.66: 사진마다 종류 (제품 / 가게 바깥(간판) / 가게 안) — 가게 사진을 제품으로 알려서 엉뚱한 가게가 그려지던 것 고침 */
+const IMG_KINDS = [['product','🥨 제품'],['shop','🏪 가게 바깥·간판'],['inside','🏠 가게 안']];
+function setImgKind(i, k){ if(imgList[i]){ imgList[i].kind = k; imgList[i].kindSet = true; saveDraft(); } }
+function imgKinds(){ return imgList.map(x => x.kind || 'product'); }
+function fakeStrip(t, known){ t = String(t||''); const pats = [/(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)?(?:특별시|광역시|도)?\s*[가-힣]{1,6}(?:시|군)?\s*[가-힣]{1,6}(?:구|군|읍|면)\s*[가-힣0-9]{1,10}(?:로|길|동)\s*\d{1,4}(?:-\d{1,4})?(?:번지)?/g, /0\d{1,2}[\s.\-)]*\d{3,4}[\s.\-]*\d{4}/g];
+  pats.forEach(re => { t = t.replace(re, m => known.includes(m.replace(/\s+/g,'')) ? m : ''); });
+  return t.replace(/\s*,\s*,/g, ',').replace(/^[\s,]+|[\s,]+$/g,'').replace(/\s{2,}/g,' ').trim(); }
+function shopBlock(o){
+  const s = String((o && o.shop) || '').trim();
+  return s ? '[가게 — 광고에 꼭 넣을 것] ' + s + ' → 이 가게 이름을 대사로 분명히 말하고, 마지막 장면에서 가게 이름과 찾아오는 법(위치·전화 주문)을 안내해라. ' : '';
+}
+function photoNote(kinds){
+  kinds = kinds || imgKinds(); if(!kinds.length) return '';
+  const nm = {product:'실제 제품', shop:'실제 가게 바깥 모습(간판)', inside:'실제 가게 안 모습'};
+  const L = kinds.map((k,i) => (i+1) + '번 사진 = ' + (nm[k]||nm.product)).join(', ');
+  return '[사진] 함께 보낸 사진: ' + L + '. 제품 사진은 생김새·색·포장을 그대로 반영해라. (8.14) 단, 사진이 화면 캡처(유튜브 화면·앱 화면 등)이면 그 속에 보이는 음식·사람·물건을 제품으로 착각하지 마라. 무엇을 광고하는지는 [제품] 이름과 [제품 설명]을 따른다.' + (kinds.includes('shop') ? ' 가게 바깥 사진이 있다: 간판에 적힌 가게 이름(상호)과 전화번호를 읽어서, 대사에서 가게 이름을 분명히 말해라. 마지막 장면은 가게 앞(간판이 보이는 곳)에서 「OO(가게 이름)로 오세요」처럼 가게를 소개하며 끝내고, 그 장면 screen에는 「사진 속 실제 가게 앞 그대로」라고 적어라. 간판에 없는 가게 이름·전화번호는 지어내지 마라.' : '') + (kinds.includes('inside') ? ' 가게 안 장면은 사진 속 실제 가게 안 그대로 그리게 해라.' : '');
+}
+async function guessImgKinds(){
+  const todo = imgList.map((x,i) => i).filter(i => !imgList[i].kindSet && !imgList[i].kindGuessed);
+  if(!todo.length) return;
+  try{
+    const parts = [{text:'아래 사진들을 하나씩 보고 종류를 골라라. product = 음식·물건 같은 제품 사진, shop = 가게 건물 바깥·간판·출입구가 보이는 사진, inside = 가게 안(매장 내부·진열대·주방) 사진. 간판이 보이면 간판에 실제로 적힌 가게 이름·지점 이름·주문 전화번호를 그대로 읽어라 (안 보이면 빈칸, 지어내지 마라). JSON만: {"kinds":["product|shop|inside", ...],"shop":"가게 이름 지점","phone":"전화번호"} (kinds는 사진 순서대로, ' + todo.length + '개)'}];
+    todo.forEach(i => parts.push({inlineData:{mimeType:imgList[i].mime, data:imgList[i].data}}));
+    const r = parseJSON(await askAI(parts, {json:true}));
+    (r.kinds||[]).forEach((k,n) => { const x = imgList[todo[n]]; if(x && !x.kindSet && ['product','shop','inside'].includes(k)){ x.kind = k; x.kindGuessed = true; } });
+    { const el = $('p-shop'); const nm = String(r.shop||'').trim(), ph = String(r.phone||'').trim();
+      /* 7.99: 간판 글씨를 저절로 넣지 않고, 사장님이 보고 고르게 */
+      const sg = $('p-shopSug'); const txt = [nm, ph ? '주문 ' + ph : ''].filter(Boolean).join(' · ');
+      if(sg && el && txt && el.value.trim() !== txt){ sg.style.display='block'; sg.innerHTML = '📷 사진 간판에서 읽은 글씨: <b>'+esc(txt)+'</b> <button class="small sub" type="button" id="p-shopSugUse">이걸로 넣기</button> <button class="small sub" type="button" id="p-shopSugNo">아니요</button><div class="muted" style="font-size:14px;margin-top:2px">광고에 다른 가게 이름을 쓰실 거면 「아니요」를 누르세요. 이 칸이 비어 있으면 영상 끝 가게 소개에는 제품 이름만 나오고 전화번호는 안 나와요.</div>';
+        $('p-shopSugUse').onclick = () => { el.value = txt; sg.style.display='none'; saveDraft(); };
+        $('p-shopSugNo').onclick = () => { sg.style.display='none'; }; } }
+    renderImgs(); saveDraft();
+  }catch(e){}
+}
+/* 🎯 손님 분석 (7.34) — 상세페이지·제품 설명에서 누가·언제·왜 살지, 불편함·바람, 핵심 카피 */
+let anFiles = [], anLast = null;
+/* 7.98: 손님 분석 결과를 기억 — 하나 만들고 돌아와도 다음 손님을 또 만들 수 있게 */
+const AN_KEY = 'mp798AnLast';
+function anSave(){ try{ if(anLast) localStorage.setItem(AN_KEY, JSON.stringify(anLast)); }catch(e){} }
+/* 8.12: 지난 손님 분석은 「제품 이름」이 같을 때만 보여 줌 — 다른 제품(무비 프로)에 오토바이 센터 손님이 나오던 것 고침 */
+function anKeyName(v){ return String(v||'').replace(/\s+/g,'').toLowerCase(); }
+function anOk(){ return !!(anLast && anKeyName(anLast.product) === anKeyName(($('p-name')||{value:''}).value)); }
+function anRestore(){ try{ const r = JSON.parse(localStorage.getItem(AN_KEY)||'null'); const cur = ($('p-name')||{value:''}).value;
+  if(r && (r.targets||[]).length && anKeyName(r.product) === anKeyName(cur) && anKeyName(cur)){ anLast = r; renderAnalysis(); setStatus('an-status','📋 지난번에 찾은 손님 '+r.targets.length+'명입니다'+(r.product?' ('+r.product+')':'')+'. ✅ 표시는 이미 광고를 짠 손님이에요. 다른 손님도 눌러서 만들어 보세요.','ok'); }
+  else { anLast = null; renderAnalysis(); setStatus('an-status','','');
+    /* 8.13: 다른 제품이면 그 손님이 남긴 글(「더 하고 싶은 말」의 [이 손님의 속마음]…, 「보는 사람」의 손님 이름)도 지움 */
+    let ch = false; const ex = $('p-extra'), tg = $('p-target');
+    if(ex && /\[이 손님의 속마음\]/.test(ex.value)){ ex.value = ex.value.replace(/\[이 손님의 속마음\][\s\S]*$/,'').trim(); ch = true; }
+    if(r && tg && tg.value.trim() && (r.targets||[]).some(t => (t.who||'').trim() === tg.value.trim())){ tg.value = ''; ch = true; }
+    if(ch) try{ saveDraft(); }catch(e){} } }catch(e){} }
+function anClear(){ anFiles=[]; $('an-file').value=''; $('an-del').style.display='none'; $('an-files').textContent='상세페이지가 없으면 제품 설명만으로도 됩니다. 긴 캡처 사진은 저절로 잘라서 읽습니다.'; }
+function anSlice(f){ return new Promise((res, rej) => { const rd = new FileReader(); rd.onerror = rej;
+  rd.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => {
+    const sc = Math.min(1, 1000/im.width), W = Math.round(im.width*sc), H = Math.round(im.height*sc), step = 1500, out = [];
+    for(let y=0; y<H && out.length<12; y+=step){ const h = Math.min(step, H-y), cv = document.createElement('canvas'); cv.width = W; cv.height = h;
+      cv.getContext('2d').drawImage(im, 0, y/sc, im.width, h/sc, 0, 0, W, h); out.push({mime:'image/jpeg', data:cv.toDataURL('image/jpeg',0.82).split(',')[1]}); }
+    res(out); }; im.src = rd.result; }; rd.readAsDataURL(f); }); }
+function anPdf(f){ return new Promise((res, rej) => { const rd = new FileReader(); rd.onerror = rej; rd.onload = () => res([{mime:'application/pdf', data:String(rd.result).split(',')[1]}]); rd.readAsDataURL(f); }); }
+$('an-file').addEventListener('change', async e => {
+  const fs = [...e.target.files]; if(!fs.length) return;
+  for(const f of fs){
+    if(f.type==='application/pdf' && f.size > 15*1024*1024){ setStatus('an-status','PDF가 너무 큽니다 (15MB까지). 앞쪽 몇 장만 따로 저장해 넣어 주세요.','err'); continue; }
+    try{ const parts = f.type==='application/pdf' ? await anPdf(f) : await anSlice(f); anFiles.push({name:f.name, parts}); }catch(err){ setStatus('an-status','「'+f.name+'」을(를) 읽지 못했습니다.','err'); }
+  }
+  const n = anFiles.reduce((a,x) => a + x.parts.length, 0);
+  if(n > 24){ let c = 0; anFiles = anFiles.filter(x => (c += x.parts.length) <= 24); }
+  $('an-files').textContent = anFiles.length ? '✅ 넣은 파일: ' + anFiles.map(x => x.name + (x.parts.length>1 ? ' ('+x.parts.length+'조각)' : '')).join(', ') : '';
+  $('an-del').style.display = anFiles.length ? 'inline-block' : 'none';
+});
+async function analyzeTarget(){
+  const name = $('p-name').value.trim(), desc = $('p-desc').value.trim();
+  if(!name && !desc && !anFiles.length){ setStatus('an-status','위의 제품 이름·설명을 적거나 상세페이지를 넣어 주세요.','err'); return; }
+  await runBusy('an-go','an-status', async () => {
+    setStatus('an-status','⏳ 인공지능이 이 제품을 살 손님을 찾는 중입니다');
+    const prompt = `너는 숏폼 광고 기획자다. 광고는 예쁜 영상이 아니라 "이 사람이 왜 사고 싶은가"를 건드려야 팔린다.
+[제품 이름] ${name || '(상세페이지 참고)'}
+[제품 설명] ${desc || '(상세페이지 참고)'}
+${anFiles.length ? '[함께 넣은 것] 이 제품의 상세페이지 캡처/PDF (위에서 아래 순서로 잘린 조각). 여기 적힌 사실만 쓰고 없는 효능·수치는 지어내지 마라.' : ''}
+할 일:
+1) 제품 특장점을 사실대로 4~6줄로 정리 (facts).
+2) 이 제품이 진짜 필요한 손님을 서로 다르게 3~4명 뽑아라. 손님마다: who(누가 · 나이·처지까지 구체적으로), when(언제 필요해지나), why(왜 사나), pains(불편함·걱정·결핍·바람 2~4개, 그 사람이 속으로 하는 말투로), solve(이 제품이 그걸 어떻게 해결하나 · 사실만), copies(광고 첫 3초나 자막에 쓸 핵심 카피 3개 · 짧고 마음을 찌르게), idea(이 손님용 30초 광고 한 줄 아이디어).
+3) 과장·의학적 효능 단정·"무조건" 같은 말 금지 (식약처·광고법 주의).
+JSON만: {"facts":"- ...\n- ...","targets":[{"who":"","when":"","why":"","pains":[""],"solve":"","copies":[""],"idea":""}]}`;
+    const parts = [{text:prompt}];
+    imgParts().forEach(x => parts.push(x));
+    anFiles.forEach(f => f.parts.forEach(x => parts.push({inlineData:{mimeType:x.mime, data:x.data}})));
+    const r = parseJSON(await askAI(parts, {json:true}));
+    if(!(r.targets||[]).length) throw new Error('분석 결과가 비어 있습니다. 한 번 더 눌러 주세요.');
+    r.product = name || ''; r.used = []; anLast = r; resultsHome(); renderAnalysis(); anSave();
+    setStatus('an-status','✅ 손님 ' + r.targets.length + '명을 찾았습니다. 마음에 드는 손님의 「이 손님 맞춤으로 광고 짜기」를 누르세요.','ok');
+  });
+}
+function renderAnalysis(){
+  const r = anLast; if(!r){ $('an-result').innerHTML=''; return; }
+  $('an-result').innerHTML = (r.facts ? `<div class="note" style="margin-top:12px;white-space:pre-wrap"><b>📌 제품 특장점</b>\n${esc(r.facts)}</div>
+     <div class="btns"><button class="small sub" onclick="anFactsToDesc()">📝 이 특장점을 제품 설명 칸에 넣기</button></div>` : '') +
+   r.targets.map((t,i) => `<div class="card" style="margin-top:12px;border:2px solid var(--line)">
+     <h4 style="margin:0 0 6px">${i+1}. ${esc(t.who||'')} <span class="anDone" style="display:${(r.used||[])[i]?'inline-block':'none'};margin-left:6px;padding:2px 10px;border-radius:999px;background:#2bb5a0;color:#fff;font-size:14px">✅ 이미 광고 짠 손님</span></h4>
+     <p style="margin:2px 0"><b>언제:</b> ${esc(t.when||'')}</p><p style="margin:2px 0"><b>왜:</b> ${esc(t.why||'')}</p>
+     <p style="margin:6px 0 2px"><b>😣 속마음 (불편함·걱정·바람)</b></p>${(t.pains||[]).map(x => '<div style="padding:1px 0">· '+esc(x)+'</div>').join('')}
+     <p style="margin:6px 0 2px"><b>💡 제품이 해결하는 법:</b> ${esc(t.solve||'')}</p>
+     <p style="margin:6px 0 2px"><b>✍️ 핵심 카피</b></p>${(t.copies||[]).map((c,j) => `<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><div style="flex:1;background:var(--bg);border-radius:10px;padding:6px 10px">${esc(c)}</div><button class="small" onclick="copyText(anLast.targets[${i}].copies[${j}],this)">📋</button></div>`).join('')}
+     ${t.idea ? '<p style="margin:6px 0 2px"><b>🎬 광고 아이디어:</b> '+esc(t.idea)+'</p>' : ''}
+     <button class="big" onclick="anUse(${i},this)" style="margin-top:10px">${(r.used||[])[i]?'🔁 이 손님으로 광고 다시 짜기':'✅ 이 손님 맞춤으로 광고 짜기'} <small style="font-weight:normal">(바로 밑에 나옵니다)</small></button></div>`).join('');
+}
+function anFactsToDesc(){ if(!anLast || !anLast.facts) return; const d = $('p-desc'); d.value = (d.value.trim() ? d.value.trim() + '\n' : '') + anLast.facts; saveDraft(); setStatus('an-status','✅ 제품 설명 칸에 특장점을 넣었습니다.','ok'); }
+function anUse(i, btn){
+  const t = (anLast && anLast.targets || [])[i]; if(!t) return;
+  try{ anLast.used = anLast.used || []; anLast.used[i] = true; anSave(); const cd = btn && btn.closest ? btn.closest('.card') : null; const b = cd && cd.querySelector('.anDone'); if(b) b.style.display='inline-block'; }catch(e){}
+  $('p-target').value = t.who || '';
+  const add = `[이 손님의 속마음] ${(t.pains||[]).join(' / ')} [제품이 해결하는 법] ${t.solve||''} [살릴 카피] ${(t.copies||[]).join(' / ')}${t.idea ? ' [아이디어] ' + t.idea : ''}`;
+  const ex = $('p-extra'); ex.value = (ex.value.replace(/\[이 손님의 속마음\][\s\S]*$/,'').trim() + ' ' + add).trim();
+  saveDraft();
+  /* 7.78: 아래로 내려가지 않고, 누른 손님 바로 밑에서 광고를 짜서 보여 줌 */
+  const card = btn && btn.closest ? btn.closest('.card') : null;
+  if(card){ card.after($('p-status')); $('p-status').after($('p-result')); $('p-result').innerHTML=''; }
+  setStatus('an-status','✅ 이 손님 내용을 넣었습니다. 바로 밑에서 광고를 짜고 있습니다.','ok');
+  makePlan(true);
+}
+/* 📱 셀프캠 촬영 안내문 (7.34) — 기획을 진짜 사람이 찍을 수 있게 컷별 안내로 (무료) */
+function selfcamText(w){
+  if(!w) return ''; const p = w.plan || {}, sc = p.scenes || [], i = w.input || {};
+  const names = (p.characters||[]).map(c => c.name).filter(Boolean);
+  const strip = t => String(t||'').replace(/^\s*[^:：\n]{1,12}[:：]\s*/, m => names.some(n => m.includes(n)) || /사람|모두|나레이션|내레이션/.test(m) ? '' : m).replace(/\([^)]*\)|\[[^\]]*\]/g,'').trim();
+  const L = [];
+  L.push('📱 셀프캠 촬영 안내문 — ' + (p.title || w.title || '광고'));
+  L.push('제품: ' + (i.name || w.title || '') + (i.len ? '   /   완성 길이: 약 ' + i.len + '초' : ''));
+  L.push('');
+  L.push('■ 준비물');
+  L.push('· 보내 드린 제품 (포장 뜯기 전 모습도 한 컷 찍어 주세요)');
+  L.push('· 휴대폰 (렌즈를 한 번 닦아 주세요) · 휴대폰 거치대나 쌓은 책');
+  L.push('· 밝은 창가 (낮 10시~오후 3시 햇빛이 제일 좋습니다)');
+  if(names.length) L.push('· 나오는 사람: ' + (p.characters||[]).map(c => c.name + (c.look ? ' (' + c.look + ')' : '')).join(', '));
+  L.push('');
+  L.push('■ 꼭 지켜 주세요');
+  L.push('1. 휴대폰을 세로로 세워서 찍어 주세요 (가로 X).');
+  L.push('2. 한 컷마다 시작 전 2초, 끝난 뒤 2초 가만히 있어 주세요 (편집 여유).');
+  L.push('3. 같은 컷을 2~3번씩 찍어 주세요. 제일 잘된 것을 고릅니다.');
+  L.push('4. 모든 컷에서 같은 옷·같은 머리로 찍어 주세요.');
+  L.push('5. 조용한 곳에서, 휴대폰에 가까이 대고 또박또박 말해 주세요. TV·음악은 꺼 주세요.');
+  L.push('6. 다른 회사 상표·간판·남의 얼굴이 화면에 나오지 않게 해 주세요.');
+  L.push('7. 예쁘게 찍으려고 애쓰지 않아도 됩니다. 집에서 평소처럼 쓰는 느낌이 제일 좋습니다.');
+  L.push('');
+  L.push('■ 컷별 촬영 (순서대로)');
+  sc.forEach((s, k) => {
+    L.push('');
+    L.push('【컷 ' + (k+1) + '】' + (s.time ? ' ' + s.time : ''));
+    if(s.screen) L.push('· 찍을 장면: ' + String(s.screen).trim());
+    const line = strip(s.line); if(line) L.push('· 할 말: "' + line + '"');
+    if(k===0) L.push('· 첫 컷이 제일 중요합니다. 표정을 크게, 제품이 바로 보이게.');
+    if(/손|들|바르|뜯|먹|붓|짜/.test(s.screen||'')) L.push('· 손과 제품이 화면 가운데 크게 나오게 가까이에서.');
+  });
+  L.push('');
+  L.push('■ 보내는 법');
+  L.push('· 찍은 영상은 카톡 「파일」로 보내 주세요 (사진첩으로 보내면 화질이 떨어집니다).');
+  L.push('· 파일이 크면 구글 드라이브·네이버 MYBOX 링크로 보내 주셔도 됩니다.');
+  L.push('· 컷 번호를 같이 적어 주시면 편집이 빨라집니다.');
+  L.push('');
+  L.push('궁금한 점은 언제든 연락 주세요. 감사합니다!' + (DB.settings.myName ? '  — ' + DB.settings.myName : ''));
+  return L.join('\n');
+}
+function clearImg(){ setTimeout(saveDraft,0); imgData=null; imgList=[]; $('p-img').value=''; $('p-imgview').innerHTML=''; $('p-imgdel').style.display='none'; $('p-imgname').textContent='아직 고른 사진이 없습니다. 사진 파일을 이 칸에 끌어다 놓아도 됩니다.'; }
+const dropBox = $('p-drop');
+['dragover','dragenter'].forEach(ev => dropBox.addEventListener(ev, e => { e.preventDefault(); dropBox.style.borderColor='var(--main)'; }));
+['dragleave','drop'].forEach(ev => dropBox.addEventListener(ev, e => { e.preventDefault(); dropBox.style.borderColor=''; }));
+dropBox.addEventListener('drop', e => { const fs = [...e.dataTransfer.files].filter(f => f.type.indexOf('image')===0); if(fs.length) loadImgs(fs); else if(e.dataTransfer.files.length) $('p-imgname').textContent='사진 파일만 넣을 수 있습니다.'; });
+$('p-img').addEventListener('change', e => { const fs = [...e.target.files]; if(fs.length) loadImgs(fs); e.target.value=''; });
+async function loadImgs(fs){ for(const f of fs){ if(imgList.length >= IMG_MAX) break; await loadImg(f); } guessImgKinds(); }
+function loadImg(f){ return new Promise(done => {
+  const reader = new FileReader(); reader.onerror = () => done();
+  reader.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const max = 1024, sc = Math.min(1, max/Math.max(im.width, im.height));
+      const cv = document.createElement('canvas'); cv.width = Math.round(im.width*sc); cv.height = Math.round(im.height*sc);
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      const url = cv.toDataURL('image/jpeg', 0.85);
+      imgList.push({mime:'image/jpeg', data:url.split(',')[1], url, name:f.name, kind: /가게|간판|점포|매장|외관|store|shop/i.test(f.name) ? 'shop' : 'product'});
+      renderImgs(); saveDraft(); done();
+    };
+    im.onerror = () => done();
+    im.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+}); }
+
+function fillPlanSelects(){
+  const cur = $('p-format').value;
+  $('p-format').innerHTML = allFormats().map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join('');
+  if(cur) $('p-format').value = cur;
+  renderFmtPick();
+  fillCustSelect('p-cust', true);
+  toggleAreaBox();
+}
+/* 광고 형식 여러 개 고르기 (7.26) — 고른 순서대로, 첫 번째가 바탕 형식 */
+function getFormats(){
+  const all = allFormats().map(f => f.id);
+  let ids = ($('p-formats').value||'').split(',').filter(x => all.includes(x));
+  if(!ids.length && $('p-format').value) ids = [$('p-format').value];
+  return ids;
+}
+function setFormats(ids){
+  ids = (ids||[]).filter(Boolean);
+  $('p-formats').value = ids.join(',');
+  $('p-format').value = ids[0] || '';
+  renderFmtPick(); toggleAreaBox();
+}
+let fmtTab = null;
+function renderFmtPick(){
+  const box = $('p-fmtPick'); if(!box) return;
+  const ids = getFormats();
+  /* 7.64: 형식을 업종별 묶음으로 나눠 보여 줌 (기능·순서 번호는 그대로) */
+  const one = f => { const n = ids.indexOf(f.id);
+    return `<label class="${n>=0?'on':''}"><input type="checkbox" ${n>=0?'checked':''} onchange="toggleFmt('${f.id}',this.checked)"> <span>${esc(f.name)}</span>${n>=0?' <span class="no">'+(n+1)+'</span>':''}</label>`; };
+  /* 7.77: 묶음을 옆으로 나란히 단추로 · 고른 묶음의 형식만 두 줄로 */
+  const all = allFormats(), used = new Set();
+  const groups = FMT_GROUPS.map(g => { const fs = g.ids.map(id => all.find(f => f.id===id)).filter(Boolean); fs.forEach(f => used.add(f.id)); return {title:g.title, fs}; }).filter(g => g.fs.length);
+  const rest = all.filter(f => !used.has(f.id)); if(rest.length) groups.push({title:'⭐ 내가 만든 형식 · 기타', fs:rest});
+  if(fmtTab == null || fmtTab >= groups.length){ const k = groups.findIndex(g => g.fs.some(f => ids.includes(f.id))); fmtTab = k >= 0 ? k : 0; }
+  const g = groups[fmtTab];
+  box.innerHTML = `<div class="fmttabs">${groups.map((x,k) => { const c = x.fs.filter(f => ids.includes(f.id)).length; return `<button type="button" class="${k===fmtTab?'on':''}" onclick="fmtTab=${k};renderFmtPick()">${esc(x.title.split(' — ')[0])}${c?' <span class="no">'+c+'</span>':''}</button>`; }).join('')}</div>`
+    + (g.title.includes(' — ') ? `<div class="fmtdesc">${esc(g.title.split(' — ')[1])}</div>` : '')
+    + `<div class="fmtgrid">${g.fs.map(one).join('')}</div>`;
+  const names = ids.map(id => (allFormats().find(f => f.id===id)||{}).name).filter(Boolean);
+  const split = ($('p-mix')||{}).value !== 'mix'; if($('p-mix')) $('p-mix').style.display = names.length>1 ? '' : 'none';
+  $('p-fmtSum').textContent = names.length>1 ? (split ? '✅ ' + names.length + '개를 따로따로 만듭니다 (광고 ' + Math.min(names.length,5) + '개): ' + names.slice(0,5).join(' / ') : '✅ ' + names.length + '개를 광고 하나에 섞습니다: ' + names.join(' + ')) : names.length ? '✅ 고른 형식: ' + names[0] : '하나 이상 골라 주세요.';
+}
+function toggleFmt(id, on){
+  let ids = getFormats().filter(x => x!==id);
+  if(on) ids.push(id);
+  setFormats(ids); saveDraft();
+}
+function fmtsOf(o){
+  const ids = (o.formats && o.formats.length) ? o.formats : [o.format];
+  const fs = ids.map(id => allFormats().find(x => x.id===id)).filter(Boolean);
+  return fs.length ? fs : [FORMATS[0]];
+}
+function fmtBlock(o){
+  const fs = fmtsOf(o);
+  if(fs.length===1) return `[광고 형식] ${fs[0].name} — ${fs[0].desc}\n[짜임새] ${fs[0].beats.join(' → ')}`;
+  return `[광고 형식 — 아래 ${fs.length}가지를 섞어서 하나의 광고로]\n` +
+    fs.map((f,i) => `${i+1}) ${f.name} — ${f.desc}\n   짜임새: ${f.beats.join(' → ')}`).join('\n') +
+    `\n[섞는 법] 1번 형식을 바탕 줄거리로 삼고, 나머지 형식의 좋은 점(첫 3초, 반전, 반응, 사연 등)을 자연스럽게 녹여라. 형식이 바뀔 때 이야기가 끊기거나 갑자기 다른 영상처럼 보이면 안 된다. 하나의 이야기로 이어져야 한다.`;
+}
+function fmtNames(o){ return fmtsOf(o).map(f => f.name).join(' + '); }
+function fillCustSelect(id, allowNone){
+  const cur = $(id).value;
+  $(id).innerHTML = (allowNone ? '<option value="">(손님 없음 · 연습용)</option>' : '') +
+    DB.customers.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  if(cur) $(id).value = cur;
+}
+
+/* 8.11: 「화면 모양」이 가로면 대본도 가로 화면으로 짬 */
+function rulesFor(o){ const wide = o && (o.shape==='wide' || (o.shape!=='tall' && (+o.len||0)>=120)); return wide ? PLAN_RULES.replace('화면 비율은 세로 9:16 숏폼.','화면 비율은 가로 16:9 (유튜브 가로 영상). 넓은 화면에 맞게 배경과 사람을 옆으로 넉넉하게.').replace('still image, 9:16,','still image, 16:9 landscape,') : PLAN_RULES; }
+const PLAN_RULES = `
+[지킬 것]
+- 모든 설명·대사·자막은 쉬운 한국어. image_prompt_en, video_prompt_en, look_en 만 영어.
+- 화면 비율은 세로 9:16 숏폼.
+- 욕설·비하 표현(「년」「놈」 같은 말, 막말)은 화가 난 장면이라도 쓰지 마라. 대신 「얘가」「너는 왜」처럼 서운함이 느껴지는 말로. 가게 광고라 사장님이 보시기 편해야 한다.
+- 대사가 있는 사람은 조연(손님·장터 사람 등)까지 모두 characters 목록에 넣어라 (이름·성별·나이·모습).
+- 가게 광고이므로 모든 장면은 밝고 환하게: 낮처럼 밝은 조명, 가게 안은 특히 환하게. 어둡거나 촛불·등불 아래 같은 장면, 밤 장면은 쓰지 마라 (image_prompt_en에도 bright, well-lit을 넣어라).
+- 첫 3초 안에 눈길을 끄는 장면과 대사로 시작.
+- 광고보다 이야기가 중심. 제품은 이야기 속에서 자연스럽게 등장. 마지막에 제품 이름을 한 번 분명히.
+- 가게 광고는 돈을 내고 하는 광고다. 이야기가 짧아지더라도 가게 소개는 꼭 넣어라: 적어도 한 장면(마지막 장면은 반드시)에서 가게 이름·무엇을 파는지·찾아오는 법(동네·위치·전화 주문)을 사장님이나 손님 입으로 분명히 말해라. 가게 이름은 [가게]·[제품 설명]·[추가 요청]·간판 사진에서 찾고, 모르면 지어내지 말고 「이 가게」처럼 말해라. 「동네 이웃에게 들었어요」처럼 가게 이름 없이 넘어가지 마라.
+- (8.14) 주소·전화번호·가게 이름은 사용자가 적어 준 것만 그대로 써라. 적어 주지 않은 주소(「서울시 ○○구 ○○로 123」 같은 것)·전화번호·가게 이름은 절대 지어내지 마라. 모르면 「위치는 아래 안내를 보세요」처럼만 말하거나 아예 빼라.
+- (8.14) 무엇을 광고하는지는 [제품] 이름과 [제품 설명]이 정한다. 가게가 아니라 프로그램·채널·서비스 같은 것이면 음식 가게 이야기로 바꾸지 말고 그것 그대로 광고해라.
+- 등장인물은 얼굴·나이·머리·옷을 자세히 정해 모든 장면에서 똑같이 유지되게 함. 이미지 명령문마다 그 인물 설명을 똑같이 넣음.
+- 실제 연예인·유명인 이름, 다른 회사 상표, 저작권 있는 캐릭터·노래는 쓰지 않음.
+- 병이 낫는다, 무조건 효과 같은 과장·허위 광고 문구 금지.
+- 각 장면 시간은 전체 길이에 맞게 나눔.
+- 제품을 다른 음식·물건으로 잘못 부르거나 안 맞는 것에 비유하지 마라 (예: 호빵을 "떡", 맛을 "솜사탕처럼 녹는다"). 등장인물이 처음 보는 물건이라면 생김새를 그대로 묘사해라 (예: "김 나는 둥근 먹을거리").
+- 첫 장면 대사에 제품이 바로 들어가게 해서 힘 있게 시작해라. 평범한 "여기가 어디지?"로 끝내지 마라.
+- 시대·장소가 바뀌는 장면(예: 조선 → 현대)에는 두 장면을 잇는 다리 문장을 꼭 넣어라.
+- 시대극이면 그 시대 말투를 처음부터 끝까지 똑같이 유지해라.
+- "초토화"처럼 너무 센 말, 웃기지도 않은 억지 말장난은 쓰지 마라.
+- 마지막 장면에는 어디서 사는지·어디를 보면 되는지(예: 고정 댓글) 안내를 넣어라.
+- line(대사)에는 괄호로 된 지문·행동 설명을 절대 넣지 마라. 행동·장소 설명은 screen과 effect에만 적어라. line은 목소리로 그대로 읽힌다.
+- 여러 사람이 함께 말하면 "사람들:" 대신 등장인물 중 한 명의 이름으로 적어라.
+- 실제 편의점·회사·브랜드 이름(CU, GS25, 세븐일레븐 등)은 사용자가 준 경우가 아니면 대사·자막·화면 어디에도 쓰지 마라. "동네 편의점"처럼 써라.
+- 등장인물 옷차림은 처음 정한 그대로 모든 장면에서 유지해라 (시대가 바뀌어도 주인공 옷은 같게).
+- 배경은 한국이다. screen에 한국 동네·한국식 건물·한국 가게처럼 적어라 (일본·중국풍 거리, 일본식 기와집·전봇대 풍경이 되지 않게). 사용자가 외국을 배경으로 달라고 한 경우만 예외.
+- 과거 회상 장면(예: "30년 전")은 screen에 그때 인물의 나이와 모습(예: "40대 시절의 원장, 검은 머리")을 꼭 적어라. 지금 모습 그대로 그리면 회상인지 알 수 없다.
+- 한 장면에 같은 인물이 두 번 나오지 않게 짜라. 거울 장면이면 "거울에 비친 모습"인지 분명히 적어라.
+- 등장인물의 역할(누가 사장·원장이고 누가 손님인지)을 끝까지 헷갈리지 않게 유지해라. 대사도 그 역할에 맞게 (예: 원장 본인에게 "원장님보다 낫네"라고 하지 않기).
+[답 형식] 아래 JSON 하나만 답함. 다른 말 없이.
+{"title":"광고 제목","hook":"첫 3초 한 줄","concept":"전체 줄거리 두세 줄",
+ "characters":[{"name":"이름","role":"역할","look":"얼굴·나이·머리·옷 (한국어)","look_en":"same in English"}],
+ "scenes":[{"no":1,"time":"0~4초","screen":"화면에 보이는 것","line":"대사 (말하는 사람: 대사)","caption":"화면 자막","effect":"효과·소리·표정",
+   "image_prompt_en":"English prompt for the still image, 9:16, include character look","video_prompt_en":"English prompt for 4-6 second motion of this scene"}],
+ "ending":"마지막 제품 소개 문구","hashtags":["#태그"],"tips":["만들 때 주의할 점이나 고치면 좋은 점"]}`;
+
+/* 7.58: 같은 가게(같은 손님 또는 같은 제품 이름)로 이미 만든 광고를 AI에게 보여 주고, 겹치지 않게 새로 짜게 함 */
+function pastAdsOf(o){
+  const nm = String(o && o.name || '').trim();
+  return (DB.works||[]).filter(w => w && w.plan && w.input && ((o.cust && w.customerId===o.cust) || (nm && String(w.input.name||'').trim()===nm))).slice(0,12);
+}
+function pastAdsBlock(o){
+  const list = pastAdsOf(o); if(!list.length) return '';
+  return '[이 가게로 이미 만든 광고 ' + list.length + '개 — 이것들과 겹치면 안 됨]\n' + list.map((w,i) => `${i+1}. 제목: ${w.plan.title||w.title||''} / 첫 3초: ${w.plan.hook||''} / 줄거리: ${String(w.plan.concept||'').slice(0,140)}`).join('\n')
+    + '\n- 위 광고들과 인물 설정·상황·첫 3초 대사·반전·웃음 포인트·장면 흐름이 겹치지 않는 완전히 새 이야기로 짜라. 같은 대사, 같은 제목, 비슷한 줄거리 금지.\n';
+}
+function pastAdsNote(o){ const n = pastAdsOf(o).length; return n ? ` (이 가게로 만든 광고 ${n}개와 겹치지 않게 짭니다)` : ''; }
+function planPrompt(o){
+  const f = allFormats().find(x => x.id===o.format) || FORMATS[0];
+  return (isToon(o) ? `너는 인스타툰(인스타그램 만화) 연재 기획자다. 아래 손님을 위해 ${o.scenes}컷짜리 인스타툰 한 편을 기획해라. (길이 칸은 무시)` : `너는 인공지능으로 가게 광고 숏폼을 만드는 베테랑 기획자다. 아래 제품으로 ${o.len}초짜리 광고 숏폼을 기획해라.`) + `
+[제품] ${o.name}
+[제품 설명] ${o.desc || '(설명 없음. 사진과 이름으로 짐작)'}
+[보는 사람] ${o.target || '50~60대'}
+${fmtBlock(o)}
+[장면 수] ${o.scenes}개
+[추가 요청] ${o.extra || '없음'}
+${shopBlock(o)}${o.img ? photoNote() : ''}
+${langRule(o.lang)}
+${allFmtRules(o)}
+${!/^(home|info)/.test(o.format||'') && /경매|공매|낙찰/.test((o.name||'')+(o.desc||'')+(o.extra||'')) ? '[경매 광고 주의]\n'+`- 경매·공매 이야기가 나오면: "법원이 인증해서 안전하다", "실패할 일 없다", "무조건 싸게 산다", "누구나 3개월이면 수익" 같은 말을 절대 쓰지 마라. 권리 분석·명도(사는 사람 내보내기)·입찰 보증금을 잃을 수 있는 위험은 사는 사람이 직접 확인해야 한다는 점을 한 장면이나 아래 설명에 넣어라. 수익 금액은 사용자가 준 실제 사례만, '사례일 뿐 누구나 같은 결과가 나는 것은 아니다'라는 말과 함께 써라.` : ''}
+${!/^(home|info)/.test(o.format||'') && /재개발|재건축|모아타운|정비구역/.test((o.name||'')+(o.desc||'')+(o.extra||'')) ? '[부동산 광고 주의]\n'+`- 재개발·재건축 이야기가 나오면: "100% 재개발된다", "확정", "프리미엄 보장", "무조건 아파트가 된다", "손해 없다" 같은 말을 절대 쓰지 마라. 정비구역 지정·조합 설립 같은 진행 단계는 사용자가 준 사실만 쓰고, 무산·취소될 수 있다는 점을 한 장면이나 아래 설명에 넣어라. 실제 동네 이름을 들어 '오른다'고 예측하지 마라.` : ''}
+${o.season ? '[계절 분위기] '+o.season+' 분위기를 소품·옷·조명·배경에 살려라. 계절을 내세운 첫 3초 대사도 좋다.' : ''}
+${pastAdsBlock(o)}${rulesFor(o)}`;
+}
+
+const LANG_NAMES = {ko:'한국어', en:'영어', ja:'일본어', 'zh-TW':'중국어 번체'};
+function langRule(lang){
+  if(!lang || lang==='ko') return '';
+  const n = LANG_NAMES[lang] || '영어';
+  return `[대사·자막 언어] 이 광고는 외국인이 본다. 각 장면의 line(대사)과 caption(자막), hook, ending, hashtags는 오직 ${n}로만 써라. 다른 나라 말을 절대 섞지 마라.
+각 장면에 "line_ko" 칸을 하나 더 넣어 그 대사의 한국어 뜻을 적어라 (만드는 사람이 알아보도록). title, concept, screen, effect, tips, characters.look 은 한국어로 써라.`;
+}
+const AREA_RULES = {
+  A:'[숙소 주변] 손님은 많은데 숙소가 적은 곳이다. 화려함보다 가성비·편리함·깨끗함·위치를 분명하게 보여 줘라.',
+  B:'[숙소 주변] 손님도 많고 숙소도 많아 경쟁이 센 곳이다. 다른 숙소에는 없고 손님은 좋아할 차별화 포인트 하나를 크게 내세워라.',
+  C:'[숙소 주변] 손님은 적고 숙소는 많은 곳이다. 일부러 찾아오고 싶게 만드는 콘셉트와, SNS에서 사진·영상으로 퍼질 만한 장면을 중심으로 짜라.'
+};
+function stayRule(o){
+  const f = allFormats().find(x => x.id===o.format);
+  const isStay = (f && f.name.indexOf('🏨')===0) || o.area || o.perks;
+  if(!isStay) return '';
+  return [AREA_RULES[o.area]||'', o.perks ? '[숙소 자랑거리] '+o.perks+' — 광고에서 꼭 보여 줘라.' : '',
+    (o.format==='stay6' ? '[단기임대 광고 요령] 손님은 여행객이 아니라 한 학기 이상 사는 학생이다. 공부·생활·안전·교통을 보여 줘라. 침구(이불)를 숙소가 주는 것처럼 표현하지 마라. 파티·놀이 장면은 넣지 마라.' : ''),
+    '[숙소 광고 요령] 외국인은 한글 간판이 아니라 사진·영상·후기로 숙소를 고른다. 향기·음악·조명 같은 분위기를 화면과 효과에 살려라. 실제로 없는 시설은 지어내지 마라.'].filter(Boolean).join('\n');
+}
+function infoRule(o){
+  if(!o.format || o.format.indexOf('info')!==0) return '';
+  return `[정보·상담 광고 요령] 이 광고의 '제품'은 사무소·학원·전문가의 상담 서비스다.
+- "무조건 돈 된다", "손해 볼 일 없다", "평생 300만 원 보장" 같은 장담은 절대 쓰지 마라. 금액은 "최대", "조건에 따라 다름"으로만.
+- 제도에는 나이·보유 기간·경력 같은 조건이 있다는 것을 꼭 한 장면에 넣어라.
+- 조건을 속이거나 흉내 내는 방법(예: 농사를 짓는 척하기)은 절대 알려 주지 마라.
+- 마지막 자막에 "자세한 조건은 공식 기관(예: 농지은행)에서 꼭 확인하세요" 같은 안내를 넣어라.
+- 어려운 법률 용어는 쉬운 말로 풀어라.
+- 경매·공매 이야기가 나오면: "법원이 인증해서 안전하다", "실패할 일 없다", "무조건 싸게 산다", "누구나 3개월이면 수익" 같은 말을 절대 쓰지 마라. 권리 분석·명도(사는 사람 내보내기)·입찰 보증금을 잃을 수 있는 위험은 사는 사람이 직접 확인해야 한다는 점을 한 장면이나 아래 설명에 넣어라. 수익 금액은 사용자가 준 실제 사례만, '사례일 뿐 누구나 같은 결과가 나는 것은 아니다'라는 말과 함께 써라.
+- 재개발·재건축 이야기가 나오면: "100% 재개발된다", "확정", "프리미엄 보장", "무조건 아파트가 된다", "손해 없다" 같은 말을 절대 쓰지 마라. 정비구역 지정·조합 설립 같은 진행 단계는 사용자가 준 사실만 쓰고, 무산·취소될 수 있다는 점을 한 장면이나 아래 설명에 넣어라. 실제 동네 이름을 들어 '오른다'고 예측하지 마라.`;
+}
+function homeRule(o){
+  if(!o.format || o.format.indexOf('home')!==0) return '';
+  return `[집·인테리어 광고 요령]
+- 손님이 가장 많이 보는 곳은 주방과 화장실이다. 그 두 곳을 꼭 크게 보여 줘라.
+- 꾸밈은 개인 취향이 아니라 누구나 좋아할 무난하고 밝은 느낌으로.
+- 공사 전후 비교는 실제 사진·실제 공사를 바탕으로 한다는 전제로 짜고, 없는 시설이나 고치지 않은 곳을 고친 것처럼 꾸미지 마라.
+- 경매·공매 이야기가 나오면: "법원이 인증해서 안전하다", "실패할 일 없다", "무조건 싸게 산다", "누구나 3개월이면 수익" 같은 말을 절대 쓰지 마라. 권리 분석·명도(사는 사람 내보내기)·입찰 보증금을 잃을 수 있는 위험은 사는 사람이 직접 확인해야 한다는 점을 한 장면이나 아래 설명에 넣어라. 수익 금액은 사용자가 준 실제 사례만, '사례일 뿐 누구나 같은 결과가 나는 것은 아니다'라는 말과 함께 써라.
+- 매물 광고라면 하자(누수 이력 등)를 숨기거나 "무조건 오른다", "투자 수익 보장" 같은 말을 쓰지 마라. 가격·평수는 사용자가 준 것만 써라.
+- 재개발·재건축 이야기가 나오면: "100% 재개발된다", "확정", "프리미엄 보장", "무조건 아파트가 된다", "손해 없다" 같은 말을 절대 쓰지 마라. 정비구역 지정·조합 설립 같은 진행 단계는 사용자가 준 사실만 쓰고, 무산·취소될 수 있다는 점을 한 장면이나 아래 설명에 넣어라. 실제 동네 이름을 들어 '오른다'고 예측하지 마라.`;
+}
+function allFmtRules(o){
+  const ids = (o.formats && o.formats.length) ? o.formats : [o.format];
+  const out = [];
+  ids.forEach((id,i) => { const x = Object.assign({}, o, {format:id});
+    [stayRule(x), infoRule(x), homeRule(x), i===0 ? toonRule(x) : '', shopRule(x), shop2Rule(x), studyRule(x)].forEach(r => { if(r && !out.includes(r)) out.push(r); }); });
+  return out.join('\n');
+}
+const isToon = o => !!(o && o.format && o.format.indexOf('toon')===0 && o.format!=='toonvideo');
+function toonRule(o){
+  if(!isToon(o)) return '';
+  return `[이번 것은 영상이 아니라 인스타툰(인스타그램 만화)이다 — 아래가 위의 영상 규칙보다 먼저다]
+- scenes 하나가 만화 한 컷이다. time 칸에는 "1컷", "2컷"처럼 적어라. 칸 비율은 9:16이 아니라 4:5(인스타그램 정사각형에 가까운 칸).
+- line은 말풍선 대사(짧게, 한 컷에 한두 마디), caption은 컷 아래에 넣을 설명 글, screen은 그림 내용(앵글: 하이앵글·전신·얼굴 가까이 등 포함), effect는 표정·효과선.
+- image_prompt_en에는 반드시 이 그림체를 넣어라: "rough hand-drawn doodle webtoon style, simple shaky mouse-drawn lines, flat soft colors, cute imperfect characters, plain background, NOT realistic, NOT polished AI art, 4:5". 등장인물 설명도 매번 똑같이 넣어라. 그림 안에 글자는 넣지 말라고 적어라 (말풍선은 사람이 따로 넣음).
+- video_prompt_en은 빈 글자 "" 로 둬라.
+- hook은 첫 컷에서 눈길을 끄는 한 줄, ending은 마지막 아래 설명 한 줄.
+- 불륜·시댁 갈등 같은 자극적인 소재는 쓰지 마라. 깔끔하고 오래 가는 연재 느낌으로.
+- 말풍선과 아래 설명은 기승전결 소설처럼 딱딱하게 쓰지 말고, 친구에게 수다 떨듯 편하게 써라.
+- 병원·한의원·법률·세무 같은 전문직이면: "우리 병원 오세요" 같은 홍보 문구, 치료 효과·승소·합의금 자랑, 과장된 전후 비교를 절대 쓰지 마라. 실제 환자·의뢰인을 알아볼 수 있는 정보도 넣지 마라. tips에 "올리기 전에 원장님(대표님)께 꼭 검수를 받으세요"를 넣어라.`;
+}
+function shopRule(o){
+  if(!o.format || o.format!=='shop1') return '';
+  return `[해외 판매 광고 요령] 실제 판매하는 정품을 보여 준다는 전제로 짜라. 다른 회사·모델의 사진이나 영상을 그대로 쓰라고 하지 말고, 직접 찍은 사진이나 새로 만든 장면으로 짜라. 실제 연예인이 입었다는 말, 가품·짝퉁을 떠올리게 하는 말, 공식 판매처라는 거짓말은 쓰지 마라.`;
+}
+function shop2Rule(o){
+  if(!o.format || o.format!=='shop2') return '';
+  return `[쇼핑몰 상품 광고 요령] 상품의 좋은 점은 사용자가 준 정보만 써라. 리뷰 수·판매 1위·"품절 대란" 같은 말은 지어내지 마라. 효과를 숫자로 장담하지 마라(예: "100% 해결"). 마지막 장면에 어디서 무엇을 검색하면 되는지 분명히 넣어라. 경쟁 회사 상품을 깎아내리지 마라.
+- 인공지능으로 만드는 장면(사람이 상품을 쓰는 모습 등)도 실제 상품과 색·크기·모양·구성이 똑같아야 한다. 실제보다 크거나 고급스럽게 보이게 하지 마라.
+- 전기자전거·킥보드·전기제품·충전기·어린이용품·장난감처럼 KC 인증이 필요할 수 있는 상품이면 tips에 "KC 인증을 받았는지 꼭 확인하세요. 인증 없이 팔면 상품이 내려가거나 처벌받을 수 있습니다"를 넣어라. 인증이 있다고 지어내지 마라.`;
+}
+function studyRule(o){
+  if(!o.format || o.format!=='study1') return '';
+  return `[공부 공간 광고 요령] "성적 오른다", "합격 보장" 같은 장담은 쓰지 마라. 학생은 미성년자일 수 있으니 실제 학생 얼굴·이름·학교를 쓰지 말고 뒷모습·옆모습·손 위주로 짜라. 할인·사전 예약 혜택·오픈일은 사용자가 준 것만 쓰고, 없으면 [오픈일], [사전 예약 혜택] 처럼 빈칸으로 남겨라.`;
+}
+function toggleAreaBox(){
+  const any = getFormats().some(id => { const f = allFormats().find(x => x.id===id); return f && f.name.indexOf('🏨')===0; });
+  $('p-areaBox').style.display = any ? 'block' : 'none';
+}
+function readPlanForm(){
+  return {shop:($('p-shop')||{value:''}).value.trim(), name:$('p-name').value.trim(), desc:$('p-desc').value.trim(), format:getFormats()[0]||$('p-format').value, formats:getFormats(), len:$('p-len').value, shape:($('p-shape')||{value:'auto'}).value,
+          target:$('p-target').value.trim(), scenes:$('p-scenes').value, extra:$('p-extra').value.trim(), img:!!imgData, cust:$('p-cust').value, lang:$('p-lang').value, area:$('p-area').value, perks:$('p-perks').value.trim(), season:$('p-season').value};
+}
+/* 7.78: 결과를 원래 자리(맨 아래)로 되돌리기 — 「이 손님 맞춤으로」를 누르면 그 손님 바로 밑으로 옮겨 감 */
+function resultsHome(){ try{ $('p-statusHome').after($('p-status')); $('p-resultHome').after($('p-result')); }catch(e){} }
+async function makePlan(here){
+  if(!here) resultsHome();
+  const o = readPlanForm();
+  if(!o.name){ setStatus('p-status','제품 이름을 먼저 적어 주세요.','err'); $('p-name').focus(); return; }
+  if(!getFormats().length){ setStatus('p-status','광고 형식을 하나 이상 골라 주세요.','err'); $('p-fmtPick').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if((+o.len||0) >= 120) return makeLong(o);   /* 8.04: 3·5·10분 롱폼 광고 */
+  if(o.formats && o.formats.length>1 && ($('p-mix')||{}).value !== 'mix') return makeSplit(o);
+  if(($('p-count').value||'5') === '5') return makeOptions(o);
+  await runBusy('p-go','p-status', async () => {
+    setStatus('p-status','⏳ 인공지능이 광고 기획을 짜는 중입니다' + pastAdsNote(o));
+    await genFullPlan(o, null, 'p-status');
+  });
+}
+
+/* 8.04: 롱폼 광고 (3·5·10분) — 광고 대행의 재밌는 말투 그대로, 짧은 이야기 여러 편을 이어 붙임 */
+async function makeLong(o){
+  const L = +o.len || 300, eps = L>=600 ? 6 : L>=300 ? 4 : 3, per = Math.round(L/eps), nSc = Math.max(7, Math.min(12, Math.round(per/8)));
+  await runBusy('p-go','p-status', async () => {
+    setStatus('p-status', `⏳ (1/${eps+1}) ${Math.round(L/60)}분짜리 롱폼 광고의 전체 줄거리를 짜는 중입니다`);
+    const tg = (anOk() && anLast.targets || []).map((t,i) => `${i+1}) ${t.who||''} — 속마음: ${(t.pains||[]).join(' / ')}`).join('\n');
+    const outline = parseJSON(await askAI([{text:`너는 가게 광고를 재밌게 만드는 베테랑 기획자다. 아래 제품으로 ${Math.round(L/60)}분짜리 유튜브 롱폼 광고를 만든다.
+지루하지 않게 짧은 이야기 ${eps}편을 이어 붙인다. 편마다 주인공(손님)과 상황이 달라야 하고, 편마다 웃기거나 짠한 포인트와 반전이 있고, 편 끝마다 이 제품이 그 사람의 고민을 풀어 준다. 제목이 「~하는 이유」, 「~가지」처럼 숫자를 세는 제목이면 1편이 첫 번째, 2편이 두 번째, 3편이 세 번째 … 이유가 되게 짠다 (편 하나에 이유 하나).
+[제품] ${o.name}
+[제품 설명] ${o.desc || '(설명 없음)'}
+[보는 사람] ${o.target || '50~60대'}
+${shopBlock(o)}${tg ? '[이 제품을 살 손님들 — 편마다 한 명씩 주인공으로 써도 좋다]\n'+tg+'\n' : ''}[추가 요청] ${o.extra || '없음'}
+[지킬 것] 과장·거짓 광고 금지 · 실제 연예인·실제 회사 이름 금지 · 쉬운 한국어 · 마지막 편 끝에만 가게 소개와 찾아오라는 말.
+JSON 하나만: {"title":"전체 영상 제목 (유튜브용, 궁금하게)","concept":"전체 줄거리 두 줄","episodes":[{"title":"편 제목","who":"주인공 (나이·처지)","point":"이 편이 보여 주는 제품 장점 딱 한 가지 (편마다 서로 달라야 함)","story":"줄거리 세 줄 (웃음·반전 포인트 포함)"}],"hashtags":["태그"],"ending":"고정 댓글 한 줄"}`}], {json:true, temp:0.9}));
+    const list = (outline.episodes||[]).slice(0, eps);
+    if(list.length < 2) throw new Error('줄거리가 오지 않았습니다. 한 번 더 눌러 주세요.');
+    const all = [], chars = [], fail = [];
+    for(let i=0;i<list.length;i++){
+      const e = list[i], last = i===list.length-1;
+      setStatus('p-status', `⏳ (${i+2}/${list.length+1}) ${i+1}편 「${e.title||''}」 장면을 짜는 중입니다`);
+      const ORD = ['첫','두','세','네','다섯','여섯'][i] || String(i+1), prevSay = all.slice(-12).map(x => x.line || x.caption || '').filter(Boolean).slice(0,6).join(' / ');
+      const oi = Object.assign({}, o, {len:per, scenes:nSc, extra:(o.extra ? o.extra+' / ' : '') + `[롱폼 광고 ${list.length}편 중 ${i+1}편 = 「${ORD} 번째」 이야기] 편 제목: ${e.title||''} / 주인공: ${e.who||''} / 이 편의 장점 하나: ${e.point||''} / 줄거리: ${e.story||''} / ` + `이 편에서는 '첫 번째·두 번째·세 번째'처럼 따로 번호를 매기지 말고, 이 편의 장점 하나만 다뤄라. ` + (i===0 ? `둘째 장면 대사를 '${ORD} 번째 이유는' 또는 '${ORD} 번째 이야기'로 시작. ` : `첫 장면 대사를 '${ORD} 번째 이유는' 또는 '${ORD} 번째 이야기'로 시작. `) + (prevSay ? `앞 편에서 이미 한 말(${prevSay})은 되풀이하지 마라. ` : '') + (i===0 ? '영상 맨 처음이니 첫 장면은 시청자를 붙잡는 강한 한 마디로 시작. ' : '첫 장면은 이 편이 시작되는 걸 알 수 있는 짧은 한 마디로 시작. ') + (last ? '마지막 편이니 끝 장면에 가게 소개와 찾아오라는 말을 넣어라.' : '이 편 끝에는 가게 소개·전화 안내를 넣지 말고 다음 이야기로 넘어가게 마무리.') + (chars.length ? ' 앞 편 인물('+chars.map(c=>c.name).join(', ')+')과 이름이 겹치지 않게.' : '')});
+      try{
+        const parts = [{text: planPrompt(oi)}]; imgParts().forEach(x => parts.push(x));
+        const pl = parseJSON(await askAI(parts, {json:true}));
+        const got = (pl.scenes||[]).map(sc => Object.assign({}, sc, {ep:i+1}));
+        /* 8.09: 「○ 번째」가 빠졌으면 저절로 붙임 (두 번째가 안 나오던 것) */
+        const ordRe = new RegExp(ORD + '\\s*번째');
+        got.forEach(x => ['line','caption'].forEach(f => { if(x[f]) x[f] = String(x[f]).replace(/(첫|두|세|네|다섯|여섯)\s*번째/g, (m0,w) => w===ORD ? m0 : ORD + ' 번째'); }));
+        if(got.length && !got.some(x => ordRe.test(x.line || x.caption || ''))){/* 8.10: 실제로 읽히는 대사(line)로 확인 */
+          const k = (i===0 && got.length>1) ? 1 : 0, t = got[k];
+          t.line = ORD + ' 번째 이야기, ' + (t.line || t.caption || ''); if(t.caption && !ordRe.test(t.caption)) t.caption = ORD + ' 번째 이야기, ' + t.caption;
+        }
+        got.forEach(sc => all.push(sc));
+        (pl.characters||[]).forEach(c => { if(c && c.name && !chars.some(x => x.name===c.name)) chars.push(c); });
+      }catch(err){ fail.push(i+1); }
+    }
+    if(all.length < 4) throw new Error('장면이 오지 않았습니다. 한 번 더 눌러 주세요.');
+    all.forEach((sc,k) => { sc.no = k+1; sc.time = (sc.ep ? sc.ep+'편 · ' : '') + (sc.time||''); });
+    const plan = {title: outline.title || o.name, concept: outline.concept || '', characters: chars.slice(0,12), scenes: all, hashtags: outline.hashtags || [], ending: outline.ending || '', episodes: list};
+    const fmt = allFormats().find(x => x.id===o.format);
+    const work = {id:uid(), date:today(), title: plan.title, format: (fmt ? fmtNames(o) : '') + ' · 롱폼 ' + Math.round(L/60) + '분', customerId:o.cust, input:o, plan, thumb: imgList[0] ? imgList[0].url : '', thumbs: imgList.map(x => x.url), thumbKinds: imgKinds()};
+    DB.works.unshift(work); saveDB();
+    $('p-result').innerHTML = `<div class="card"><h3>🎬 ${Math.round(L/60)}분 롱폼 광고 · 이야기 ${list.length}편 · 장면 ${all.length}개</h3>${list.map((e,i)=>`<div style="margin:4px 0"><b>${i+1}편. ${esc(e.title||'')}</b> <small style="color:var(--sub)">${esc(e.who||'')}</small><br><span style="color:var(--sub)">${esc(e.story||'')}</span></div>`).join('')}</div>` + planHTML(work, 'p');
+    setStatus('p-status', `✅ ${Math.round(L/60)}분 롱폼 광고를 짰습니다 (장면 ${all.length}개). 맨 아래 「🎬 이 기획으로 무비 프로에서 영상 만들기」를 누르면 롱폼으로 넘어갑니다.` + (fail.length ? ` (안 된 편: ${fail.join(', ')}편 — 한 번 더 누르면 새로 짭니다)` : ''), fail.length ? 'err' : 'ok');
+    $('p-result').scrollIntoView({behavior:'smooth'});
+  });
+}
+/* 7.59: 고른 형식마다 광고를 따로따로 하나씩 (섞지 않음) — 형식끼리 그림이 섞이는 것(예: 조선시대 그림)이 없게 */
+async function genOnePlan(o){
+  const parts = [{text: planPrompt(o)}];
+  imgParts().forEach(x => parts.push(x));
+  const plan = parseJSON(await askAI(parts, {json:true}));
+  const work = {id:uid(), date:today(), title: plan.title || o.name, format: fmtNames(o), customerId:o.cust, input:o, plan, thumb: imgList[0] ? imgList[0].url : '', thumbs: imgList.map(x => x.url), thumbKinds: imgKinds()};
+  DB.works.unshift(work); saveDB();
+  return work;
+}
+async function makeSplit(o){
+  const ids = o.formats.slice(0,5);
+  await runBusy('p-go','p-status', async () => {
+    const done = [], fail = [];
+    for(let i=0;i<ids.length;i++){
+      const f = allFormats().find(x => x.id===ids[i]); const nm = f ? f.name : ids[i];
+      const o1 = Object.assign({}, o, {format:ids[i], formats:[ids[i]]});
+      setStatus('p-status', `⏳ (${i+1}/${ids.length}) 「${nm}」 광고를 따로 짜는 중입니다` + pastAdsNote(o1));
+      try{ done.push(await genOnePlan(o1)); }catch(e){ fail.push(nm); }
+    }
+    if(!done.length) throw new Error('광고가 오지 않았습니다. 한 번 더 눌러 주세요.');
+    $('p-result').innerHTML = `<div class="card"><h3>🗂 형식마다 따로 만든 광고 ${done.length}개</h3><p style="margin:0;color:var(--sub)">마음에 드는 광고 맨 아래의 「🎬 이 기획으로 무비 프로에서 영상 만들기」를 누르세요. 모두 작업함에도 저장했습니다.</p></div>` + done.map(w => planHTML(w, 'p')).join('');
+    setStatus('p-status', `✅ 광고 ${done.length}개를 따로따로 만들었습니다.` + (fail.length ? ` (안 된 것: ${fail.join(', ')} — 그것만 골라 다시 눌러 주세요)` : ''), fail.length ? 'err' : 'ok');
+    $('p-result').scrollIntoView({behavior:'smooth'});
+  });
+}
+/* 1단계: 서로 다른 시안 5개 (짧게) */
+let planOptions = [], planOptInput = null, planOptThumb = null;
+async function makeOptions(o){
+  await runBusy('p-go','p-status', async () => {
+    setStatus('p-status','⏳ 인공지능이 서로 다른 시안 5개를 짜는 중입니다' + pastAdsNote(o));
+    const f = allFormats().find(x => x.id===o.format) || FORMATS[0];
+    const isT = isToon(o);
+    const prompt = `너는 광고 숏폼 기획자다. 아래 제품으로 ${isT ? o.scenes+'컷짜리 인스타툰' : o.len+'초짜리 광고 숏폼'} 시안을 서로 확실히 다르게 5개 짜라.
+[제품] ${o.name}
+[제품 설명] ${o.desc || '(설명 없음)'}
+[보는 사람] ${o.target || '50~60대'}
+${fmtBlock(o)}
+[추가 요청] ${o.extra || '없음'}
+${pastAdsBlock(o)}${shopBlock(o)}${o.img ? photoNote() : ''}
+${langRule(o.lang) ? '[대사 언어] ' + (LANG_NAMES[o.lang]||'') + ' (시안 설명은 한국어로)' : ''}
+[지킬 것]
+- 5개는 인물·상황·웃음 포인트·반전이 서로 완전히 달라야 한다. 비슷한 시안 금지.${fmtsOf(o).length>1 ? ' 형식을 여러 개 골랐으니 5개 모두 고른 형식들을 섞되, 섞는 비율과 순서를 시안마다 다르게 해라.' : ''}
+- 제품을 다른 음식·물건으로 잘못 부르거나 안 맞는 비유 금지. 첫 장면에 제품이 바로 나오게.
+- 과장·거짓 광고 금지. 실제 연예인·실제 회사 이름 금지.
+- 쉬운 한국어.
+JSON 하나만:
+{"options":[{"title":"제목","hook":"첫 3초 대사 한 줄","concept":"줄거리 두 줄","flow":["장면 흐름 한 줄씩 4~6개"],"point":"이 시안의 웃음·감동 포인트 한 줄"}]}`;
+    const parts = [{text:prompt}];
+    imgParts().forEach(x => parts.push(x));
+    const r = parseJSON(await askAI(parts, {json:true, temp:1.0}));
+    planOptions = (r.options||[]).slice(0,5); planOptInput = o; planOptThumb = imgList.length ? imgList.slice() : null; mixBasket = {title:null, hook:null, lines:[]};
+    if(!planOptions.length) throw new Error('시안이 오지 않았습니다. 한 번 더 눌러 주세요.');
+    renderOptions();
+    setStatus('p-status','✅ 시안 ' + planOptions.length + '개가 나왔습니다. 하나를 고르거나, 장면 옆 「➕ 넣기」로 여러 시안을 섞어 쓰세요.','ok');
+    $('p-result').scrollIntoView({behavior:'smooth'});
+  });
+}
+/* 🧩 여러 시안 섞어 쓰기 바구니 */
+let mixBasket = {title:null, hook:null, lines:[]};
+function renderOptions(){
+  $('p-result').innerHTML = `<div class="card" id="mixCard"></div>
+  <div class="card"><h3>🗂 시안 ${planOptions.length}개 — 하나를 고르거나, 좋은 장면만 골라 섞으세요</h3>
+    <p style="margin:0 0 6px;color:var(--sub)">• 시안 하나가 마음에 들면 「✅ 이 시안으로 자세히 만들기」<br>• 여러 시안에서 좋은 장면만 쓰고 싶으면 장면 옆 「➕ 넣기」로 위 <b>🧩 섞기 바구니</b>에 담으세요.<br>• 다 별로면 위의 「광고 기획 만들기」를 다시 누르세요.</p>
+    ${planOptions.map((op,i) => `<div class="tplc" style="margin-top:12px">
+      <b>${i+1}. ${esc(op.title)}</b> <button class="small sub" onclick="mixSet('title',${i})">이 제목 쓰기</button>
+      <p style="color:var(--ink);margin:6px 0"><b>첫 3초:</b> ${esc(op.hook)} <button class="small sub" onclick="mixSet('hook',${i})">이 첫 3초 쓰기</button></p>
+      <p style="margin:4px 0">${esc(op.concept)}</p>
+      <div>${(op.flow||[]).map((x,j) => `<div class="list-item" style="padding:6px 0"><span>${j+1}) ${esc(x)}</span><button class="small" onclick="mixAdd(${i},${j})">➕ 넣기</button></div>`).join('')}</div>
+      ${op.point ? '<p style="margin:6px 0 4px">💡 '+esc(op.point)+'</p>' : ''}
+      <button id="optbtn-${i}" onclick="pickOption(${i})" style="background:var(--teal);margin-top:6px">✅ 이 시안으로 자세히 만들기</button>
+      <div class="status" id="optst-${i}"></div></div>`).join('')}</div>`;
+  renderMix();
+}
+function renderMix(){
+  const box = $('mixCard'); if(!box) return;
+  const b = mixBasket, L = b.lines;
+  box.innerHTML = `<h3>🧩 섞기 바구니 <small style="font-weight:normal;color:var(--sub)">(여러 시안의 좋은 장면을 모아 하나로)</small></h3>
+    <p style="margin:4px 0"><b>제목:</b> ${b.title!=null ? esc(planOptions[b.title].title)+' <small style="color:var(--sub)">('+(b.title+1)+'번 시안)</small>' : '<span style="color:var(--sub)">아직 안 고름 (안 고르면 알아서 지음)</span>'}</p>
+    <p style="margin:4px 0"><b>첫 3초:</b> ${b.hook!=null ? esc(planOptions[b.hook].hook)+' <small style="color:var(--sub)">('+(b.hook+1)+'번 시안)</small>' : '<span style="color:var(--sub)">아직 안 고름 (안 고르면 첫 장면에서 알아서)</span>'}</p>
+    ${L.length ? `<div style="margin-top:6px">${L.map((x,k) => `<div class="list-item" style="padding:6px 0"><span><b>${k+1}.</b> ${esc(x.text)} <small style="color:var(--sub)">(${x.from+1}번 시안)</small></span>
+      <span style="display:flex;gap:4px"><button class="small sub" onclick="mixMove(${k},-1)" ${k===0?'disabled':''}>↑</button><button class="small sub" onclick="mixMove(${k},1)" ${k===L.length-1?'disabled':''}>↓</button><button class="small danger" onclick="mixDel(${k})">✕</button></span></div>`).join('')}</div>`
+      : '<div class="empty" style="padding:12px">아래 시안에서 「➕ 넣기」를 눌러 장면을 담으세요. 넣은 순서대로 이야기가 됩니다.</div>'}
+    <div class="btns">
+      <button id="mixgo" onclick="mixMake()" style="background:var(--teal)" ${L.length<2?'disabled':''}>🧩 바구니대로 자세히 만들기 (${L.length}장면)</button>
+      <button class="small sub" onclick="mixClear()">바구니 비우기</button>
+    </div>
+    <div class="status" id="mixst"></div>`;
+}
+function mixSet(kind, i){ mixBasket[kind] = i; renderMix(); }
+function mixAdd(i, j){ const t = (planOptions[i].flow||[])[j]; if(!t) return; if(mixBasket.lines.length >= 10){ setStatus('mixst','바구니에는 장면을 10개까지 담을 수 있습니다.','err'); return; } mixBasket.lines.push({text:t, from:i}); renderMix(); }
+function mixMove(k, d){ const L = mixBasket.lines, n = k + d; if(n<0 || n>=L.length) return; [L[k], L[n]] = [L[n], L[k]]; renderMix(); }
+function mixDel(k){ mixBasket.lines.splice(k,1); renderMix(); }
+function mixClear(){ mixBasket = {title:null, hook:null, lines:[]}; renderMix(); }
+async function mixMake(){
+  const b = mixBasket; if(b.lines.length < 2 || !planOptInput) return;
+  const used = [...new Set(b.lines.map(x => x.from).concat(b.title!=null?[b.title]:[], b.hook!=null?[b.hook]:[]))];
+  const pick = {
+    title: b.title!=null ? planOptions[b.title].title : '(여러 시안을 섞은 이야기에 맞게 새로 지을 것)',
+    hook: b.hook!=null ? planOptions[b.hook].hook : '(첫 장면 흐름에 맞게 지을 것)',
+    concept: '여러 시안에서 좋은 장면만 골라 섞은 이야기. 참고한 시안 줄거리 — ' + used.map(i => (i+1)+'번: '+planOptions[i].concept).join(' / '),
+    flow: b.lines.map(x => x.text),
+    point: used.map(i => planOptions[i].point).filter(Boolean).join(' / ') +
+      ' [섞기 규칙] 서로 다른 시안에서 가져온 장면이다. 장면 흐름은 이 순서 그대로 지키되, 등장인물·장소·말투가 한 이야기로 자연스럽게 이어지게 다듬어라. 시안마다 인물이 다르면 하나로 합치거나 역할을 맞춰라. 장면 사이가 끊기면 잇는 대사를 넣어라.'
+  };
+  const o = Object.assign({}, planOptInput, {scenes: String(Math.max(3, Math.min(10, b.lines.length)))});
+  await runBusy('mixgo', 'mixst', async () => {
+    setStatus('mixst', '⏳ 고른 장면 ' + b.lines.length + '개를 한 이야기로 이어서 자세히 짜는 중입니다');
+    const keepImg = imgList; if(planOptThumb) imgList = planOptThumb;
+    try{ await genFullPlan(o, pick, 'mixst'); } finally { imgList = keepImg; imgData = imgList[0]||null; }
+  });
+}
+async function pickOption(i){
+  const op = planOptions[i]; if(!op || !planOptInput) return;
+  await runBusy('optbtn-'+i, 'optst-'+i, async () => {
+    setStatus('optst-'+i, '⏳ 「' + op.title + '」을 장면별로 자세히 짜는 중입니다');
+    const keepImg = imgList; if(planOptThumb) imgList = planOptThumb;
+    try{ await genFullPlan(planOptInput, op, 'optst-'+i); } finally { imgList = keepImg; imgData = imgList[0]||null; }
+  });
+}
+/* 2단계: 자세한 기획 */
+async function genFullPlan(o, pick, statusId){
+  const o2 = pick ? Object.assign({}, o, {extra: (o.extra ? o.extra + ' / ' : '') + `[이 시안대로 만들 것] 제목: ${pick.title} / 첫 3초: ${pick.hook} / 줄거리: ${pick.concept} / 흐름: ${(pick.flow||[]).join(' → ')} / 포인트: ${pick.point||''}`}) : o;
+  const parts = [{text: planPrompt(o2)}];
+  imgParts().forEach(x => parts.push(x));
+  const plan = parseJSON(await askAI(parts, {json:true}));
+  const fmt = allFormats().find(x => x.id===o.format);
+  const work = {id:uid(), date:today(), title: plan.title || (pick && pick.title) || o.name, format: fmt ? fmtNames(o) : '', customerId:o.cust, input:o, plan, thumb: imgList[0] ? imgList[0].url : '', thumbs: imgList.map(x => x.url), thumbKinds: imgKinds()};
+  if(pick && planOptions.length) work.options = planOptions.map(x => ({title:x.title, hook:x.hook, concept:x.concept, flow:x.flow||[], point:x.point||''}));
+  DB.works.unshift(work); saveDB();
+  setStatus(statusId, EMBED ? '✅ 다 됐습니다! 기획 맨 아래 「🎬 이 기획으로 무비 프로에서 영상 만들기」를 누르면 영상 만들기로 넘어갑니다.' : '✅ 다 됐습니다! 아래에서 확인하세요. 작업함에도 저장했습니다.','ok');
+  const opts = pick ? `<div style="margin-bottom:10px"><button class="small sub" onclick="renderOptions()">↩ 시안 5개·섞기 바구니로 돌아가기</button></div>` : '';
+  $('p-result').innerHTML = opts + planHTML(work, 'p');
+  $('p-result').scrollIntoView({behavior:'smooth'});
+}
+
+function planHTML(w, pre){
+  const p = w.plan || {};
+  const k = pre + '-' + w.id;
+  const cust = DB.customers.find(c => c.id===w.customerId);
+  const scenes = p.scenes || [];
+  const toon = isToon(w.input);
+  const U = toon ? '컷' : '장면';
+  const chars = (p.characters||[]).map(c => `<tr><td><b>${esc(c.name)}</b><br><small>${esc(c.role)}</small></td><td>${esc(c.look)}
+      <details class="pv"><summary>영상 사이트용 영어 설명 보기</summary><div class="prompt">${esc(c.look_en)}</div></details></td></tr>`).join('');
+  const sceneCards = scenes.map((sc,i) => `<div class="scene ${i===0?'on':''}" id="sc-${k}-${i}">
+      <div class="sh">${toon?'✏️':'🎞'} ${U} ${esc(sc.no||i+1)} / ${scenes.length} <span style="color:var(--sub);font-weight:normal;font-size:16px">· ${esc(sc.time)}</span></div>
+      <div class="row2">
+        <b>${toon?'그림':'화면'}</b><div>${esc(sc.screen)}</div>
+        <b>${toon?'말풍선':'대사'}</b><div>${esc(sc.line)}${sc.line_ko?'<br><small style="color:#2f6fde">뜻: '+esc(sc.line_ko)+'</small>':''}</div>
+        <b>${toon?'아래 설명':'자막'}</b><div>${esc(sc.caption)}</div>
+        <b>효과</b><div style="color:var(--sub)">${esc(sc.effect)}</div>
+      </div>
+      <div class="btns">
+        <button class="small" onclick="copyPrompt('${w.id}',${i},'image',this)">🖼 ${toon?'그림':'이미지'} 명령문 복사</button>
+        ${toon?'':`<button class="small" onclick="copyPrompt('${w.id}',${i},'video',this)">🎞 영상 명령문 복사</button>`}
+      </div>
+      <details class="pv"><summary>명령문 글 보기 (영어 — 영상 사이트가 영어를 더 잘 알아들어요)</summary>
+        <div class="prompt">🖼 ${esc(sc.image_prompt_en)}</div>${toon?'':'<div class="prompt">🎞 '+esc(sc.video_prompt_en)+'</div>'}</details>
+    </div>`).join('');
+  const nums = scenes.map((sc,i) => `<button class="small sub num ${i===0?'on':''}" id="scn-${k}-${i}" onclick="showScene('${k}',${i},${scenes.length})">${i+1}</button>`).join('');
+  const plist = scenes.map((sc,i) => `<b>${U} ${i+1}</b><span style="color:var(--sub);font-size:15px">${esc((sc.screen||'').slice(0,40))}${(sc.screen||'').length>40?'…':''}</span>
+      <button class="small" onclick="copyPrompt('${w.id}',${i},'image',this)">🖼 ${toon?'그림':'이미지'} 복사</button>${toon?'<span></span>':`<button class="small" onclick="copyPrompt('${w.id}',${i},'video',this)">🎞 영상 복사</button>`}`).join('');
+  return `<div class="card result" id="res-${k}">
+    <h3>🎬 ${esc(p.title||w.title)}</h3>
+    <div>${w.format?'<span class="pill">'+esc(w.format)+'</span>':''}<span class="pill">${toon ? '인스타툰 '+scenes.length+'컷' : esc(w.input && w.input.len || '')+'초'}</span>${w.input && w.input.lang && w.input.lang!=='ko' ? '<span class="pill">'+esc(LANG_NAMES[w.input.lang])+' 자막</span>' : ''}${cust?'<span class="pill">손님: '+esc(cust.name)+'</span>':''}<span class="pill">${esc(w.date)}</span></div>
+    <p style="margin:10px 0 4px"><b>첫 3초:</b> ${esc(p.hook)}</p>
+    <p style="margin:4px 0"><b>줄거리:</b> ${esc(p.concept)}</p>
+    <div class="tabs">
+      <button class="on" id="tb-${k}-scene" onclick="showTab('${k}','scene')">${toon?'✏️ 컷 넘겨 보기':'🎞 장면 넘겨 보기'}</button>
+      <button id="tb-${k}-char" onclick="showTab('${k}','char')">👥 등장인물</button>
+      <button id="tb-${k}-prompt" onclick="showTab('${k}','prompt')">📋 명령문 모아 보기</button>
+      <button id="tb-${k}-fix" onclick="showTab('${k}','fix')">✏️ 고치기·저장</button>
+      <button id="tb-${k}-check" onclick="showTab('${k}','check')">🔍 장면 검사</button>
+      <button id="tb-${k}-make" onclick="showTab('${k}','make')">🎬 영상 만들기</button>
+      ${toon?'':`<button id="tb-${k}-cam" onclick="showTab('${k}','cam')">📱 셀프캠 촬영 가이드</button>`}
+    </div>
+    ${toon?'':`<div class="tabpane" id="tp-${k}-cam">
+      <p style="margin:0 0 8px;color:var(--sub)">AI 그림 대신 <b>진짜 사람이 집에서 찍은 영상</b>을 쓰고 싶을 때, 제품과 함께 촬영하실 분(지인·배우 지망생·사장님 본인)께 보내는 <b>컷별 촬영 안내문</b>입니다. 집에서 찍은 영상은 광고 티가 덜 나서 잘 팔리는 경우가 많습니다. <b>무료</b>로 바로 만들어집니다.</p>
+      <div class="out" style="max-height:420px;overflow:auto">${esc(selfcamText(w))}</div>
+      <div class="btns"><button onclick="copyText(selfcamText(DB.works.find(x=>x.id==='${w.id}')),this)">📋 촬영 안내문 복사</button><button class="sub" onclick="download('셀프캠_촬영안내_'+String(DB.works.find(x=>x.id==='${w.id}').title||'광고').replace(/[\\/:*?&quot;<>|]/g,'')+'.txt', selfcamText(DB.works.find(x=>x.id==='${w.id}')), 'text/plain')">💾 글 파일로 받기</button></div>
+    </div>`}
+    <div class="tabpane on" id="tp-${k}-scene">
+      ${sceneCards || '<div class="empty">장면이 없습니다.</div>'}
+      <div class="navrow">
+        <button class="sub" onclick="stepScene('${k}',-1,${scenes.length})">◀ 이전</button>
+        ${nums}
+        <button class="sub" onclick="stepScene('${k}',1,${scenes.length})">다음 ▶</button>
+      </div>
+    </div>
+    <div class="tabpane" id="tp-${k}-char">
+      <p style="margin:0 0 8px;color:var(--sub)">모든 장면에서 같은 얼굴·옷으로 나오게 이 설명을 씁니다.</p>
+      <table><tr><th style="width:120px">이름</th><th>생김새</th></tr>${chars}</table>
+    </div>
+    <div class="tabpane" id="tp-${k}-prompt">
+      <p style="margin:0 0 10px;color:var(--sub)">${toon?'그림 만드는 곳(제미나이·나노바나나·챗GPT 등)에 컷마다 붙여 넣고, 말풍선과 아래 설명은 따로 얹으세요.':'영상 사이트(구글 플로우, 힉스필드, 무비 프로 등)에 장면마다 붙여 넣으세요.'}</p>
+      ${toon?`<div class="note" style="margin-bottom:12px">🎨 <b>캐릭터 다듬기(워싱)</b> — 등장인물을 휴대폰에 손가락으로 대충 그린 뒤, 그 그림과 함께 아래 명령문을 그림 인공지능에 넣으세요. 엉성하게 그릴수록 사람이 그린 느낌이 납니다.
+        <div class="btns"><button class="small" onclick="copyText(WASH_PROMPTS[0],this)">1단계: 전신 그리기 복사</button><button class="small" onclick="copyText(WASH_PROMPTS[1],this)">2단계: 선 다듬기 복사</button><button class="small" onclick="copyText(WASH_PROMPTS[2],this)">3단계: 색칠하기 복사</button></div></div>`:''}
+      <div class="plist">${plist}</div>
+      <div class="btns"><button onclick="copyText(allPrompts('${w.id}'),this)">📋 모든 명령문 한 번에 복사</button>
+        ${toon?`<button class="sub" id="tv-${k}" onclick="toonToShorts('${w.id}','${pre}')">🎞 이 인스타툰을 쇼츠 영상으로 바꾸기</button>`:''}</div>
+      ${toon?`<div class="status" id="tvst-${k}"></div>`:''}
+    </div>
+    <div class="tabpane" id="tp-${k}-fix">
+      <p style="margin:0"><b>마무리 문구:</b> ${esc(p.ending)}</p>
+      <p>${(p.hashtags||[]).map(h=>'<span class="pill">'+esc(h)+'</span>').join('')}</p>
+      ${(p.tips||[]).length ? '<div class="note">💡 '+p.tips.map(esc).join('<br>💡 ')+'</div>' : ''}
+      <div class="btns">
+        <button onclick="copyText(planText(DB.works.find(x=>x.id==='${w.id}')),this)">📋 전체 복사</button>
+        <button class="sub" onclick="downloadPlan('${w.id}')">💾 글 파일로 받기</button>
+        <button class="sub" onclick="copyText(scriptOnly(DB.works.find(x=>x.id==='${w.id}')),this)">🎙 대사만 복사 (목소리용)</button>
+      </div>
+      <label>✏️ 고쳐 주세요 <small>(말로 적으면 다시 짜 줍니다)</small></label>
+      <input type="text" id="fix-${k}">
+      <button id="fixbtn-${k}" onclick="fixPlan('${w.id}','${pre}')" style="margin-top:10px">✏️ 이대로 고치기</button>
+    </div>
+    <div class="tabpane" id="tp-${k}-make">
+      <p style="margin:0 0 8px">이 기획 그대로 <b>무비 프로 「만들기」</b>로 넘깁니다. 장면 대사·등장인물·그림 설명${w.thumb?'·<b>제품 사진</b>':''}이 함께 넘어가고, 무비 프로에서 <b>④ 그림 → ⑤ 목소리 → ⑥ 영상 저장</b>으로 MP4까지 완성합니다.</p>
+      <p class="muted" style="margin:0 0 10px;color:var(--sub);font-size:16px">💡 넘기기 전에 「🔍 장면 검사」로 먼저 고치면 그림 요금을 아낄 수 있습니다. 목소리·자막 모양·그림체는 무비 프로 🎛 공통 조절판 설정을 따릅니다.</p>
+      <div class="note only-embed">👇 맨 아래 「🎬 이 기획으로 무비 프로에서 영상 만들기 →」를 누르세요.</div>
+      <div class="note only-solo">영상 만들기 버튼은 무비 프로 안의 「📣 광고 대행」에서 열었을 때 맨 아래에 나타납니다.</div>
+    </div>
+    <div class="tabpane" id="tp-${k}-check">
+      <p style="margin:0 0 8px;color:var(--sub)">영상 만들기 전에 ${scenes.length}개 ${U}을 모두 검사해서 <b>재미없는 대사, 말이 안 되는 장면, 잘못된 설정</b>을 찾아 줍니다. 기획을 먼저 고치면 영상 만드는 돈을 아낄 수 있습니다.</p>
+      <button id="ckbtn-${k}" onclick="reviewPlan('${w.id}','${pre}')" style="background:var(--teal)">🔍 ${scenes.length}개 ${U} 검사하기</button>
+      <div id="ckres-${k}">${w.review ? reviewHTML(w, pre) : ''}</div>
+    </div>
+    <div class="only-embed" style="margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--line)">
+      <button class="big" id="mkbig-${k}" onclick="sendToMake('${w.id}','${pre}')" style="background:var(--teal);margin-top:0">🎬 이 기획으로 무비 프로에서 영상 만들기 →</button>
+      <div style="color:var(--sub);font-size:15px;margin-top:6px">누르면 무비 프로 「만들기」 ④ 그림 단계로 넘어갑니다. 먼저 고치고 싶으면 위의 「🔍 장면 검사」를 써 보세요 (그림 요금 절약).</div>
+    </div>
+    <div class="status" id="fixst-${k}"></div>
+  </div>`;
+}
+function guessGender(t){ /* 7.54: 'woman'·'female' 안의 man·male 을 남자로 잘못 읽던 것 고침 — 여자·남자 낱말 중 먼저 나오는 쪽으로 정함 */
+  t = String(t||'');
+  const F = /여성|여자|할머니|어머니|엄마|며느리|시어머니|딸|아내|부인|언니|누나|소녀|아가씨|처녀|아씨|마님|색시|사모님|여사장|\bwoman\b|\bwomen\b|\bfemale\b|\bgirl\b|\blady\b|\bmother\b|\bgrandmother\b/i;
+  const M = /남성|남자|할아버지|아버지|아빠|아들|남편|삼촌|청년|소년|총각|오빠|선비|도령|대감|영감|\bman\b|\bmen\b|\bmale\b|\bboy\b|\bfather\b|\bgrandfather\b/i;
+  const f = t.search(F), m = t.search(M);
+  if(f<0 && m<0) return 'f';
+  if(f<0) return 'm'; if(m<0) return 'f';
+  return m < f ? 'm' : 'f'; }
+function guessAge(t){ const m = String(t||'').match(/(\d{1,2})\s*대/); if(m) return (+m[1]+5)+'세'; const n = String(t||'').match(/(\d{1,2})\s*(세|살)/); if(n) return n[1]+'세';
+  if(/할머니|할아버지|노인/.test(t||'')) return '72세'; if(/어린이|아이|소년|소녀/.test(t||'')) return '10세'; return '40세'; }
+function sendToMake(wid, pre){
+  const w = DB.works.find(x => x.id===wid); if(!w) return; const p = w.plan||{}; const k = pre + '-' + wid;
+  const chars = (p.characters||[]).map(c => ({name:c.name||'', look:(c.look||'') + (c.role?' ('+c.role+')':''), gender:guessGender((c.look||'')+' '+(c.role||'')+' '+(c.look_en||'')), age:guessAge((c.look||'')+' '+(c.role||''))}));
+  const names = chars.map(c => c.name).filter(Boolean);
+  const allTxt = JSON.stringify(w.input||{}) + ' ' + (p.title||'') + ' ' + (p.concept||'');
+  const abroad = /일본|중국|미국|유럽|해외|외국 거리|도쿄|오사카|파리|뉴욕/.test(allTxt) && !/외국인/.test(String((w.input||{}).name||''));
+  const salon = /미용실|헤어|미장원/.test(allTxt) && !/이발소|바버/.test(allTxt);
+  /* 7.60: 「조선시대로 간다면」을 고르지 않았으면 배경은 꼭 요즘 한국 — 예전엔 「한국식 건물」이라고만 해서 한옥·기와로 그려졌음 */
+  const joseon = fmtsOf(w.input||{}).some(f => f.id==='joseon');
+  const tk = (w.thumbs||[]).map((u,i) => (w.thumbKinds||[])[i] || 'product'), hasShop = tk.includes('shop');
+  const lightRule = ' · 조명은 밝고 환하게 (낮처럼 밝은 실내·얼굴이 환히 보이게, 어둡거나 누런 촛불·등불 조명 금지) · 하지만 하얗게 날아가지 않게 색과 물건이 또렷이 보이게';
+  const eraRule = joseon ? ' · 배경은 조선시대 장터·양반댁 (사극), 현대에서 온 사람만 요즘 옷' : (abroad ? ' · 배경은 요즘 (현대식 건물·요즘 옷, 사극 배경 아님)' : ' · 배경은 지금의 한국 (요즘 한국 동네·현대식 건물·요즘 실내·요즘 옷. 한옥·기와지붕·창호지 문·사극 배경 절대 금지, 일본·중국풍 거리 아님)');
+  const scenes = (p.scenes||[]).map(sc => {
+    let line = String(sc.line||'').trim(), who = '';
+    const m = line.match(/^([^:：()（）]{1,12})[:：]\s*(.+)$/);
+    if(m){ const nm = m[1].trim(); line = m[2]; if(names.includes(nm)) who = nm; }   // 「사람들:」 같은 이름표도 늘 뗌
+    line = line.replace(/[(（][^)）]*[)）]/g,' ').replace(/[(（][^)）]*$/,' ').replace(/\[[^\]]*\]/g,' ');   // (괄호 지문)·[설명] 은 읽지 않음
+    line = line.replace(/^["“'‘]+|["”'’]+$/g,'').replace(/\s+/g,' ').trim();
+    let cap = String(sc.caption||'').replace(/[(（][^)）]*[)）]/g,' ').replace(/\s+/g,' ').trim();
+    // 효과(소리) 설명은 그림에 넘기지 않음 — 넘기면 「쿵」「고함 소리」 같은 글자를 그림에 그려 버림
+    return {text: line || cap || '', who, pic: String(sc.screen||'').trim() + eraRule + lightRule + (salon ? ' · 미용실에 이발소 삼색 회전 표시등을 그리지 말 것' : '') + ' · 한 그림에 같은 인물을 두 번 그리지 말 것 · ' + (hasShop ? '가게 앞이 나오면 함께 보낸 실제 가게 사진 그대로 (간판 색·상호·전화번호를 사진과 똑같이, 지어낸 상호·번호 금지) · 그 밖의 글자·효과음 글씨·말풍선은 그리지 말 것' : '그림 안에 글자·효과음 글씨·말풍선·간판 글자·실제 상표를 그리지 말 것')};
+  }).filter(x => x.text);
+  /* 8.14: 사용자가 적지 않은 주소·전화번호는 대사·자막에서 뺌 (AI가 지어낸 가짜 주소 막기) */
+  { const known = (String((w.input||{}).shop||'') + ' ' + String((w.input||{}).desc||'') + ' ' + String((w.input||{}).extra||'')).replace(/\s+/g,'');
+    const fake = t => fakeStrip(t, known); scenes.forEach(x => { x.text = fake(x.text); }); }
+  if(scenes.length < 2){ setStatus('fixst-'+k, '장면이 너무 적어서 넘길 수 없습니다.', 'err'); return; }
+  try{
+    parent.postMessage({type:'ad-to-make', plan:{title:p.title||w.title, product:(w.input&&w.input.name)||'', desc:(w.input&&w.input.desc)||'',
+      concept:p.concept||'', era: joseon ? 'joseon' : 'modern', ending:p.ending||'', hashtags:p.hashtags||[], characters:chars, scenes, thumb:w.thumb||'', thumbs:(w.thumbs||[]).slice(0,IMG_MAX), thumbKinds:tk.slice(0,IMG_MAX), shop:String((w.input&&w.input.shop)||''), toon:isToon(w.input), long:(+((w.input||{}).len)||0)>=120, wide:((w.input||{}).shape==='wide')?true:((w.input||{}).shape==='tall')?false:((+((w.input||{}).len)||0)>=120)}}, '*');
+    setStatus('fixst-'+k, '✅ 무비 프로 「만들기」로 넘겼습니다. 화면이 바뀌지 않으면 위의 「만들기」를 눌러 주세요.', 'ok');
+  }catch(e){ setStatus('fixst-'+k, '❌ 넘기지 못했습니다: ' + e.message, 'err'); }
+}
+function reviewHTML(w, pre){
+  const r = w.review || {}; const k = pre + '-' + w.id;
+  const color = v => /좋/.test(v) ? '#2f9e6b' : (/보통|무난/.test(v) ? '#f29b30' : '#e8553f');
+  return `<div class="note" style="margin-top:12px">📝 <b>결론:</b> ${esc(r.summary||'')}</div>
+    ${(r.good||[]).length?'<p><b>👍 좋은 점</b><br>· '+r.good.map(esc).join('<br>· ')+'</p>':''}
+    ${(r.bad||[]).length?'<p><b>👎 아쉬운 점</b><br>· '+r.bad.map(esc).join('<br>· ')+'</p>':''}
+    <h3>${isToon(w.input)?'컷':'장면'}별 검사</h3>
+    ${(r.scenes||[]).map(sc => `<div class="list-item" style="display:block">
+      <b>${esc(sc.no)}번</b> <span class="pill" style="background:${color(sc.verdict||'')};color:#fff">${esc(sc.verdict||'')}</span>
+      <div style="margin-top:4px">${esc(sc.why||'')}</div>
+      ${sc.better_line?'<div style="margin-top:4px">💬 <b>더 나은 대사:</b> '+esc(sc.better_line)+'</div>':''}
+      ${sc.better_caption?'<div>🔤 <b>더 나은 자막:</b> '+esc(sc.better_caption)+'</div>':''}</div>`).join('')}
+    ${(r.top_fixes||[]).length?'<div class="note" style="margin-top:12px">🎯 <b>꼭 고칠 곳</b><br>· '+r.top_fixes.map(esc).join('<br>· ')+'</div>':''}
+    <button id="apbtn-${k}" onclick="applyReview('${w.id}','${pre}')" style="margin-top:12px">✏️ 검사 결과대로 고치기</button>`;
+}
+async function reviewPlan(wid, pre){
+  const w = DB.works.find(x => x.id===wid); if(!w) return;
+  const k = pre + '-' + wid;
+  await runBusy('ckbtn-'+k, 'fixst-'+k, async () => {
+    setStatus('fixst-'+k,'⏳ 인공지능이 장면을 하나씩 검사하는 중입니다');
+    const prompt = `너는 광고 숏폼 기획을 엄격하게 검사하는 감독이다. 아래 기획을 영상으로 만들기 전에 장면마다 검사해라.
+보는 것: 재미없거나 힘없는 대사, 제품과 안 맞는 비유(예: 호빵을 떡이라 부름), 말이 안 되는 장면, 잘못된 설정, 시대 말투가 들쭉날쭉한 곳, 장면 전환이 갑작스러운 곳, 너무 센 말, 마지막 구매 안내가 빠졌는지, 과장·거짓 광고.
+좋은 장면은 솔직하게 "좋음"이라고 하고 억지로 흠잡지 마라. 고칠 장면은 바로 쓸 수 있는 더 나은 대사·자막을 줘라. 쉬운 한국어.
+JSON 하나만:
+{"summary":"한두 줄 결론","good":["좋은 점"],"bad":["아쉬운 점"],"scenes":[{"no":1,"verdict":"좋음 또는 보통 또는 고칠 것","why":"까닭 한두 줄","better_line":"더 나은 대사 (좋음이면 빈 글자)","better_caption":"더 나은 자막 (좋음이면 빈 글자)"}],"top_fixes":["꼭 고칠 곳 2~4개"]}
+[기획] ${JSON.stringify(w.plan)}`;
+    const r = parseJSON(await askAI([{text:prompt}], {json:true, temp:0.3}));
+    w.review = r; saveDB();
+    $('ckres-'+k).innerHTML = reviewHTML(w, pre);
+    setStatus('fixst-'+k,'✅ 검사가 끝났습니다. 마음에 들면 「검사 결과대로 고치기」를 누르세요.','ok');
+  });
+}
+function applyReview(wid, pre){
+  const w = DB.works.find(x => x.id===wid); if(!w || !w.review) return;
+  const r = w.review; const k = pre + '-' + wid;
+  const lines = (r.scenes||[]).filter(sc => !/좋/.test(sc.verdict||'')).map(sc => `${sc.no}번: ${sc.why}${sc.better_line?' → 대사 「'+sc.better_line+'」':''}${sc.better_caption?' / 자막 「'+sc.better_caption+'」':''}`);
+  $('fix-'+k).value = '검사 결과대로 고쳐 줘. 좋다고 한 장면은 그대로 두고, 아래만 고쳐 줘. ' + (r.top_fixes||[]).join(' / ') + ' || ' + lines.join(' || ');
+  showTab(k, 'fix');
+  fixPlan(wid, pre);
+}
+const WASH_PROMPTS = [
+  '함께 넣은 그림은 내가 직접 그린 캐릭터야. 이 캐릭터의 얼굴 생김새·머리·옷·색은 그대로 두고, 같은 그림체로 서 있는 전신 모습을 흰 배경에 한 명만 그려 줘. 일부러 조금 엉성하고 손으로 그린 낙서 느낌을 살려 줘. 매끈한 인공지능 그림처럼 만들지 마. 글자는 넣지 마.',
+  '방금 그림에서 선만 조금 더 깔끔하게 다듬어 줘. 사인펜으로 그린 손그림 느낌과 귀여운 엉성함은 꼭 남겨 줘. 생김새·옷·비율은 바꾸지 마.',
+  '이 캐릭터에 부드럽고 단순한 색을 칠해 줘. 그림자는 거의 없이 평평하게, 손그림 웹툰 느낌으로. 배경은 흰색 그대로 두고 글자는 넣지 마.'
+];
+async function toonToShorts(wid, pre){
+  const w = DB.works.find(x => x.id===wid); if(!w) return;
+  const k = pre + '-' + wid;
+  await runBusy('tv-'+k, 'tvst-'+k, async () => {
+    setStatus('tvst-'+k,'⏳ 인스타툰을 쇼츠 영상 기획으로 바꾸는 중입니다');
+    const prompt = `아래는 이미 만든 인스타툰(만화) 기획이다. 이것을 유튜브 쇼츠·릴스용 세로 영상 기획으로 바꿔라.
+- 컷 하나를 장면 하나로. 단순히 컷만 넘기면 재미없으니, 장면마다 살짝 움직이는 연출(천천히 다가가기, 캐릭터 고개 끄덕임·눈 깜빡임, 말풍선이 톡 튀어나옴, 효과선)을 video_prompt_en에 영어로 적어라.
+- image_prompt_en은 기존 그림체(엉성한 손그림 웹툰)를 그대로 유지하고 비율만 9:16 세로로 바꿔라.
+- time은 "0~4초"처럼 초로, 전체 30초 안팎. line은 목소리로 읽을 대사(말풍선을 자연스러운 말로), caption은 화면 자막.
+- 나머지 내용·인물·이야기는 바꾸지 마라.
+[기존 인스타툰 기획] ${JSON.stringify(w.plan)}
+${PLAN_RULES}`;
+    const plan = parseJSON(await askAI([{text:prompt}], {json:true, temp:0.6}));
+    const nw = {id:uid(), date:today(), title:(plan.title||w.title)+' (쇼츠)', format:'인스타툰 → 쇼츠 영상', customerId:w.customerId,
+                input:Object.assign({}, w.input, {format:'toonvideo', len:'30'}), plan, thumb:w.thumb, fixedFrom:w.id};
+    DB.works.unshift(nw); saveDB();
+    const box = $('res-'+k);
+    box.insertAdjacentHTML('afterend', planHTML(nw, pre));
+    setStatus('tvst-'+k,'✅ 쇼츠 영상 기획을 바로 아래에 만들었습니다. 작업함에도 저장했습니다.','ok');
+    $('res-'+pre+'-'+nw.id).scrollIntoView({behavior:'smooth'});
+  });
+}
+function showTab(k, t){
+  ['scene','char','prompt','fix','check','make','cam'].forEach(x => { const p=$('tp-'+k+'-'+x), b=$('tb-'+k+'-'+x); if(p) p.classList.toggle('on', x===t); if(b) b.classList.toggle('on', x===t); });
+}
+function showScene(k, i, n){
+  for(let j=0;j<n;j++){ const c=$('sc-'+k+'-'+j), b=$('scn-'+k+'-'+j); if(c) c.classList.toggle('on', j===i); if(b) b.classList.toggle('on', j===i); }
+  $('res-'+k).dataset.cur = i;
+}
+function stepScene(k, d, n){
+  const cur = +($('res-'+k).dataset.cur||0);
+  showScene(k, Math.min(n-1, Math.max(0, cur+d)), n);
+}
+function copyPrompt(wid, i, kind, btn){
+  const w = DB.works.find(x => x.id===wid); if(!w) return;
+  const sc = (w.plan.scenes||[])[i]||{};
+  copyText(kind==='image' ? sc.image_prompt_en||'' : sc.video_prompt_en||'', btn);
+}
+function allPrompts(wid){
+  const w = DB.works.find(x => x.id===wid); if(!w) return '';
+  const toon = isToon(w.input);
+  return (w.plan.scenes||[]).map((sc,i) => toon ? `[${i+1}컷]\n그림: ${sc.image_prompt_en}\n말풍선: ${sc.line}\n아래 설명: ${sc.caption}` : `[장면 ${i+1}]\n이미지: ${sc.image_prompt_en}\n영상: ${sc.video_prompt_en}`).join('\n\n');
+}
+
+async function fixPlan(id, pre){
+  const w = DB.works.find(x => x.id===id); if(!w) return;
+  const req = $('fix-'+pre+'-'+id).value.trim();
+  if(!req){ setStatus('fixst-'+pre+'-'+id,'무엇을 고칠지 적어 주세요.','err'); showTab(pre+'-'+id,'fix'); return; }
+  await runBusy('fixbtn-'+pre+'-'+id, 'fixst-'+pre+'-'+id, async () => {
+    setStatus('fixst-'+pre+'-'+id,'⏳ 말씀하신 대로 고치는 중입니다');
+    const prompt = `아래는 이미 만든 광고 숏폼 기획(JSON)이다. 사용자의 수정 요청을 반영해 전체 기획을 다시 써라. 요청과 관계없는 부분은 최대한 그대로 둔다.
+[수정 요청] ${req}
+[기존 기획] ${JSON.stringify(w.plan)}
+${langRule(w.input && w.input.lang)}
+${stayRule(w.input||{})}
+${infoRule(w.input||{})}
+${homeRule(w.input||{})}
+${toonRule(w.input||{})}
+${shopRule(w.input||{})}
+${shop2Rule(w.input||{})}
+${studyRule(w.input||{})}
+${shopBlock(w.input||{})}
+${w.input && w.input.season ? '[계절 분위기] '+w.input.season+' 분위기를 유지해라.' : ''}
+${PLAN_RULES}`;
+    const parts = [{text:prompt}];
+    ((w.thumbs&&w.thumbs.length)?w.thumbs:(w.thumb?[w.thumb]:[])).forEach(u => parts.push({inlineData:{mimeType:'image/jpeg', data:u.split(',')[1]}}));
+    const plan = parseJSON(await askAI(parts, {json:true}));
+    const nw = Object.assign({}, w, {id:uid(), date:today(), plan, title:(plan.title||w.title), fixedFrom:w.id, fixNote:req});
+    DB.works.unshift(nw); saveDB();
+    const box = $('res-'+pre+'-'+id);
+    box.outerHTML = planHTML(nw, pre);
+    setStatus('fixst-'+pre+'-'+nw.id,'✅ 고친 판을 만들었습니다. (고치기 전 판도 작업함에 남아 있습니다)','ok');
+  });
+}
+
+function planText(w){
+  const p = w.plan||{}; let t = `■ ${p.title||w.title}\n첫 3초: ${p.hook}\n줄거리: ${p.concept}\n\n■ 등장인물\n`;
+  (p.characters||[]).forEach(c => t += `- ${c.name}(${c.role}): ${c.look}\n  [EN] ${c.look_en}\n`);
+  t += `\n■ 장면\n`;
+  (p.scenes||[]).forEach((s,i) => t += `\n[${s.no||i+1}] ${s.time}\n화면: ${s.screen}\n대사: ${s.line}${s.line_ko?' (뜻: '+s.line_ko+')':''}\n자막: ${s.caption}\n효과: ${s.effect}\n이미지 명령문: ${s.image_prompt_en}\n영상 명령문: ${s.video_prompt_en}\n`);
+  t += `\n마무리: ${p.ending}\n${(p.hashtags||[]).join(' ')}\n`;
+  return t;
+}
+function scriptOnly(w){ return (w.plan.scenes||[]).map(s => s.line).filter(Boolean).join('\n'); }
+function downloadPlan(id){
+  const w = DB.works.find(x => x.id===id); if(!w) return;
+  download((w.title||'광고기획').replace(/[\\/:*?"<>|]/g,'') + '.txt', planText(w), 'text/plain');
+}
+function download(name, content, type){
+  const blob = new Blob([content], {type: type + ';charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function copyText(t, btn){
+  const done = () => { if(btn){ const o = btn.textContent; btn.textContent = '✅ 복사됨'; setTimeout(() => btn.textContent = o, 1500); } };
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done)); }
+  else fallbackCopy(t, done);
+}
+function fallbackCopy(t, done){
+  const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){} ta.remove(); done();
+}
+
+/* ================= 적던 내용 저절로 기억 · 이전 작품 불러오기 ================= */
+const DRAFT_KEY = 'gwbs_draft';
+const PLAN_FIELDS = ['p-name','p-desc','p-cust','p-format','p-len','p-shape','p-target','p-scenes','p-extra','p-area','p-perks','p-season','p-lang'];
+const INPUT_TO_FIELD = {shop:'p-shop',name:'p-name',desc:'p-desc',cust:'p-cust',format:'p-format',len:'p-len',shape:'p-shape',target:'p-target',scenes:'p-scenes',extra:'p-extra',area:'p-area',perks:'p-perks',season:'p-season',lang:'p-lang'};
+function draftFields(){
+  // 광고 만들기·따라 만들기·영업 글 화면의 칸 (열쇠·파일 칸 제외)
+  return [...document.querySelectorAll('#s-plan [id], #s-copy [id], #s-sales [id]')]
+    .filter(e => /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) && e.type!=='file' && e.id!=='p-prev');
+}
+let draftTimer = null;
+function saveDraft(){
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    const d = {}; draftFields().forEach(e => d[e.id] = e.value);
+    d.__imgs = imgList.map(x => ({url:x.url, name:x.name||'', kind:x.kind||'product', kindSet:!!x.kindSet}));
+    try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); }catch(e){ try{ delete d.__img; localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); }catch(e2){} }
+  }, 400);
+}
+function setImgFromUrl(url, label){ setImgsFromUrls(url ? [url] : []); }
+function setImgsFromUrls(urls, kinds){
+  kinds = kinds || [];
+  imgList = (urls||[]).map((u,k) => ({u, kind:kinds[k]})).filter(x => /^data:image/.test(x.u||'')).slice(0,IMG_MAX).map(x => ({mime:'image/jpeg', data:x.u.split(',')[1], url:x.u, name:'', kind:x.kind||'product', kindSet:!!x.kind}));
+  renderImgs();
+}
+function restoreDraft(){
+  let d = null; try{ d = JSON.parse(localStorage.getItem(DRAFT_KEY)); }catch(e){}
+  if(!d) return;
+  fillPlanSelects();
+  draftFields().forEach(e => { if(d[e.id]!==undefined) e.value = d[e.id]; });
+  if(d.__imgs && d.__imgs.length) setImgsFromUrls(d.__imgs.map(x => x.url), d.__imgs.map(x => x.kindSet || x.kind!=='product' ? x.kind : '')); else if(d.__img && d.__img.url) setImgFromUrl(d.__img.url, d.__img.name);
+  setFormats(getFormats());
+}
+function fillPrevSelect(){
+  $('p-prev').innerHTML = DB.works.length
+    ? '<option value="">— 불러올 작품을 고르세요 (' + DB.works.length + '개) —</option>' + DB.works.map(w => `<option value="${w.id}">${esc(w.date)} · ${esc(w.title)}${w.input&&w.input.name&&w.input.name!==w.title?' ('+esc(w.input.name)+')':''}</option>`).join('')
+    : '<option value="">아직 만든 작품이 없습니다</option>';
+}
+function fillFromWork(w){
+  fillPlanSelects();
+  const i = w.input || {};
+  Object.keys(INPUT_TO_FIELD).forEach(k => { if(i[k]!==undefined && $(INPUT_TO_FIELD[k])) $(INPUT_TO_FIELD[k]).value = i[k]; });
+  setFormats(i.formats && i.formats.length ? i.formats : (i.format ? [i.format] : []));
+  if((w.thumbs&&w.thumbs.length)||w.thumb) setImgsFromUrls((w.thumbs&&w.thumbs.length)?w.thumbs:[w.thumb], w.thumbKinds); else clearImg();
+  toggleAreaBox(); saveDraft();
+}
+function loadPrev(){
+  const id = $('p-prev').value;
+  if(!id){ setStatus('prev-status','불러올 작품을 먼저 골라 주세요.','err'); return; }
+  const w = DB.works.find(x => x.id===id); if(!w) return;
+  fillFromWork(w); showWorkResult(w);
+}
+/* 이전 작품을 불러오면 칸만 채우지 않고 그때 만든 기획(과 시안 5개)까지 바로 보여 줌 (7.29) */
+function showWorkResult(w){
+  resultsHome();
+  mixBasket = {title:null, hook:null, lines:[]};
+  if(w.options && w.options.length){
+    planOptions = w.options.slice(); planOptInput = Object.assign({}, w.input||{});
+    { const us = (w.thumbs&&w.thumbs.length)?w.thumbs:(w.thumb?[w.thumb]:[]); planOptThumb = us.length ? us.map(u => ({mime:'image/jpeg', data:u.split(',')[1], url:u})) : null; }
+  }
+  if(w.plan && (w.plan.scenes||[]).length){
+    const back = (w.options && w.options.length) ? `<div style="margin-bottom:10px"><button class="small sub" onclick="renderOptions()">↩ 그때 나온 시안 ${w.options.length}개·섞기 바구니 보기</button></div>` : '';
+    $('p-result').innerHTML = back + planHTML(w, 'p');
+    setStatus('prev-status','✅ 「' + w.title + '」를 불러왔습니다. 맨 아래에 그때 만든 기획이 나와 있습니다. ' + (EMBED ? '바로 「🎬 이 기획으로 무비 프로에서 영상 만들기」를 눌러도 되고, ' : '') + (w.options && w.options.length ? '「↩ 시안 보기」로 다른 시안을 골라도 되고, ' : '') + '칸을 고쳐서 새로 만들어도 됩니다.','ok');
+    setTimeout(() => $('p-result').scrollIntoView({behavior:'smooth', block:'start'}), 80);
+  } else {
+    setStatus('prev-status','✅ 「' + w.title + '」의 내용을 채웠습니다. 바꿀 곳만 고치고 「광고 기획 만들기」를 누르세요.','ok');
+  }
+}
+function reuseWork(id){
+  const w = DB.works.find(x => x.id===id); if(!w) return;
+  go('plan'); fillFromWork(w); $('p-prev').value = id; showWorkResult(w);
+}
+function clearPlanForm(){
+  ['p-name','p-desc','p-target','p-extra','p-perks'].forEach(i => $(i).value='');
+  ['p-cust','p-area','p-season'].forEach(i => $(i).value='');
+  $('p-lang').value='ko'; $('p-len').value='30'; $('p-scenes').value='7'; if($('p-shape')) $('p-shape').value='auto';
+  clearImg(); toggleAreaBox(); saveDraft();
+  setStatus('prev-status','칸을 모두 비웠습니다.','ok');
+}
+
+/* ================= 잘된 영상 분석 ================= */
+function ytOK(u){ return /^(https?:\/\/)?(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u); }
+/* 내려받은 광고 영상 파일도 분석 (7.36) */
+let cFile = null;
+$('c-file').addEventListener('change', e => { const f = e.target.files[0]; if(!f) return;
+  if(f.size > 20*1024*1024){ setStatus('c-status','영상 파일이 20MB보다 큽니다. 1분 안쪽으로 자르거나 화질을 낮춰서 넣어 주세요.','err'); e.target.value=''; return; }
+  const rd = new FileReader(); rd.onload = () => { cFile = {mime: f.type || 'video/mp4', data: String(rd.result).split(',')[1]}; $('c-filename').textContent = '✅ 넣은 영상: ' + f.name + ' (' + (f.size/1048576).toFixed(1) + 'MB)'; $('c-filedel').style.display='inline-block'; }; rd.readAsDataURL(f); });
+async function analyzeVideo(){
+  const url = $('c-url').value.trim(), text = $('c-text').value.trim();
+  if(!url && !text && !cFile){ setStatus('c-status','유튜브 주소, 영상 파일, 대사·줄거리 중 하나는 넣어 주세요.','err'); return; }
+  if(url && !ytOK(url)){ setStatus('c-status','유튜브 주소가 아닌 것 같습니다. 다시 확인해 주세요.','err'); return; }
+  await runBusy('c-go','c-status', async () => {
+    setStatus('c-status','⏳ 인공지능이 영상의 짜임새를 살펴보는 중입니다');
+    const prompt = `너는 숏폼 광고 분석가다. 이 영상이 왜 잘됐는지 '짜임새(구조)'만 뽑아라. 내용·대사·인물을 베끼는 것이 아니라, 다른 제품에도 쓸 수 있는 틀로 바꿔야 한다.
+${text ? '[사용자가 적은 대사·줄거리] ' + text : ''}
+답은 쉬운 한국어 JSON 하나만:
+{"name":"이 구조의 짧은 이름","desc":"어떤 영상인지 한 줄, 어떤 제품에 잘 맞는지","why":["잘된 이유"],"beats":["첫 3초: ...","...","마무리: ..."]${(url||cFile)?',"cuts":[{"time":"0~2초","screen":"화면에 보이는 것","action":"인물이 하는 행동","words":"자막·대사 요약"}]':''}}
+beats는 4~6개.${(url||cFile)?' cuts는 영상을 컷(화면이 바뀌는 곳)마다 나눈 것으로 실제 영상에 보이는 대로, 최대 15개.':''}`;
+    const parts = [{text:prompt}];
+    if(url) parts.unshift({fileData:{fileUri:url}});
+    if(cFile) parts.unshift({inlineData:{mimeType:cFile.mime, data:cFile.data}});
+    const r = parseJSON(await askAI(parts, {json:true, video:!!url, temp:0.5}));
+    const f = {id:'c_'+uid(), name:'★ '+(r.name||'내가 찾은 구조'), desc:r.desc||'', beats:r.beats||[], why:r.why||[]};
+    DB.customFormats.unshift(f); DB.customFormats = DB.customFormats.slice(0,30); saveDB();
+    setStatus('c-status','✅ 분석이 끝났습니다. 광고 형식 목록에도 저장했습니다.','ok');
+    $('c-result').innerHTML = `<div class="tplc" style="margin-top:14px"><b>${esc(f.name)}</b><p>${esc(f.desc)}</p>
+      ${f.why.length ? '<p><b>잘된 이유:</b> '+f.why.map(esc).join(' / ')+'</p>' : ''}
+      <ol>${f.beats.map(b=>'<li>'+esc(b)+'</li>').join('')}</ol>
+      ${(r.cuts||[]).length ? '<details style="margin:8px 0"><summary style="cursor:pointer"><b>🎞 컷별 분석 ('+r.cuts.length+'컷)</b></summary><table style="margin-top:6px"><tr><th style="width:80px">시간</th><th>화면</th><th>행동</th><th>자막·대사</th></tr>'+r.cuts.map(c=>'<tr><td>'+esc(c.time||'')+'</td><td>'+esc(c.screen||'')+'</td><td>'+esc(c.action||'')+'</td><td>'+esc(c.words||'')+'</td></tr>').join('')+'</table></details>' : ''}
+      <button class="small" style="background:var(--orange)" onclick="useFormat('${f.id}')">이 구조로 내 제품 광고 만들기 →</button></div>`;
+  });
+}
+
+/* ================= 이야기에서 연재 소재 뽑기 ================= */
+let lastTopics = [];
+async function pickTopics(){
+  const text = $('i-text').value.trim(), type = $('i-type').value.trim(), kind = $('i-kind').value;
+  if(text.length < 20){ setStatus('i-status','손님 이야기를 조금 더 붙여 넣어 주세요.','err'); return; }
+  await runBusy('i-go','i-status', async () => {
+    setStatus('i-status','⏳ 인공지능이 이야기에서 소재를 뽑는 중입니다');
+    const prompt = `너는 전문가·가게 사장님의 이야기를 인스타툰·숏폼 연재로 바꾸는 기획자다.
+[손님 업종] ${type||'모름'}
+[연재 방식] ${kind==='story'?'숏폼 영상 (사장님 사연)':kind==='toon2'?'인스타툰 (사건·사례 이야기)':'인스타툰 (일상 이야기)'}
+[손님 이야기]
+${text}
+[지킬 것] 손님이 실제로 한 말에서만 소재를 뽑아라. 지어내지 마라. 손님이 쓰는 말투·전문 용어를 살려라. 자극적인 소재(불륜·시댁 갈등 등)는 빼라. 병원·법률이면 홍보·효과 자랑·실제 환자/의뢰인 신원이 드러나는 소재는 빼라.
+쉬운 한국어 JSON 하나만:
+{"voice":"손님 말투의 특징 한두 줄","words":["손님이 자주 쓰는 말·용어"],"topics":[{"title":"회차 제목","summary":"한두 줄 줄거리","why":"이 소재가 좋은 이유 한 줄"}]}
+topics는 10개.`;
+    const r = parseJSON(await askAI([{text:prompt}], {json:true, temp:0.7}));
+    lastTopics = r.topics || [];
+    setStatus('i-status','✅ 소재 ' + lastTopics.length + '개를 뽑았습니다. 마음에 드는 것의 「이 소재로 만들기」를 누르세요.','ok');
+    $('i-result').innerHTML = `<div class="note" style="margin-top:12px">🗣 <b>손님 말투:</b> ${esc(r.voice||'')}<br>📌 <b>자주 쓰는 말:</b> ${(r.words||[]).map(esc).join(', ')}</div>` +
+      lastTopics.map((t,i) => `<div class="list-item"><div><b>${i+1}화. ${esc(t.title)}</b><br><span>${esc(t.summary)}</span><br><small style="color:var(--sub)">${esc(t.why)}</small></div>
+        <button class="small" style="background:var(--orange)" onclick="useTopic(${i})">이 소재로 만들기 →</button></div>`).join('');
+  });
+}
+function useTopic(i){
+  const t = lastTopics[i]; if(!t) return;
+  const kind = $('i-kind').value;
+  go('plan');
+  setFormats([kind]);
+  if(!$('p-name').value) $('p-name').value = $('i-type').value.trim() || '손님 연재';
+  $('p-desc').value = '[이번 회차] ' + t.title + '\n' + t.summary + '\n[손님 말투] ' + ($('i-text').value.trim().slice(0,300));
+  if(kind.indexOf('toon')===0) $('p-scenes').value = '8';
+  saveDraft(); $('p-name').focus();
+  setStatus('prev-status','✅ 「' + t.title + '」 소재를 채웠습니다. 확인하고 「광고 기획 만들기」를 누르세요.','ok');
+}
+
+/* ================= 작업함 ================= */
+function renderBox(){
+  $('boxView').innerHTML = '';
+  if(!DB.works.length){ $('boxList').innerHTML = '<div class="empty">아직 만든 광고가 없습니다. <b>광고 만들기</b>에서 시작해 보세요.</div>'; return; }
+  $('boxList').innerHTML = DB.works.map(w => {
+    const c = DB.customers.find(x => x.id===w.customerId);
+    return `<div class="list-item"><div style="display:flex;gap:10px;align-items:center">
+      ${w.thumb?'<img src="'+w.thumb+'" style="width:54px;height:54px;object-fit:cover;border-radius:8px">':'<div style="font-size:36px">🎬</div>'}
+      <div><b>${esc(w.title)}</b><br><small>${esc(w.date)} · ${esc(w.format||'')}${c?' · '+esc(c.name):''}${w.fixNote?' · 고친 판: '+esc(w.fixNote.slice(0,20)):''}</small></div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="small" onclick="openWork('${w.id}')">보기</button><button class="small sub" onclick="reuseWork('${w.id}')">이 내용으로 다시 만들기</button><button class="small danger" onclick="delWork('${w.id}')">지우기</button></div></div>`;
+  }).join('');
+}
+function openWork(id){
+  const w = DB.works.find(x => x.id===id); if(!w) return;
+  $('boxView').innerHTML = planHTML(w, 'b');
+  $('boxView').scrollIntoView({behavior:'smooth'});
+}
+function delWork(id){
+  if(!confirm('이 기획을 지울까요? 지우면 되살릴 수 없습니다.')) return;
+  DB.works = DB.works.filter(x => x.id!==id); saveDB(); renderBox();
+}
+
+/* ================= 손님·주문 ================= */
+const STATUSES = ['상담','제작중','보냄','수정','입금완료'];
+function addCust(){
+  const name = $('u-name').value.trim();
+  if(!name){ setStatus('u-status','가게 이름을 적어 주세요.','err'); return; }
+  DB.customers.push({id:uid(), name, owner:$('u-owner').value.trim(), phone:$('u-phone').value.trim(), type:$('u-type').value.trim(), date:today()});
+  saveDB(); ['u-name','u-owner','u-phone','u-type'].forEach(i => $(i).value='');
+  setStatus('u-status','✅ 손님을 저장했습니다.','ok'); renderCust();
+}
+function addOrder(){
+  const cid = $('o-cust').value, title = $('o-title').value.trim();
+  if(!cid){ setStatus('o-status','먼저 오른쪽에서 손님을 적어 주세요.','err'); return; }
+  if(!title){ setStatus('o-status','무슨 영상인지 적어 주세요.','err'); return; }
+  DB.orders.unshift({id:uid(), customerId:cid, title, count:Math.max(1, +$('o-count').value||1), price:+$('o-price').value||0, memo:$('o-memo').value.trim(), status:'상담', date:today()});
+  saveDB(); $('o-title').value=''; $('o-memo').value=''; $('o-count').value=1;
+  setStatus('o-status','✅ 주문을 저장했습니다.','ok'); renderCust();
+}
+function renderCust(){
+  fillCustSelect('o-cust', false);
+  if(!$('o-price').value) $('o-price').value = DB.settings.price || '';
+  const m = today().slice(0,7);
+  const total = o => o.count * o.price;
+  const paidMonth = DB.orders.filter(o => o.status==='입금완료' && (o.paidDate||o.date).slice(0,7)===m).reduce((a,o)=>a+total(o),0);
+  const toGet = DB.orders.filter(o => o.status!=='입금완료').reduce((a,o)=>a+total(o),0);
+  const working = DB.orders.filter(o => ['제작중','수정'].includes(o.status)).length;
+  $('custStat').innerHTML = `<div><b>${won(paidMonth)}</b><span>이번 달 들어온 돈</span></div><div><b>${won(toGet)}</b><span>앞으로 받을 돈</span></div><div><b>${working}건</b><span>지금 만드는 중</span></div>`;
+  $('orderList').innerHTML = DB.orders.length ? `<div style="overflow-x:auto"><table><tr><th>날짜</th><th>손님</th><th>영상</th><th>금액</th><th>상태</th><th></th></tr>` +
+    DB.orders.map(o => { const c = DB.customers.find(x => x.id===o.customerId);
+      return `<tr class="st-${o.status}"><td>${esc(o.date)}</td><td>${esc(c?c.name:'(지운 손님)')}</td><td>${esc(o.title)}${o.memo?'<br><small>'+esc(o.memo)+'</small>':''}</td>
+      <td>${o.count}편 × ${won(o.price)}<br><b>${won(total(o))}</b></td>
+      <td><select onchange="setOrderStatus('${o.id}',this.value)" style="font-size:16px;padding:6px">${STATUSES.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td>
+      <td><button class="small" onclick="quote('${o.id}')">견적서</button> <button class="small danger" onclick="delOrder('${o.id}')">지우기</button></td></tr>`; }).join('') + '</table></div>'
+    : '<div class="empty">아직 주문이 없습니다.</div>';
+  $('custList').innerHTML = DB.customers.length ? DB.customers.map(c => {
+      const n = DB.orders.filter(o => o.customerId===c.id).length;
+      return `<div class="list-item"><div><b>${esc(c.name)}</b> <small>${esc(c.type)}</small><br><small>${esc(c.owner)} ${esc(c.phone)} · 주문 ${n}건</small></div>
+      <button class="small danger" onclick="delCust('${c.id}')">지우기</button></div>`; }).join('')
+    : '<div class="empty">아직 손님이 없습니다.</div>';
+}
+function setOrderStatus(id, s){
+  const o = DB.orders.find(x => x.id===id); if(!o) return;
+  o.status = s; if(s==='입금완료') o.paidDate = today();
+  saveDB(); renderCust();
+}
+function delOrder(id){ if(!confirm('이 주문을 지울까요?')) return; DB.orders = DB.orders.filter(x => x.id!==id); saveDB(); renderCust(); }
+function delCust(id){
+  if(!confirm('이 손님을 지울까요? (주문 기록은 남습니다)')) return;
+  DB.customers = DB.customers.filter(x => x.id!==id); saveDB(); renderCust();
+}
+function quote(id){
+  const o = DB.orders.find(x => x.id===id); if(!o) return;
+  const c = DB.customers.find(x => x.id===o.customerId) || {};
+  const s = DB.settings, sum = o.count*o.price, vatNote = '부가세 별도 여부는 상호 협의';
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>견적서 - ${esc(c.name||'')}</title>
+  <style>body{font-family:"Malgun Gothic",sans-serif;max-width:720px;margin:30px auto;padding:20px;color:#222}h1{text-align:center;letter-spacing:12px}
+  table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #999;padding:10px}th{background:#f2f2f2}.r{text-align:right}
+  .sum{font-size:22px;font-weight:bold}.btn{display:block;margin:20px auto;padding:12px 30px;font-size:18px}@media print{.btn{display:none}}</style></head><body>
+  <h1>견 적 서</h1>
+  <p>작성일: ${today()}</p>
+  <table><tr><th style="width:25%">받는 분</th><td>${esc(c.name||'')} ${esc(c.owner?c.owner+' 사장님':'')}</td></tr>
+  <tr><th>보내는 곳</th><td>${esc(s.myName||'')} ${esc(s.myPhone||'')}</td></tr></table>
+  <table><tr><th>내용</th><th>수량</th><th>한 편 값</th><th>금액</th></tr>
+  <tr><td>${esc(o.title)}<br><small>인공지능 광고 숏폼 (기획·이미지·영상·편집·자막 포함)</small></td><td class="r">${o.count}편</td><td class="r">${won(o.price)}</td><td class="r">${won(sum)}</td></tr>
+  <tr><td colspan="3" class="r sum">합계</td><td class="r sum">${won(sum)}</td></tr></table>
+  <p>· 수정은 편당 2회까지 무료입니다.<br>· ${vatNote}<br>${o.memo?'· '+esc(o.memo)+'<br>':''}${s.bank?'· 입금 계좌: '+esc(s.bank):''}</p>
+  <button class="btn" onclick="print()">🖨 인쇄하기 (또는 파일로 저장)</button></body></html>`;
+  const w = window.open('', '_blank');
+  if(!w){ download('견적서_'+(c.name||'손님')+'.html', html, 'text/html'); return; }
+  w.document.write(html); w.document.close();
+}
+
+/* ================= 영업 글 ================= */
+async function writeSales(){
+  const o = {kind:$('w-kind').value, tone:$('w-tone').value, type:$('w-type').value.trim(), shop:$('w-shop').value.trim(), extra:$('w-extra').value.trim(), info:$('w-info').value.trim()};
+  await runBusy('w-go','w-status', async () => {
+    setStatus('w-status','⏳ 인공지능이 글을 쓰는 중입니다');
+    const s = DB.settings;
+    const prompt = `너는 인공지능 광고 숏폼·인스타툰 대행을 하는 1인 사업자의 영업 글을 대신 쓰는 사람이다.
+[글 종류] ${o.kind}
+[말투] ${o.tone}, 쉬운 한국어, 부담 주지 않게
+[상대] ${o.type || '동네 가게 사장님'} ${o.shop ? '(가게 이름: '+o.shop+')' : ''}
+[보내는 사람] ${s.myName || '(이름 미정)'} ${s.myPhone ? '연락처 '+s.myPhone : ''}
+[기본 가격] 30초 1편 ${won(s.price)}
+[꼭 넣을 내용] ${o.extra || '없음'}
+${o.info ? '[이 업체에 대해 찾아본 것 — 글에 자연스럽게 살려서 "우리 업체를 잘 알고 보냈구나" 느끼게] ' + o.info : ''}
+${o.kind.startsWith('콜드 메일') ? '[콜드 메일 요점] 모르는 브랜드 담당자가 3초 안에 열어 보게 짧게 써라. 제목 줄을 맨 위에 "제목: "으로 따로 쓰고(궁금하게, 스팸처럼 보이지 않게), 본문은 5~8줄. 이 브랜드 제품을 누가 왜 살지 한 줄로 짚고, 그 손님을 노린 숏폼 광고 소재를 편당 얼마에 만들어 드릴 수 있다는 점, 시안 1편을 먼저 보여 드릴 수 있다는 점, 답장 한 줄이면 된다는 부담 없는 끝맺음. 과장·매출 보장 금지.\n' : ''}${o.kind.startsWith('스터디카페') ? '[공부 공간 제안 요점] 문 열기 전·방학·시험 기간 같은 모집 시기에 사전 예약을 모으는 짧은 영상과 현수막·전단 문구를 함께 만들어 드린다는 점, 학부모와 수험생이 인스타·유튜브 쇼츠로 동네 공부 공간을 찾아본다는 점, 원장님이 따로 촬영하지 않아도 된다는 점을 넣어라. 등록 인원 증가를 장담하지 마라.' : ''}
+${o.kind.startsWith('쇼핑몰') ? '[쇼핑몰 셀러 제안 요점] 쇼핑몰 안 광고는 경쟁이 세서 비용이 계속 오른다는 점, 쇼츠·릴스로 쇼핑몰 밖 손님을 데려오면 판매량이 쌓이는 데 도움이 될 수 있다는 점, 상품 사진만 주시면 사장님이 촬영하지 않아도 된다는 점을 넣어라. 판매량 증가를 장담하지 마라.' : ''}
+${o.kind.startsWith('병원') ? '[인스타툰 제안서 요점] 등기 우편으로 보낼 A4 한 장짜리 제안서로 써라 (제목 · 인사 · 왜 인스타툰인가 · 이 업체만을 위한 연재 아이디어 3개 · 진행 방식(인터뷰 → 기획 → 원장님 검수 → 연재) · 가격 · 연락처). 눈에 보이는 상품이 없는 전문직은 이야기로 믿음을 쌓는 게 좋다는 점, 블로그 글보다 만화가 더 잘 읽힌다는 점, 홍보 문구가 아니라 이야기·사례를 다루므로 의료·법률 광고 규정을 지키며 진행하고 최종 검수는 원장님(대표님)이 한다는 점을 넣어라. 손그림 느낌이라 친근하다는 점도. 효과·환자 수 증가를 장담하지 마라.' : ''}
+${o.kind.startsWith('인테리어') ? '[인테리어 제안 요점] 공사 전후 사진만 있으면 "썩은 집이 새 집으로" 짧은 영상을 만들어 드린다는 점, 손님들은 업체를 고를 때 실제 공사 결과를 보고 믿는다는 점, 사장님이 따로 촬영·편집할 시간이 없어도 된다는 점을 넣어라. 광고 효과를 장담하지 마라.' : ''}
+${o.kind.startsWith('공인중개사') ? '[전문가 제안 요점] 50~60대가 유튜브 쇼츠로 농지연금·경매·세금 같은 정보를 많이 찾아본다는 점, 어려운 제도를 쉬운 짧은 영상으로 바꿔 드려 상담 문의로 이어지게 한다는 점, 원장님·대표님이 직접 촬영하지 않아도 된다는 점을 넣어라. 광고 효과를 장담하지는 마라.' : ''}
+${o.kind.startsWith('단기임대') ? '[단기임대 제안 요점] 교환학생은 사진과 영상을 보고 몇 달짜리 방을 고른다는 점, 방 구조는 그대로 두고 화사하고 아늑하게 보이도록 사진을 다듬어 드릴 수 있다는 점, 영어 방 소개글과 소개 영상을 함께 만들어 드릴 수 있다는 점을 넣어라.' : ''}
+${o.kind.startsWith('숙박업') ? '[숙박업 제안 요점] 외국인 손님은 한글 간판이 아니라 사진·영상·후기를 보고 숙소를 고른다는 점, 숙소 영상을 영어·일본어·중국어 자막으로 만들어 드릴 수 있다는 점, 에어비앤비·인스타·유튜브 쇼츠에 쓸 수 있다는 점을 넣어라.' : ''}
+[지킬 것] 과장·거짓 약속(매출 몇 배 보장 등) 금지. 사장님이 직접 촬영하지 않아도 인공지능으로 모델·연기·편집까지 해 준다는 점, 첫 시안을 먼저 보여 줄 수 있다는 점을 자연스럽게. 카톡·문자는 5줄 안팎, 이메일은 제목 포함.
+서로 느낌이 다른 글 2개를 "===== 1번 =====", "===== 2번 =====" 으로 나눠서 써라. 다른 설명은 붙이지 마라.`;
+    const t = await askAI([{text:prompt}], {temp:0.9});
+    const blocks = t.split(/=+\s*\d번\s*=+/).map(x => x.trim()).filter(Boolean);
+    setStatus('w-status','✅ 글을 썼습니다. 마음에 드는 것을 복사해 쓰세요.','ok');
+    $('w-result').innerHTML = (blocks.length ? blocks : [t]).map((b,i) => `<h3 style="margin-top:14px">${i+1}번 글</h3><div class="out">${esc(b)}</div>
+      <button class="small" style="margin-top:8px" onclick="copyText(this.previousElementSibling.textContent,this)">📋 복사</button>`).join('');
+  });
+}
+
+/* ================= 🧵 스레드 글 (7.37 → 7.41: 사진으로 쓰기 · 문구는 본문 맨 앞 · 링크는 이어지는 칸 · 일상 글 · 첫 줄 4가지) ================= */
+let thLast = [], thImgs = [];
+function thShowImgs(){ $('th-imgs').innerHTML = thImgs.map((x,i) => `<div style="text-align:center"><img src="${x.url}" style="height:110px;border-radius:8px;border:1px solid var(--line)"><div style="font-size:13px;color:var(--sub)">${i===0?'첫 장':'둘째 장'}</div></div>`).join(''); $('th-filedel').style.display = thImgs.length ? 'inline-block' : 'none'; }
+$('th-file').addEventListener('change', async e => { const fs = [...e.target.files].slice(0, 2 - thImgs.length); for(const f of fs){ await new Promise(ok => { const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const sc = Math.min(1, 1024/Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width*sc); cv.height = Math.round(im.height*sc); cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height); const url = cv.toDataURL('image/jpeg',0.85); thImgs.push({url, data:url.split(',')[1]}); ok(); }; im.onerror = ok; im.src = rd.result; }; rd.readAsDataURL(f); }); } thShowImgs(); e.target.value=''; });
+$('th-mode').addEventListener('change', () => { const d = $('th-mode').value==='daily'; $('th-prodbox').style.display = d ? 'none' : ''; $('th-kindbox').style.display = d ? 'none' : ''; $('th-daylab').style.display = d ? '' : 'none'; $('th-items').placeholder = ''; });
+function thAd(link){ return (!link || /coupang/i.test(link)) ? '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' : '이 글은 제휴 링크를 포함하며, 구매 시 일정액의 수수료를 받을 수 있습니다.'; }
+async function makeThreads(){
+  const daily = $('th-mode').value==='daily', n = +$('th-n').value || 2, who = $('th-who').value.trim(), ban = $('th-tone').value==='ban', first4 = $('th-first4').checked;
+  const lines = $('th-items').value.split('\n').map(l => l.trim()).filter(Boolean).slice(0,10);
+  let items;
+  if(daily){ items = lines.map(l => ({name:l})); if(!items.length) items = [{name:'(글감 없음 · 요일·날씨·계절에서 골라 써라)'}]; }
+  else { items = lines.map(l => l.split('|').map(x => x.trim())).map(x => /^https?:\/\//.test(x[0]) ? {name:'', link:x[0], feat:x.slice(1).join(' ')} : {name:x[0], link:x[1]||'', feat:x.slice(2).join(' ')});
+    if(thImgs.length && !items.length) items = [{name:'', link:'', feat:''}];
+    if(!items.length){ setStatus('th-status','물건 사진을 넣거나, 상품 이름을 한 줄에 하나씩 적어 주세요.','err'); return; } }
+  const KIND = {mix:'써 본 후기형·문제 해결형·모음형을 골고루 섞어서', friend:'써 본 후기형("나 요즘 이거 쓰는데 이게 좋더라" 하듯이 · "사세요" 금지)', problem:'문제 해결형(첫 줄에 누구나 겪는 불편을 짚고, 이걸로 해결된다고)', list:'모음형("○○할 때 쓸 만한 것" 식으로, 이 상품을 그중 하나로)'}[$('th-kind').value];
+  await runBusy('th-go','th-status', async () => {
+    setStatus('th-status','⏳ 인공지능이 스레드 글을 쓰는 중입니다');
+    const prompt = daily ? `너는 스레드(Threads)에 일상 글을 올리는 사람이다. 아래 글감마다 글을 ${n}개씩 써라. 링크·상품 이야기는 절대 넣지 마라.
+[쓰는 사람] ${who || '평범한 생활인'} — 이 사람이 실제로 말하는 듯한 ${ban?'편한 반말':'부드러운 존댓말'}.
+[모양] 2~4줄. 혼잣말보다 사람들이 댓글로 한마디 하고 싶어지게: 선택지를 주거나("국밥이랑 샐러드 중에 뭐 먹지") 공감 질문으로 끝내라. 해시태그 금지, 이모지 0~1개.
+${first4 ? '[첫 줄 4가지] 글마다 다른 첫 줄 후보 4개도 함께: 내 상황으로 시작 / 질문으로 시작 / 숫자 넣기 / 솔직한 한마디.' : ''}
+[글감]
+${items.map((x,i) => `${i+1}. ${x.name}`).join('\n')}
+JSON만: {"posts":[{"item":1,"text":"글"${first4?',"firsts":["","","",""]':''}}]}`
+    : `너는 스레드(Threads)에 제휴 상품 글을 올리는 사람이다. ${thImgs.length ? '함께 넣은 사진은 내가 직접 찍은 물건 사진이다. 사진을 보고 무슨 물건인지 알아보고, 사진에 보이는 특징(모양·질감·버튼 등)을 글에 살려라. ' : ''}아래 상품마다 글을 ${n}개씩 써라.
+[글 느낌] ${KIND}
+[쓰는 사람] ${who || '평범한 생활인'} — 이 사람이 실제로 말하는 듯한 ${ban?'편한 반말':'부드러운 존댓말'}. 광고 티 나는 말(최고, 강추, 대박 할인, 인생템, 무조건 사세요) 금지.
+[모양] 첫 줄이 제일 중요: 스크롤을 멈추게 하는 한 줄. 전체 3~5줄, 한 줄은 짧게. 이모지 0~2개. 해시태그 금지(스레드는 주제 하나만 고름).
+[지킬 것] 상품 특징은 적어 준 것·사진에 보이는 것·누구나 아는 사실만. 효능·수치·의학적 효과를 지어내지 마라. 써 본 기간·경험을 지어내지 마라("좋았던 점"을 적어 준 경우만 그 경험을 써라). 링크와 수수료 문구는 글에 넣지 마라(따로 붙인다). 같은 상품의 글끼리 첫 줄과 각도가 달라야 한다.
+${first4 ? '[첫 줄 4가지] 글마다 다른 첫 줄 후보 4개도 함께: 내 상황으로 시작 / 질문으로 시작 / 숫자 넣기 / 솔직한 한마디(아쉬운 점 먼저).' : ''}
+[이어지는 칸] 글마다 링크 앞에 붙일 자연스러운 한마디도 써라(예: "물어보는 분들 많아서 링크 남겨 둘게"). 글마다 조금씩 다르게.
+${thImgs.length ? '[물건 이름] 사진 속 물건을 쿠팡에서 찾을 때 넣을 검색어(물건 종류 + 특징, 상표가 보이면 상표)를 짧게 적어라.' : ''}
+[상품]
+${items.map((x,i) => `${i+1}. ${x.name || '(사진 속 물건)'}${x.feat ? ' — 내가 써 보고 좋았던 점: ' + x.feat : ''}`).join('\n')}
+JSON만: {"posts":[{"item":1,"text":"글","tail":"이어지는 칸 한마디"${first4?',"firsts":["","","",""]':''}${thImgs.length?',"search":"쿠팡 검색어"':''}}]}`;
+    const parts = [{text:prompt}];
+    if(!daily) thImgs.forEach(x => parts.push({inlineData:{mimeType:'image/jpeg', data:x.data}}));
+    const r = parseJSON(await askAI(parts, {json:true, temp:0.95}));
+    thLast = (r.posts||[]).map(x => { const it = items[(+x.item||1)-1] || items[0]; const body = String(x.text||'').trim(); if(!body) return null;
+      return daily ? {name:it.name, main:body, tail:'', firsts:x.firsts||[]} :
+        {name: it.name || x.search || '사진 속 물건', search:x.search||'', main: thAd(it.link) + '\n\n' + body, tail: String(x.tail||'궁금해하는 분들 있을까 봐 링크 남겨 둘게').trim() + (it.link ? '\n👉 ' + it.link : '\n👉 [여기에 내 쿠팡 파트너스 링크 붙이기]'), firsts:x.firsts||[], ad:thAd(it.link), body}; }).filter(Boolean);
+    if(!thLast.length) throw new Error('글이 오지 않았습니다. 한 번 더 눌러 주세요.');
+    renderThreads();
+    setStatus('th-status','✅ 글 ' + thLast.length + '개를 썼습니다.' + (daily ? ' 하루 2개쯤 나눠서 올리세요.' : ' 본문은 글칸에, 이어지는 칸은 「스레드에 추가」 칸에 붙여 넣으세요.'),'ok');
+  });
+}
+function thUseFirst(i,j){ const x = thLast[i]; if(!x || !x.firsts[j]) return; const ls = (x.body||x.main).split('\n'); ls[0] = x.firsts[j]; const nb = ls.join('\n'); if(x.ad){ x.body = nb; x.main = x.ad + '\n\n' + nb; } else x.main = nb; renderThreads(); }
+function renderThreads(){
+  $('th-result').innerHTML = thLast.map((x,i) => `<h4 style="margin:16px 0 4px">${i+1}. ${esc(x.name)}${x.search ? ' <small style="font-weight:normal;color:var(--sub)">· 쿠팡에서 찾을 말: <b>' + esc(x.search) + '</b> <button class="small sub" onclick="copyText(thLast['+i+'].search,this)">복사</button></small>' : ''}</h4>
+    <div style="font-size:14px;color:var(--sub)">① 본문 (스레드 글칸에)</div><div class="out">${esc(x.main)}</div>
+    <button class="small" style="margin-top:6px" onclick="copyText(thLast[${i}].main,this)">📋 본문 복사</button>
+    ${x.tail ? `<div style="font-size:14px;color:var(--sub);margin-top:10px">② 이어지는 칸 (「스레드에 추가」를 눌러 생긴 아래 칸에)</div><div class="out">${esc(x.tail)}</div><button class="small" style="margin-top:6px" onclick="copyText(thLast[${i}].tail,this)">📋 이어지는 칸 복사</button>` : ''}
+    ${(x.firsts||[]).filter(Boolean).length ? `<div style="font-size:14px;color:var(--sub);margin-top:10px">첫 줄 바꿔 보기 (누르면 본문 첫 줄이 바뀝니다)</div>` + x.firsts.map((f,j) => f ? `<button class="small sub" style="margin:4px 4px 0 0;text-align:left" onclick="thUseFirst(${i},${j})">${['🙋 내 상황','❓ 질문','🔢 숫자','😅 솔직'][j]||'✍️'} · ${esc(f)}</button>` : '').join('') : ''}`).join('') +
+    `<div class="btns"><button class="sub" onclick="download('스레드_글.txt', thLast.map((x,i)=>'['+(i+1)+'] '+x.name+'\\n'+x.main+(x.tail?'\\n--- 이어지는 칸 ---\\n'+x.tail:'')).join('\\n\\n────────\\n\\n'), 'text/plain')">💾 모두 글 파일로 받기</button></div>`;
+}
+
+/* ================= 방 소개글 ================= */
+async function makeRoomText(){
+  const o = {type:$('r-type').value, guest:$('r-guest').value, near:$('r-near').value.trim(), lang:$('r-lang').value, items:$('r-items').value.trim(), perks:$('r-perks').value.trim()};
+  if(!o.items && !o.near){ setStatus('r-status','방에 있는 것이나 가까운 곳 중 하나는 적어 주세요.','err'); return; }
+  const ln = LANG_NAMES[o.lang] || '영어';
+  await runBusy('r-go','r-status', async () => {
+    setStatus('r-status','⏳ 인공지능이 소개글을 쓰는 중입니다');
+    const prompt = `너는 숙소 사이트에 방을 올려 주는 전문가다.
+[방 종류] ${o.type}
+[손님] ${o.guest}
+[가까운 곳] ${o.near || '모름'}
+[방에 있는 것] ${o.items || '모름'}
+[좋은 점·꾸민 느낌] ${o.perks || '없음'}
+[지킬 것] 없는 시설은 지어내지 마라. 과장 금지. ${o.guest.includes('교환학생') ? '장기 거주 학생이 원하는 공부·생활·교통·안전을 중심으로. 침구(이불)를 주는 것처럼 쓰지 마라.' : ''}
+title과 description, rules는 오직 ${ln}로만 쓰고 다른 나라 말을 섞지 마라. 나머지는 쉬운 한국어.
+JSON 하나만 답해라:
+{"title":"숙소 제목 (짧고 끌리게)","description":"방 소개글 (5~8줄)","description_ko":"소개글의 한국어 뜻","rules":"이용 안내 3~5줄 (공과금 따로, 조용히 지내기 등)","rules_ko":"이용 안내의 한국어 뜻",
+ "photo_prompt":"챗GPT·제미나이에 방 사진과 함께 넣을 한국어 보정 명령문 (방 구조·가구 위치는 절대 바꾸지 말고, 밝고 화사하고 아늑하게, 손님 특성 반영)",
+ "photo_tips":["방 사진 찍을 때 요령 4~5개 (구조가 잘 보이게, 책상과 아늑함, 넓어 보이게 등)"]}`;
+    const r = parseJSON(await askAI([{text:prompt}], {json:true, temp:0.7}));
+    setStatus('r-status','✅ 다 됐습니다. 필요한 것을 복사해 쓰세요.','ok');
+    const blk = (t, body, ko) => `<h3 style="margin-top:14px">${t}</h3><div class="out">${esc(body)}</div>${ko?'<small style="color:#2f6fde;display:block;margin-top:4px">뜻: '+esc(ko)+'</small>':''}
+      <button class="small" style="margin-top:8px" onclick="copyText(this.parentNode.querySelectorAll('.out')[${'IDX'}].textContent,this)">📋 복사</button>`;
+    const items = [['🏷 숙소 제목', r.title, ''], ['📝 방 소개글', r.description, r.description_ko], ['📌 이용 안내', r.rules, r.rules_ko], ['📷 사진 보정 명령문 (사진과 함께 붙여 넣기)', r.photo_prompt, '']];
+    $('r-result').innerHTML = items.map((x,i) => blk(x[0], x[1], x[2]).replace('IDX', i)).join('') +
+      ((r.photo_tips||[]).length ? '<div class="note" style="margin-top:14px">📷 <b>사진 찍는 요령</b><br>· ' + r.photo_tips.map(esc).join('<br>· ') + '</div>' : '');
+  });
+}
+
+/* ================= 손님 자동 메시지 ================= */
+async function makeGuestMsgs(){
+  const o = {type:$('r-type').value, guest:$('r-guest').value, near:$('r-near').value.trim(), lang:$('r-lang').value, items:$('r-items').value.trim(),
+             cin:$('r-in').value.trim(), cout:$('r-out').value.trim()};
+  const ln = LANG_NAMES[o.lang] || '영어';
+  await runBusy('r-msg','r-status', async () => {
+    setStatus('r-status','⏳ 인공지능이 손님 메시지를 쓰는 중입니다');
+    const prompt = `너는 숙소 호스트를 돕는 비서다. 숙소 앱의 '예약 시점별 자동 메시지' 칸에 넣을 글 5개를 써라.
+[숙소] ${o.type} / [손님] ${o.guest} / [가까운 곳] ${o.near||'모름'} / [방에 있는 것] ${o.items||'모름'}
+[체크인] ${o.cin||'(비워 둠: [체크인 시간]으로 표시)'} / [체크아웃] ${o.cout||'(비워 둠: [체크아웃 시간]으로 표시)'}
+[지킬 것] 따뜻하고 짧게. 모르는 정보(비밀번호, 주소, 와이파이)는 지어내지 말고 [현관 비밀번호], [와이파이 이름] 처럼 칸으로 남겨라.
+message는 오직 ${ln}로만 쓰고 다른 나라 말을 섞지 마라. when과 meaning_ko는 쉬운 한국어.
+JSON 하나만 답해라: {"messages":[{"when":"보내는 때 (예: 예약 확정 바로)","message":"메시지","meaning_ko":"한국어 뜻"}]}
+5개 순서: 예약 확정 바로 / 체크인 전날 (오는 길·입실 방법) / 체크인 당일 저녁 (불편한 점 없는지) / 체크아웃 전날 (퇴실 안내) / 체크아웃 뒤 (감사·후기 부탁).`;
+    const r = parseJSON(await askAI([{text:prompt}], {json:true, temp:0.6}));
+    const ms = r.messages || [];
+    setStatus('r-status','✅ 메시지 5종을 만들었습니다. 숙소 앱 자동 메시지 칸에 붙여 넣으세요.','ok');
+    $('r-result').innerHTML = ms.map((m,i) => `<h3 style="margin-top:14px">💬 ${i+1}. ${esc(m.when)}</h3><div class="out">${esc(m.message)}</div>
+      <small style="color:#2f6fde;display:block;margin-top:4px">뜻: ${esc(m.meaning_ko)}</small>
+      <button class="small" style="margin-top:8px" onclick="copyText(this.parentNode.querySelectorAll('.out')[${i}].textContent,this)">📋 복사</button>`).join('');
+  });
+}
+
+/* ================= 해외 판매 상품 글 ================= */
+async function makeShopText(){
+  const o = {brand:$('g-brand').value.trim(), item:$('g-item').value.trim(), spec:$('g-spec').value.trim(), ship:$('g-ship').value.trim(), from:$('g-from').value.trim(), lang:$('g-lang').value};
+  if(!o.item){ setStatus('g-status','상품을 먼저 적어 주세요.','err'); return; }
+  const ln = LANG_NAMES[o.lang] || '일본어';
+  await runBusy('g-go','g-status', async () => {
+    setStatus('g-status','⏳ 인공지능이 상품 글을 쓰는 중입니다');
+    const prompt = `너는 한국 상품을 해외(주로 일본) 직구 사이트에 올리는 판매자를 돕는 비서다.
+[브랜드] ${o.brand||'모름'} / [상품] ${o.item} / [색·사이즈·소재] ${o.spec||'모름'} / [발송 기간] ${o.ship||'모름'} / [구매처] ${o.from||'모름'}
+[지킬 것] 받은 정보만 써라. 모르는 정보는 지어내지 말고 [사이즈 표], [발송일]처럼 빈칸으로 남겨라. 정품이라는 말은 구매처 정보가 있을 때만, 그 구매처 그대로 써라. 공식 판매처·연예인 착용 같은 말은 쓰지 마라. 공손하고 짧게.
+title_en은 영어, title_local·comment·reply_stock·reply_ship은 오직 ${ln}로만 쓰고 다른 나라 말을 섞지 마라. *_ko 칸은 한국어 뜻, tips는 쉬운 한국어.
+JSON 하나만:
+{"title_en":"짧은 영어 상품명 (40자 안쪽)","title_local":"짧은 ${ln} 상품명","title_ko":"뜻",
+ "comment":"상품 설명 틀 — 1) 구매 전 꼭 읽어 주세요 2) 발송 절차·기간 3) 정품 안내 4) 구성품 안내, 네 덩어리로","comment_ko":"뜻",
+ "reply_stock":"재고 문의 답장","reply_stock_ko":"뜻","reply_ship":"배송 문의 답장","reply_ship_ko":"뜻",
+ "tips":["올릴 때 주의할 점 3~4개 (다른 회사 사진을 함부로 쓰지 말 것, 가품 절대 금지, 사진은 1:1로 자르기 등)"]}`;
+    const r = parseJSON(await askAI([{text:prompt}], {json:true, temp:0.5}));
+    setStatus('g-status','✅ 다 됐습니다. 필요한 것을 복사해 쓰세요.','ok');
+    const items = [['🏷 영어 상품명', r.title_en, ''], ['🏷 '+ln+' 상품명', r.title_local, r.title_ko], ['📝 상품 설명 틀 (한 번 만들어 계속 붙여 쓰기)', r.comment, r.comment_ko],
+                   ['💬 "재고 있나요?" 답장', r.reply_stock, r.reply_stock_ko], ['💬 "언제 와요?" 답장', r.reply_ship, r.reply_ship_ko]];
+    $('g-result').innerHTML = items.map((x,i) => `<h3 style="margin-top:14px">${x[0]}</h3><div class="out">${esc(x[1])}</div>${x[2]?'<small style="color:#2f6fde;display:block;margin-top:4px">뜻: '+esc(x[2])+'</small>':''}
+      <button class="small" style="margin-top:8px" onclick="copyText(this.parentNode.querySelectorAll('.out')[${i}].textContent,this)">📋 복사</button>`).join('') +
+      ((r.tips||[]).length ? '<div class="note" style="margin-top:14px">⚠️ <b>올릴 때 주의</b><br>· ' + r.tips.map(esc).join('<br>· ') + '</div>' : '');
+  });
+}
+
+/* ================= 쇼핑몰 상품 도우미 ================= */
+async function makeMallText(){
+  const o = {item:$('k-item').value.trim(), brand:$('k-brand').value.trim(), main:$('k-main').value.trim(), sub:$('k-sub').value.trim(), perk:$('k-perk').value.trim()};
+  if(!o.item){ setStatus('k-status','상품을 먼저 적어 주세요.','err'); return; }
+  await runBusy('k-go','k-status', async () => {
+    setStatus('k-status','⏳ 인공지능이 상품 글을 쓰는 중입니다');
+    const prompt = `너는 쿠팡·스마트스토어 셀러를 돕는 상품 기획 비서다.
+[상품] ${o.item} / [브랜드] ${o.brand||'없음'} / [핵심 검색 낱말] ${o.main||o.item} / [세부 낱말] ${o.sub||'없음'} / [좋은 점] ${o.perk||'모름'}
+[지킬 것] 받은 정보만 써라. 리뷰 수·판매 순위·인증·효과 수치는 지어내지 마라. 쉬운 한국어.
+- 대표 사진을 인공지능으로 만든다면 실제 상품과 색·크기·모양이 똑같아야 한다는 점, KC 인증이 필요할 수 있는 상품(전기·충전·어린이용품 등)이면 인증 여부를 꼭 확인하라는 점을 tips에 넣어라.
+- 상품명은 "브랜드 → 꾸미는 말 → 세부 낱말 → 핵심 낱말" 순서로, 짧고 잘 읽히게 (특수문자·같은 낱말 반복 금지).
+- 대표 사진 문구는 사진 위에 얹을 아주 짧은 글 (10자 안팎).
+- 상세 페이지는 위에서 아래로 보는 순서대로 6~8칸 (각 칸에 무엇을 보여 줄지와 넣을 문구).
+- 체험단 모집 글: 블로그 체험단 사이트에 올릴 글. 받는 것(상품 무료 제공 등), 해야 할 것(사진 몇 장·사용 후기), 그리고 "후기 글 맨 위에 '업체로부터 상품을 무료로 제공받아 작성했습니다'처럼 협찬을 꼭 밝혀야 한다"는 내용을 반드시 넣어라. 좋은 후기만 써 달라는 요구는 하지 마라.
+JSON 하나만:
+{"titles":["상품명 3개"],"thumbs":["대표 사진 문구 3개"],"detail":[{"part":"칸 이름","show":"보여 줄 것","copy":"넣을 문구"}],"review_post":"체험단 모집 글","tips":["주의할 점 3개"]}`;
+    const r = parseJSON(await askAI([{text:prompt}], {json:true, temp:0.6}));
+    setStatus('k-status','✅ 다 됐습니다. 필요한 것을 복사해 쓰세요.','ok');
+    const list = (t, arr) => `<h3 style="margin-top:14px">${t}</h3>` + (arr||[]).map(x => `<div class="list-item"><span>${esc(x)}</span><button class="small" onclick="copyText(this.previousElementSibling.textContent,this)">📋 복사</button></div>`).join('');
+    const detail = (r.detail||[]).map((d,i) => `<tr><td><b>${i+1}. ${esc(d.part)}</b></td><td>${esc(d.show)}</td><td>${esc(d.copy)}</td></tr>`).join('');
+    $('k-result').innerHTML = list('🏷 상품명 (잘 읽히는 순서)', r.titles) + list('🖼 대표 사진 문구 (눌러 보고 싶게)', r.thumbs) +
+      `<h3 style="margin-top:14px">📄 상세 페이지 순서 (사고 싶게)</h3><div style="overflow-x:auto"><table><tr><th>칸</th><th>보여 줄 것</th><th>넣을 문구</th></tr>${detail}</table></div>
+       <h3 style="margin-top:14px">📣 블로그 체험단 모집 글</h3><div class="out">${esc(r.review_post||'')}</div>
+       <button class="small" style="margin-top:8px" onclick="copyText(this.previousElementSibling.textContent,this)">📋 복사</button>` +
+      ((r.tips||[]).length ? '<div class="note" style="margin-top:14px">⚠️ <b>주의</b><br>· ' + r.tips.map(esc).join('<br>· ') + '</div>' : '');
+  });
+}
+
+/* ================= 현수막·전단 문구 ================= */
+async function makeBanner(){
+  const o = {type:$('b-type').value.trim(), name:$('b-name').value.trim(), date:$('b-date').value.trim(), contact:$('b-contact').value.trim(), perk:$('b-perk').value.trim()};
+  if(!o.type){ setStatus('b2-status','가게 종류를 먼저 적어 주세요.','err'); return; }
+  await runBusy('b-go','b2-status', async () => {
+    setStatus('b2-status','⏳ 인공지능이 현수막 문구를 쓰는 중입니다');
+    const prompt = `너는 동네 가게 오픈·모집 홍보물을 쓰는 카피라이터다.
+[가게 종류] ${o.type} / [이름] ${o.name||'[가게 이름]'} / [오픈일·모집 기간] ${o.date||'[오픈일]'} / [연락처·위치] ${o.contact||'[연락처]'} / [혜택·좋은 점] ${o.perk||'모름'}
+[지킬 것] 받은 정보만 써라. 할인율·혜택·날짜를 지어내지 말고 없으면 [ ] 빈칸으로. "최저가", "1등", "합격 보장" 같은 확인 안 되는 말 금지. 쉬운 한국어.
+- 현수막: 지나가는 차·사람이 2초 안에 읽게, 큰 줄은 12자 안팎, 작은 줄 하나.
+- 전단: 앞면(눈길 끄는 제목·혜택·사진 자리)과 뒷면(자세한 안내·약도·연락처·QR 자리) 구성.
+- 사전 예약 받을 때 물어볼 것: 이름·연락처 말고도 이 가게에 꼭 필요한 것 (개인정보는 꼭 필요한 것만, 받은 정보를 어디에 쓰는지 알리라는 안내 포함).
+JSON 하나만:
+{"banners":[{"big":"큰 줄","small":"작은 줄"}],"flyer_front":"전단 앞면 구성과 문구","flyer_back":"전단 뒷면 구성과 문구","signup":["사전 예약 때 물어볼 것"],"tips":["주의할 점 3개 (현수막은 지정 게시대나 내 가게 건물에만 걸기 등)"]}
+banners는 3개.`;
+    const r = parseJSON(await askAI([{text:prompt}], {json:true, temp:0.7}));
+    setStatus('b2-status','✅ 다 됐습니다. 필요한 것을 복사해 쓰세요.','ok');
+    $('b-result').innerHTML = `<h3 style="margin-top:14px">📢 현수막 문구</h3>` + (r.banners||[]).map(b => `<div class="list-item"><div><b style="font-size:22px">${esc(b.big)}</b><br><span>${esc(b.small)}</span></div>
+        <button class="small" onclick="copyText(${esc(JSON.stringify((b.big||'')+'\n'+(b.small||'')))},this)">📋 복사</button></div>`).join('') +
+      `<h3 style="margin-top:14px">📄 전단 앞면</h3><div class="out">${esc(r.flyer_front||'')}</div><button class="small" style="margin-top:8px" onclick="copyText(this.previousElementSibling.textContent,this)">📋 복사</button>
+       <h3 style="margin-top:14px">📄 전단 뒷면</h3><div class="out">${esc(r.flyer_back||'')}</div><button class="small" style="margin-top:8px" onclick="copyText(this.previousElementSibling.textContent,this)">📋 복사</button>
+       <h3 style="margin-top:14px">📝 사전 예약 받을 때 물어볼 것</h3><div class="out">· ${(r.signup||[]).map(esc).join('\n· ')}</div>` +
+      ((r.tips||[]).length ? '<div class="note" style="margin-top:14px">⚠️ <b>주의</b><br>· ' + r.tips.map(esc).join('<br>· ') + '</div>' : '');
+  });
+}
+
+/* ================= 작품집 ================= */
+function ytEmbed(u){
+  u = u.trim(); let id = '';
+  let m = u.match(/youtu\.be\/([\w-]{6,})/) || u.match(/shorts\/([\w-]{6,})/) || u.match(/[?&]v=([\w-]{6,})/) || u.match(/embed\/([\w-]{6,})/);
+  if(m) id = m[1];
+  return id ? 'https://www.youtube.com/embed/' + id : '';
+}
+function makeFolio(){
+  const brand = $('f-brand').value.trim() || DB.settings.myName || '';
+  if(!brand){ setStatus('f-status','내 상호(이름)를 적어 주세요.','err'); return; }
+  const links = $('f-links').value.split('\n').map(ytEmbed).filter(Boolean);
+  const prices = ['f-p1','f-p2','f-p3'].map(i => $(i).value.trim()).filter(Boolean);
+  const contact = $('f-contact').value.trim() || DB.settings.myPhone || '';
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(brand)} - 인공지능 광고 숏폼</title>
+<style>body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#faf8f3;color:#222}
+.hero{background:linear-gradient(135deg,#e8553f,#f29b30);color:#fff;text-align:center;padding:60px 20px}
+.hero h1{font-size:40px;margin:0 0 10px}.hero p{font-size:20px;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:30px 20px}h2{font-size:28px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.grid iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:14px;background:#000}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.price div{background:#fff;border:2px solid #eee;border-radius:16px;padding:24px;text-align:center;font-size:20px;font-weight:bold}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;text-align:center}
+.steps div{background:#fff;border-radius:14px;padding:18px;border:1px solid #eee}
+.contact{background:#222;color:#fff;text-align:center;padding:40px 20px;font-size:22px}
+small{color:#888}</style></head><body>
+<div class="hero"><h1>${esc(brand)}</h1><p>${esc($('f-intro').value.trim() || '사장님 대신 인공지능으로 광고 숏폼을 만들어 드립니다')}</p></div>
+<div class="wrap">
+${links.length ? '<h2>🎬 만든 작품</h2><div class="grid">' + links.map(l => '<iframe src="'+l+'" allowfullscreen loading="lazy"></iframe>').join('') + '</div>' : ''}
+<h2>✅ 이렇게 진행합니다</h2>
+<div class="steps"><div><b>1. 상담</b><br>제품 사진과 원하는 느낌만 알려 주세요</div><div><b>2. 기획</b><br>대본·장면을 먼저 보여 드립니다</div><div><b>3. 제작</b><br>인공지능 모델·연기·편집·자막까지</div><div><b>4. 전달</b><br>수정 2회 무료</div></div>
+${prices.length ? '<h2>💰 가격</h2><div class="price">' + prices.map(p => '<div>'+esc(p)+'</div>').join('') + '</div>' : ''}
+<p style="text-align:center;margin-top:30px"><small>※ 모든 영상은 인공지능으로 제작되며, 업로드 시 인공지능 생성 표시를 권장합니다.</small></p>
+</div>
+<div class="contact">📞 문의 · ${esc(contact)}</div>
+</body></html>`;
+  download(brand.replace(/[\\/:*?"<>|]/g,'') + '_작품집.html', html, 'text/html');
+  setStatus('f-status', '✅ 작품집 파일을 받았습니다. 받은 파일을 두 번 누르면 열립니다.' + (links.length ? '' : ' (작품 주소가 없어서 영상 칸은 빠졌습니다)'), 'ok');
+}
+
+/* ================= 설정·백업 ================= */
+function fillSettings(){
+  const s = DB.settings;
+  $('s-key').value = s.apiKey;
+  if(![...$('s-model').options].some(o => o.value===s.model)){ const op=document.createElement('option'); op.value=s.model; op.textContent=koModel(s.model); $('s-model').appendChild(op); }
+  $('s-model').value = s.model;
+  $('s-modelnow').textContent = s.resolved ? '지금 쓰는 종류: ' + koModel(s.resolved) : ''; $('s-myname').value = s.myName;
+  $('s-myphone').value = s.myPhone; $('s-bank').value = s.bank; $('s-price').value = s.price || '';
+}
+function saveSettings(){
+  Object.assign(DB.settings, {apiKey:$('s-key').value.trim(), model:$('s-model').value || 'auto',
+    myName:$('s-myname').value.trim(), myPhone:$('s-myphone').value.trim(), bank:$('s-bank').value.trim(), price:+$('s-price').value || 0});
+  saveDB(); setStatus('s-status','✅ 저장했습니다.','ok'); setStatus('s-status2','✅ 저장했습니다.','ok');
+}
+async function testKey(){
+  saveSettings();
+  await runBusy('s-test','s-status', async () => {
+    setStatus('s-status','⏳ 시험하는 중입니다');
+    const t = await askAI([{text:'"연결 성공"이라고만 답해.'}], {temp:0});
+    setStatus('s-status','✅ 잘 됩니다! 쓰는 종류: ' + koModel(DB.settings.model==='auto' ? DB.settings.resolved : DB.settings.model) + ' · 인공지능 답: ' + t.trim().slice(0,30), 'ok');
+    $('s-modelnow').textContent = '지금 쓰는 종류: ' + koModel(DB.settings.model==='auto' ? DB.settings.resolved : DB.settings.model);
+  });
+}
+function exportData(){
+  const copy = JSON.parse(JSON.stringify(DB)); copy.settings.apiKey = ''; // 열쇠는 백업에 넣지 않음
+  download('광고비서_백업_' + today() + '.json', JSON.stringify(copy, null, 1), 'application/json');
+  setStatus('b-status','✅ 백업 파일을 받았습니다. (인공지능 열쇠는 안전을 위해 빼고 저장했습니다)','ok');
+}
+function importData(inp){
+  const f = inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if(!d.customers || !d.orders || !d.works) throw 0;
+      if(!confirm('백업 파일로 바꿀까요? 지금 있는 손님·주문·작업이 백업 내용으로 바뀝니다.')) return;
+      const key = DB.settings.apiKey;
+      localStorage.setItem(STORE_KEY, JSON.stringify(d)); DB = loadDB();
+      if(!DB.settings.apiKey) DB.settings.apiKey = key; saveDB();
+      setStatus('b-status','✅ 백업을 불러왔습니다.','ok'); fillSettings();
+    }catch(e){ setStatus('b-status','❌ 광고비서 백업 파일이 아닙니다.','err'); }
+    inp.value = '';
+  };
+  r.readAsText(f);
+}
+
+/* ================= 처음 화면 ================= */
+function renderHome(){
+  const m = today().slice(0,7);
+  const paid = DB.orders.filter(o => o.status==='입금완료' && (o.paidDate||o.date).slice(0,7)===m).reduce((a,o)=>a+o.count*o.price,0);
+  $('homeStat').innerHTML = `<div><b>${DB.works.length}개</b><span>만든 광고 기획</span></div><div><b>${DB.customers.length}곳</b><span>손님 가게</span></div><div><b>${won(paid)}</b><span>이번 달 들어온 돈</span></div>`;
+  $('keyNote').style.display = DB.settings.apiKey ? 'none' : 'block';
+}
+
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  try{ localStorage.setItem('gwbs_theme', t); }catch(e){}
+  $('themeBtn').textContent = t==='dark' ? '☀️ 밝은 화면' : '🌙 어두운 화면';
+}
+function toggleTheme(){ setTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark'); }
+(function(){ let t='light'; try{ t = localStorage.getItem('gwbs_theme') || 'light'; }catch(e){} setTheme(t); })();
+$('p-format').addEventListener('change', toggleAreaBox);
+if(EMBED){ document.body.classList.add('embed'); try{ parent.postMessage({type:'mp2-dark-ask'}, '*'); }catch(e){} }
+renderTemplates();
+fillPlanSelects();
+fillPrevSelect();
+/* 8.05: 롱폼을 고르면 장면 수 칸 대신 「저절로 (약 ○장면)」 */
+function lenSync(){ try{ const L=+$('p-len').value||30, sel=$('p-scenes'), box=$('p-scenesAuto'); if(!sel||!box) return;
+  if(L>=120){ const eps=L>=600?6:L>=300?4:3, n=Math.max(7,Math.min(12,Math.round(L/eps/8))); box.textContent='저절로 (약 '+(eps*n)+'장면 · 이야기 '+eps+'편)'; box.style.display='block'; sel.style.display='none'; }
+  else { box.style.display='none'; sel.style.display=''; } }catch(e){} }
+$('p-len').addEventListener('change', lenSync);
+{ const _ffw = fillFromWork; fillFromWork = function(w){ const r = _ffw.apply(this, arguments); lenSync(); return r; }; }
+restoreDraft();
+lenSync();
+try{ anRestore(); }catch(e){}
+{ let _anT=null; const pn=$('p-name'); if(pn) pn.addEventListener('input', () => { clearTimeout(_anT); _anT=setTimeout(anRestore, 400); });
+  const _ffw2 = fillFromWork; fillFromWork = function(w){ const r = _ffw2.apply(this, arguments); try{ anRestore(); }catch(e){} return r; }; }
+document.addEventListener('input', e => { if(e.target.closest && e.target.closest('#s-plan,#s-copy,#s-sales')) saveDraft(); });
+document.addEventListener('change', e => { if(e.target.closest && e.target.closest('#s-plan,#s-copy,#s-sales')) saveDraft(); });
+renderHome();
+</script>
+</body>
+</html>
