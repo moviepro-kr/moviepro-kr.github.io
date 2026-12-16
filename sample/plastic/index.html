@@ -81,19 +81,36 @@ footer{background:#1d1a16;color:#a39782;padding:44px 0 110px;font-size:14px;line
  .pi::before{inset:-10px 10px 10px -10px}.dc{grid-template-columns:1fr 1.2fr;gap:16px}.dt b{font-size:26px;margin:4px 0 8px}.dt ul{font-size:13.5px;line-height:1.7}
  .ci,form{padding:30px 22px}.fx{display:none}.mb{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40}
  .mb a{padding:17px 0;text-align:center;font-weight:800;font-size:16px}.mb .k{background:#fee500;color:#3c1e1e}.mb .r{background:var(--g);color:#fff}.vid{outline-offset:6px}.vf span{bottom:20px}.vcov i{width:74px;height:74px}}
+
+.hw{padding:26px 24px 0;max-width:1340px;margin:0 auto}.slog{text-align:center;font:600 clamp(34px,5.4vw,70px) "Cormorant Garamond",serif;margin:0 0 22px;letter-spacing:.01em;color:var(--dk)}.slog b{color:var(--g);font-weight:600}
+.hw .hero{border-radius:30px;height:calc(100vh - 260px);min-height:480px;max-height:640px}
+.cap{text-align:left;left:7%;right:auto;max-width:600px}.cap .bb{justify-content:flex-start}
+.sl .cap{opacity:0;transition:opacity .4s}.sl.on .cap{opacity:1;transition:opacity .9s .6s}
+.sl::after{background:linear-gradient(90deg,rgba(43,38,32,.62),rgba(43,38,32,.1) 70%)}
+.dots{justify-content:flex-start;left:7%}
+.story{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;text-align:left}
+.sc{position:relative;border-radius:22px;overflow:hidden}.sc img{width:100%;aspect-ratio:6/7;object-fit:cover;transition:transform .8s}.sc:hover img{transform:scale(1.05)}
+.sc div{position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,38,32,.8),rgba(43,38,32,.05) 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff}
+.sc span{font:600 46px "Cormorant Garamond",serif;line-height:1}.sc p{margin:8px 0 0;font-size:15.5px;line-height:1.55}
+.rb{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:40;background:#1d1a16;border-radius:40px;padding:14px 8px;display:grid;gap:4px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.rb a{display:grid;justify-items:center;gap:3px;color:#e6d6b6;font-size:11.5px;font-weight:700;padding:8px 4px;width:66px;text-align:center;border-radius:14px}.rb a:hover{background:rgba(255,255,255,.08)}
+.rb i{font-style:normal;font-size:18px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(236,217,176,.4);display:grid;place-items:center;color:#fff}
+.rb a:first-child i{background:#fee500;color:#3c1e1e;border:0}.rb .top i{background:var(--g);border:0}
+@media(max-width:1020px){.story{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.rb{display:none}.hw{padding:16px 12px 0}.hw .hero{height:560px;border-radius:20px}.cap{left:0;padding:0 22px}.dots{left:22px}.sl::after{background:linear-gradient(0deg,rgba(43,38,32,.75),rgba(43,38,32,.15))}.cap{top:auto;bottom:70px;transform:none}.sc span{font-size:36px}.sc p{font-size:14px}.sc div{padding:14px}}
 </style></head><body>
 <div class="demo">이 홈페이지는 <b>무비프로</b>가 만든 <b>견본</b>입니다. 병원 이름·의료진·연락처는 모두 예시입니다. <a href="/homepage/">우리 병원 홈페이지 맡기기 ›</a></div>
 <header><div class="w hd"><a class="logo" href="#"><b>라온벨 성형외과</b><span>RAONBELLE</span></a>
 <nav><a href="#proc" data-p="eye">눈 성형</a><a href="#proc" data-p="nose">코 성형</a><a href="#proc" data-p="lift">리프팅</a><a href="#doctors">의료진 소개</a><a href="#facility">시설 안내</a><a href="#consult">상담 예약</a></nav>
 <div class="hk"><a class="k" href="#consult">카카오톡 상담</a><a class="r" href="#consult">온라인 예약</a></div></div>
 <div class="mnav"><a href="#proc" data-p="eye">눈 성형</a><a href="#proc" data-p="nose">코 성형</a><a href="#proc" data-p="lift">리프팅</a><a href="#doctors">의료진</a><a href="#facility">시설</a><a href="#video">영상</a><a href="#consult">예약</a></div></header>
-<div class="hero"><div class="sl on"><img src="https://images.unsplash.com/photo-1781513144825-aa1e284c5950?w=1800&q=80&auto=format&fit=crop" alt=""><div class="cap">
+<div class="hw"><p class="slog"><b>D</b>esign <b>Y</b>our <b>O</b>wn <b>B</b>eauty</p><div class="hero"><div class="sl on"><img src="https://images.unsplash.com/photo-1781513144825-aa1e284c5950?w=1800&q=80&auto=format&fit=crop" alt=""><div class="cap">
 <span class="en">RAONBELLE PLASTIC SURGERY</span><h1>자연스러움이<br>가장 아름답습니다</h1><p>얼굴 전체의 균형을 먼저 보고, 나에게 어울리는 방향을 함께 찾습니다.</p><div class="bb"><a class="g" href="#consult">상담 예약</a><a class="o" href="#consult">카카오톡 상담</a></div></div></div><div class="sl"><img src="https://images.unsplash.com/photo-1581182815808-b6eb627a8798?w=1800&q=80&auto=format&fit=crop" alt=""><div class="cap">
 <span class="en">1:1 PRIVATE CONSULTATION</span><h1>원장이 직접 듣고<br>직접 설명합니다</h1><p>상담부터 수술, 회복까지 한 원장이 처음부터 끝까지 함께합니다.</p><div class="bb"><a class="g" href="#consult">상담 예약</a><a class="o" href="#consult">카카오톡 상담</a></div></div></div><div class="sl"><img src="https://images.unsplash.com/photo-1759262151080-e05ba1c6294f?w=1800&q=80&auto=format&fit=crop" alt=""><div class="cap">
-<span class="en">PRIVATE LOUNGE</span><h1>조용하고 편안한<br>개인 공간</h1><p>다른 분과 마주치지 않도록 상담실과 회복실을 따로 마련했습니다.</p><div class="bb"><a class="g" href="#consult">상담 예약</a><a class="o" href="#consult">카카오톡 상담</a></div></div></div><div class="dots"><button aria-label="1번" class=on><span>01</span></button><button aria-label="2번"><span>02</span></button><button aria-label="3번"><span>03</span></button></div></div>
-<div class="intro"><div class="w"><div class="line"></div><small>PHILOSOPHY</small><h2>바꾸는 것이 아니라<br><em>나다운 얼굴</em>을 찾는 일</h2>
+<span class="en">PRIVATE LOUNGE</span><h1>조용하고 편안한<br>개인 공간</h1><p>다른 분과 마주치지 않도록 상담실과 회복실을 따로 마련했습니다.</p><div class="bb"><a class="g" href="#consult">상담 예약</a><a class="o" href="#consult">카카오톡 상담</a></div></div></div><div class="dots"><button aria-label="1번" class=on><span>01</span></button><button aria-label="2번"><span>02</span></button><button aria-label="3번"><span>03</span></button></div></div></div>
+<div class="intro"><div class="w"><div class="line"></div><small>OUR STORY</small><h2>충분한 대화, 여유로운 상담으로<br><em>나다운 얼굴</em>을 찾습니다</h2>
 <p style="color:var(--mut);font-size:17px;line-height:1.8;margin:0">수술 전 충분한 상담과 정확한 진단, 그리고 회복까지 책임지는 진료를 약속합니다.</p>
-<div class="vals"><div><span class="num">01</span><b>원장 1:1 상담</b><p>상담한 원장이 수술과 회복까지 직접 봅니다.</p></div><div><span class="num">02</span><b>얼굴 균형 분석</b><p>부위 하나가 아니라 얼굴 전체 비율을 봅니다.</p></div><div><span class="num">03</span><b>회복 관리</b><p>수술 후 회복 일정과 주의 사항을 꼼꼼히 안내합니다.</p></div></div></div></div>
+<div class="story"><div class="sc"><img src="https://images.unsplash.com/photo-1759262151080-e05ba1c6294f?w=600&h=700&q=80&auto=format&fit=crop" alt="" loading="lazy"><div><span>01</span><p>긴장되는 첫 상담, 조용한 개인 상담실에서 편하게</p></div></div><div class="sc"><img src="https://images.unsplash.com/photo-1625134673337-519d4d10b313?w=600&h=700&q=80&auto=format&fit=crop" alt="" loading="lazy"><div><span>02</span><p>원장이 직접 듣고, 수술 내용을 충분히 설명합니다</p></div></div><div class="sc"><img src="https://images.unsplash.com/photo-1581182815808-b6eb627a8798?w=600&h=700&q=80&auto=format&fit=crop" alt="" loading="lazy"><div><span>03</span><p>얼굴 전체 균형을 보고 어울리는 방향을 찾습니다</p></div></div><div class="sc"><img src="https://images.unsplash.com/photo-1642658615608-c741da5a75a4?w=600&h=700&q=80&auto=format&fit=crop" alt="" loading="lazy"><div><span>04</span><p>수술 후 회복까지 일정에 맞춰 꼼꼼히 관리합니다</p></div></div></div></div>
 <section class="iv2" id="proc"><div class="w"><div class="st"><small>PROCEDURES</small><h2>진료 안내</h2><p>궁금한 부위를 눌러 보세요.</p></div><div class="ptab"><button data-p="eye" class=on><small>EYE</small>눈 성형</button><button data-p="nose"><small>NOSE</small>코 성형</button><button data-p="lift"><small>LIFTING</small>리프팅</button></div><div class="pp on" data-p="eye"><div class="pi"><img src="https://images.unsplash.com/photo-1627687579653-1a7eacb78c82?w=900&h=1100&q=80&auto=format&fit=crop" alt="눈 성형"><span>EYE</span></div>
 <div class="pt"><small>EYE</small><h3>또렷하지만 자연스러운 눈매</h3><p>눈꺼풀 두께, 눈 뜨는 힘, 얼굴형을 함께 살펴 쌍꺼풀 라인과 모양을 정합니다. 원하시는 느낌을 사진으로 같이 보며 상담합니다.</p><ul><li>쌍꺼풀 · 눈매 교정</li><li>눈밑 지방 재배치</li><li>상담 후 회복 기간 안내</li></ul><a class="g" href="#consult">눈 성형 상담 예약 ›</a></div></div><div class="pp" data-p="nose"><div class="pi"><img src="https://images.unsplash.com/photo-1527203561188-dae1bc1a417f?w=900&h=1100&q=80&auto=format&fit=crop" alt="코 성형"><span>NOSE</span></div>
 <div class="pt"><small>NOSE</small><h3>옆모습까지 고려한 코 라인</h3><p>이마, 입술, 턱과의 비율을 함께 보고 코 높이와 길이를 계획합니다. 숨쉬기 불편함이 있다면 기능 검사도 함께 진행합니다.</p><ul><li>콧대 · 코끝 성형</li><li>휜 코 · 기능 개선</li><li>얼굴 비율 분석 상담</li></ul><a class="g" href="#consult">코 성형 상담 예약 ›</a></div></div><div class="pp" data-p="lift"><div class="pi"><img src="https://images.unsplash.com/photo-1642658615608-c741da5a75a4?w=900&h=1100&q=80&auto=format&fit=crop" alt="리프팅"><span>LIFTING</span></div>
@@ -115,7 +132,7 @@ footer{background:#1d1a16;color:#a39782;padding:44px 0 110px;font-size:14px;line
 <footer><div class="w"><b>라온벨 성형외과</b> (견본)<br>대표원장 한지우 · 사업자등록번호 000-00-00000 · ○○시 ○○구 ○○대로 456, 7층 · 000-0000-0000<br>
 이 홈페이지는 무비프로가 만든 견본이며, 병원 이름·의료진·연락처·사진은 모두 예시입니다. 실제 병원 홈페이지는 의료광고 심의 기준에 맞춰 내용을 정리해 드립니다.<br>
 <a href="/homepage/" style="color:#ecd9b0;text-decoration:underline">무비프로 홈페이지 제작 보러 가기 ›</a></div></footer>
-<div class="fx"><a class="k" href="#consult">카톡<br>상담</a><a class="r" href="#consult">온라인<br>예약</a></div>
+<div class="rb"><a href="#consult"><i>💬</i>카톡 상담</a><a href="#consult"><i>📅</i>온라인 예약</a><a href="#video"><i>▶</i>병원 영상</a><a href="#facility"><i>✦</i>시설 안내</a><a href="#consult"><i>📍</i>오시는 길</a><a class="top" href="#"><i>↑</i>TOP</a></div>
 <div class="mb"><a class="k" href="#consult">카카오톡 상담</a><a class="r" href="#consult">온라인 예약</a></div>
 <script>
 const S=[...document.querySelectorAll('.sl')],D=[...document.querySelectorAll('.dots button')];let c=0,tm;

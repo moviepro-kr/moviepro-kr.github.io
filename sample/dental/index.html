@@ -92,6 +92,19 @@ footer{background:#0a1f3d;color:#9db3d3;padding:40px 0 110px;font-size:14px;line
  .fx{display:none}.mb{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.1)}
  .mb a{padding:16px 0;text-align:center;font-weight:900;font-size:16px}.mb .k{background:#fee500}.mb .r{background:var(--b);color:#fff}
  .vf span{bottom:22px}.vcov i{width:72px;height:72px}}
+
+.sl .tx{opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}.sl.on .tx{opacity:1;transform:none;transition:opacity .7s .5s,transform .7s .5s}
+.sp{display:grid;grid-template-columns:.8fr 2fr;gap:40px;align-items:center}.sph small{color:var(--b);font-weight:800;letter-spacing:.18em;font-size:14px}
+.sph h2{font-size:clamp(30px,3.6vw,44px);line-height:1.3;margin:12px 0 16px;color:var(--nv);letter-spacing:-.04em}.sph h2 em{font-style:normal;color:var(--b)}.sph p{color:var(--mut);font-size:16.5px;line-height:1.7}
+.spc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cd{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(11,43,85,.1)}
+.cd img{width:100%;aspect-ratio:5/4.4;object-fit:cover}.cd div{padding:20px 22px 24px;border-top:4px solid var(--b)}.cd span{color:var(--b);font-weight:900;font-size:15px}
+.cd b{display:block;font-size:21px;margin:4px 0 8px;color:var(--nv)}.cd p{margin:0;color:var(--mut);font-size:15px;line-height:1.6}
+.rb{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:40;background:#0b2b55;border-radius:40px;padding:14px 8px;display:grid;gap:4px;box-shadow:0 14px 34px rgba(11,43,85,.3)}
+.rb a{display:grid;justify-items:center;gap:3px;color:#cfe3ff;font-size:11.5px;font-weight:700;padding:8px 4px;width:66px;text-align:center;border-radius:14px}.rb a:hover{background:rgba(255,255,255,.1)}
+.rb i{font-style:normal;font-size:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff}
+.rb a:first-child i{background:#fee500;color:#3c1e1e}.rb .top i{background:var(--b)}
+@media(max-width:1100px){.sp{grid-template-columns:1fr}}
+@media(max-width:640px){.rb{display:none}.spc{grid-template-columns:1fr}.cd{display:grid;grid-template-columns:120px 1fr}.cd img{height:100%;aspect-ratio:auto}.cd div{border-top:0;border-left:4px solid var(--b);padding:16px}}
 </style></head><body>
 <div class="demo">이 홈페이지는 <b>무비프로</b>가 만든 <b>견본</b>입니다. 병원 이름·의료진·연락처는 모두 예시입니다. <a href="/homepage/">우리 병원 홈페이지 맡기기 ›</a></div>
 <div class="tb"><div class="w"><span>평일 09:30~20:00 (야간 진료)</span><span>토 09:30~14:00</span><span>☎ 000-0000-0000</span></div></div>
@@ -110,7 +123,9 @@ footer{background:#0a1f3d;color:#9db3d3;padding:40px 0 110px;font-size:14px;line
 <a class="qk" href="#reserve"><i>📅</i><div><b>진료 예약</b><span>원하는 날짜 선택</span></div></a>
 <a class="qk k" href="#reserve"><i>💬</i><div><b>카카오톡 상담</b><span>사진 보내고 상담</span></div></a>
 <a class="qk" href="#location"><i>📍</i><div><b>오시는 길</b><span>지하철역 3분 · 주차</span></div></a></div></div>
-<section id="treat"><div class="w"><div class="st"><small>TREATMENT</small><h2>진료 과목</h2><p>필요한 치료를 눌러 보세요.</p></div>
+<section id="special"><div class="w sp"><div class="sph"><small>WHY CLEAR SMILE</small><h2>치료를 경험하는<br>모든 순간이<br><em>편안하도록</em></h2><p>처음 오신 날부터 치료가 끝날 때까지, 맑은미소치과가 약속하는 세 가지입니다.</p></div>
+<div class="spc"><div class="cd"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=720&q=80&auto=format&fit=crop" alt="" loading="lazy"><div><span>01</span><b>체계적인 진단</b><p>3D 촬영과 구강 스캐너로 상태를 정확히 확인하고 화면으로 보여 드립니다.</p></div></div><div class="cd"><img src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?w=600&h=720&q=80&auto=format&fit=crop" alt="" loading="lazy"><div><span>02</span><b>충분한 설명</b><p>치료 방법·기간·비용을 치료 전에 먼저 설명드리고 동의 후 시작합니다.</p></div></div><div class="cd"><img src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?w=600&h=720&q=80&auto=format&fit=crop" alt="" loading="lazy"><div><span>03</span><b>편안한 공간</b><p>밝은 대기실과 개별 진료실에서 긴장하지 않고 진료받으실 수 있습니다.</p></div></div></div></div></section>
+<section class="alt" id="treat"><div class="w"><div class="st"><small>TREATMENT</small><h2>진료 과목</h2><p>필요한 치료를 눌러 보세요.</p></div>
 <div class="tabs"><button data-t="implant" class=on>임플란트</button><button data-t="ortho">치아교정</button><button data-t="cavity">충치치료</button></div><div class="tp on" data-t="implant"><div class="ti"><img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?w=900&h=700&q=80&auto=format&fit=crop" alt="임플란트"></div>
 <div class="tt"><span class="tn">임플란트</span><h3>빠진 치아 자리를 자연 치아처럼</h3><p>잇몸뼈 상태를 3D 촬영으로 먼저 확인하고, 뼈 양과 위치에 맞춰 식립 계획을 세웁니다. 수술 전 과정과 회복 기간을 미리 설명드립니다.</p><ul><li>3D 촬영으로 잇몸뼈 확인</li><li>식립 위치를 미리 계획</li><li>치료 후 정기 검진 안내</li></ul>
 <a class="b1" href="#reserve">임플란트 상담 예약 ›</a></div></div><div class="tp" data-t="ortho"><div class="ti"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=900&h=700&q=80&auto=format&fit=crop" alt="치아교정"></div>
@@ -118,7 +133,7 @@ footer{background:#0a1f3d;color:#9db3d3;padding:40px 0 110px;font-size:14px;line
 <a class="b1" href="#reserve">치아교정 상담 예약 ›</a></div></div><div class="tp" data-t="cavity"><div class="ti"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=900&h=700&q=80&auto=format&fit=crop" alt="충치치료"></div>
 <div class="tt"><span class="tn">충치치료</span><h3>작을 때 치료하면 덜 아프고 덜 깎습니다</h3><p>충치 크기에 맞춰 레진, 인레이, 크라운 중 알맞은 방법으로 치료합니다. 치료 전 화면으로 충치 위치를 보여 드립니다.</p><ul><li>화면으로 충치 위치 확인</li><li>크기에 맞는 치료 방법 안내</li><li>신경 치료 · 잇몸 치료</li></ul>
 <a class="b1" href="#reserve">충치치료 상담 예약 ›</a></div></div></div></section>
-<section class="alt" id="doctors"><div class="w"><div class="st"><small>DOCTORS</small><h2>의료진 소개</h2><p>과목별 원장이 직접 상담하고 진료합니다.</p></div><div class="docs"><div class="dc"><img src="https://images.unsplash.com/photo-1758691463582-11aea602cd4a?w=500&h=600&q=80&auto=format&fit=crop" alt="김도윤 대표원장" loading="lazy"><b>김도윤 대표원장</b><span>보존과 · 충치 · 신경 치료</span></div><div class="dc"><img src="https://images.unsplash.com/photo-1758600587839-56ba05596c69?w=500&h=600&q=80&auto=format&fit=crop" alt="이서연 원장" loading="lazy"><b>이서연 원장</b><span>교정과 · 투명 교정</span></div><div class="dc"><img src="https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=500&h=600&q=80&auto=format&fit=crop" alt="박하은 원장" loading="lazy"><b>박하은 원장</b><span>구강외과 · 임플란트</span></div></div></div></section>
+<section id="doctors"><div class="w"><div class="st"><small>DOCTORS</small><h2>의료진 소개</h2><p>과목별 원장이 직접 상담하고 진료합니다.</p></div><div class="docs"><div class="dc"><img src="https://images.unsplash.com/photo-1758691463582-11aea602cd4a?w=500&h=600&q=80&auto=format&fit=crop" alt="김도윤 대표원장" loading="lazy"><b>김도윤 대표원장</b><span>보존과 · 충치 · 신경 치료</span></div><div class="dc"><img src="https://images.unsplash.com/photo-1758600587839-56ba05596c69?w=500&h=600&q=80&auto=format&fit=crop" alt="이서연 원장" loading="lazy"><b>이서연 원장</b><span>교정과 · 투명 교정</span></div><div class="dc"><img src="https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=500&h=600&q=80&auto=format&fit=crop" alt="박하은 원장" loading="lazy"><b>박하은 원장</b><span>구강외과 · 임플란트</span></div></div></div></section>
 <section id="video"><div class="w"><div class="st"><small>VIDEO</small><h2>병원 내부 · 진료 안내 영상</h2><p>오시기 전에 병원 모습을 미리 보세요.</p></div>
 <div class="vid"><div class="vf"><img src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?w=1200&h=675&q=80&auto=format&fit=crop" alt=""><span>밝고 편안한 대기실</span></div><div class="vf"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&h=675&q=80&auto=format&fit=crop" alt=""><span>개별 진료실</span></div><div class="vf"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200&h=675&q=80&auto=format&fit=crop" alt=""><span>촬영 사진으로 상태 설명</span></div><div class="vf"><img src="https://images.unsplash.com/photo-1771442873035-474765b40ac6?w=1200&h=675&q=80&auto=format&fit=crop" alt=""><span>임플란트 상담</span></div><div class="vf"><img src="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?w=1200&h=675&q=80&auto=format&fit=crop" alt=""><span>건강한 미소를 위해</span></div><button class="vcov" type="button" aria-label="영상 재생"><i></i><b>영상 보기 (18초)</b></button><div class="vbar"></div></div></div></section>
 <section class="alt" id="reserve"><div class="w"><div class="st"><small>RESERVATION</small><h2>진료 시간 · 예약</h2><p>예약하시면 기다리지 않고 진료받으실 수 있습니다.</p></div>
@@ -134,7 +149,7 @@ footer{background:#0a1f3d;color:#9db3d3;padding:40px 0 110px;font-size:14px;line
 <footer><div class="w"><b>맑은미소치과</b> (견본)<br>대표원장 김도윤 · 사업자등록번호 000-00-00000 · ○○시 ○○구 ○○로 123, 4층 · 000-0000-0000<br>
 이 홈페이지는 무비프로가 만든 견본이며, 병원 이름·의료진·연락처·사진은 모두 예시입니다. 실제 병원 홈페이지는 의료광고 심의 기준에 맞춰 내용을 정리해 드립니다.<br>
 <a href="/homepage/" style="color:#fff;text-decoration:underline">무비프로 홈페이지 제작 보러 가기 ›</a></div></footer>
-<div class="fx"><a class="k" href="#reserve">카톡<br>상담</a><a class="r" href="#reserve">진료<br>예약</a><a class="t" href="tel:000-0000-0000">전화</a></div>
+<div class="rb"><a href="#reserve"><i>💬</i>카톡 상담</a><a href="#reserve"><i>📅</i>진료 예약</a><a href="tel:000-0000-0000"><i>☎</i>전화</a><a href="#video"><i>▶</i>안내 영상</a><a href="#location"><i>📍</i>오시는 길</a><a class="top" href="#"><i>↑</i>TOP</a></div>
 <div class="mb"><a class="k" href="#reserve">카톡 상담</a><a href="tel:000-0000-0000">전화</a><a class="r" href="#reserve">진료 예약</a></div>
 <script>
 const S=[...document.querySelectorAll('.sl')],D=[...document.querySelectorAll('.dots button')];let c=0,tm;
