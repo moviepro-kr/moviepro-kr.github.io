@@ -52,7 +52,7 @@ section{padding:100px 0}.iv2{background:var(--iv2)}.dk{background:var(--dk);colo
 .it .tx{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
 .nm{margin:0 0 6px;font-family:"Noto Serif KR",serif;font-weight:600;font-size:18px}
 .pr{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pr s{color:#9a9184;font-size:14.5px}
-.pr b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:34px;color:var(--r);line-height:1}.pr small{font-size:15px;color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-weight:500}
+.pr b{font-family:"Noto Serif KR",serif;font-weight:700;font-size:28px;color:var(--r);line-height:1.1;letter-spacing:-.02em}.pr small{font-size:15px;color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-weight:500}
 .ex{font-size:12px;color:var(--mut);margin-top:6px}
 .ask{margin-top:14px;display:block;text-align:center;border:1px solid var(--dk);color:var(--dk);padding:10px;font-weight:700;font-size:15px}.ask:hover{background:var(--dk);color:#fff}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0;display:none}
@@ -69,7 +69,7 @@ footer{background:#1a1815;color:#9d9486;font-size:14px;text-align:center;padding
 @media(max-width:1100px){nav a{padding:10px 9px;font-size:15.5px}.hk .m{display:none}}
 @media(max-width:960px){nav,.hk .m{display:none}.hd{height:72px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.vg{grid-template-columns:1fr}.wk{grid-template-columns:1fr}.wk .ph{min-height:260px}section{padding:64px 0}.intro{padding:64px 0 44px}
  .perk{grid-template-columns:repeat(2,minmax(0,1fr))}.perk div{padding:16px 14px;gap:10px}.perk b{font-size:15px}.perk small{font-size:13px}
- .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.it .tx{padding:12px 12px 14px}.nm{font-size:16px}.pr b{font-size:28px}.pc{font-size:13px;left:8px;top:8px}.lb{font-size:12px;right:8px;top:8px}
+ .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.it .tx{padding:12px 12px 14px}.nm{font-size:16px}.pr b{font-size:23px}.pc{font-size:13px;left:8px;top:8px}.lb{font-size:12px;right:8px;top:8px}
  .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1f1c18}.bar a{color:#fff;text-align:center;padding:17px 8px;font-weight:700}.bar a:first-child{background:var(--dk)}
  .card .tx{padding:16px 14px 20px}.card h3{font-size:19px}.hk .c{padding:10px 14px;font-size:14px}}
 @media(min-width:961px){.ds{display:none}}
@@ -94,7 +94,7 @@ const CORNER=[["fruit","FRUITS & VEGETABLES","과일·채소","제철 과일과 
 const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const won=n=>(Number(n)||0).toLocaleString("ko-KR");
 const tel=p=>"tel:"+String(p||"").replace(/[^0-9+]/g,"");
-const map=(st,k)=>(k?"https://map.kakao.com/?q=":"https://map.naver.com/p/search/")+encodeURIComponent((st.address||"")+" "+(st.name||""));
+const map=(st,k)=>(k?"https://map.kakao.com/?q=":"https://map.naver.com/p/search/")+encodeURIComponent(st.address||"");
 function render(d,isPrev){
  const S=d.stores&&d.stores.length?d.stores:[{name:"",address:"",phone:"",hours:""}],M=S[0],smp=!!d.sample;
  const hoursTxt=h=>h?e(h):(smp?"영업시간은 매장에 확인 후 넣어요":"매장에 문의해 주세요");
@@ -126,7 +126,7 @@ function render(d,isPrev){
  S.forEach(st=>{if(S.length>1)h+=`<p class="sn">${e(st.name)}</p>`;
   h+=`<div class="vg"><div><span class="en">ADDRESS</span><b>${e(st.address)||"주소 확인 중"}</b><small>네이버 지도·카카오맵으로 길찾기</small></div><div><span class="en">CALL</span><b>${st.phone?`<a href="${tel(st.phone)}">${e(st.phone)}</a>`:"전화 확인 중"}</b><small>궁금한 점은 전화로 물어보세요</small></div><div><span class="en">HOURS</span><b>${st.hours?e(st.hours):"영업시간"}</b><small>${st.hours?(e(st.holiday)||"쉬는 날은 매장에 확인해 주세요"):hoursTxt("")}</small></div></div>
   <div class="bb"><a class="g" href="${map(st)}" target="_blank" rel="noopener">네이버 지도로 길찾기</a><a class="o" href="${map(st,1)}" target="_blank" rel="noopener">카카오맵으로 보기</a></div>`});
- h+=`</div></section><footer><b>${e(d.name)}</b>${S.map(st=>[st.name,st.address,st.phone].filter(Boolean).map(e).join(" · ")).join("<br>")}<br>${smp?"영업 제안용 견본 · 사진: Unsplash(참고용) · 제작 무비프로":"홈페이지 제작 무비프로"} · <a href="admin/">관리자</a></footer>
+ h+=`</div></section><footer><b>${e(d.name)}</b>${S.map(st=>[st.name,st.address,st.phone].filter(Boolean).map(e).join(" · ")).join("<br>")}<br>${smp?"영업 제안용 견본 · 사진: Unsplash(참고용) · 제작 무비프로":"홈페이지 제작 무비프로"} · <a href="admin/" rel="nofollow">관리자</a></footer>
  <div class="bar">${M.phone?`<a href="${tel(M.phone)}">전화하기</a>`:`<a href="#visit">문의하기</a>`}<a href="${map(M)}" target="_blank" rel="noopener">길찾기</a></div>`;
  document.getElementById("app").innerHTML=h;document.title=d.name+(smp?" | 영업 제안용 견본 홈페이지":" | 홈페이지");
  // 슬라이드
