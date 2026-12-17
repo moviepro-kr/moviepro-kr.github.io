@@ -1,0 +1,144 @@
+{
+ "name": "안산 다온마트",
+ "en": "DAON MARKET · ANSAN",
+ "motto": "Fresh Every Day",
+ "sample": true,
+ "sampleNote": "영업 제안용 견본입니다. 사진·상품·가격은 예시이며, 사장님께 확인한 내용으로 바꿔 넣습니다.",
+ "stores": [
+  {
+   "name": "신길동 매장",
+   "address": "경기 안산시 단원구 새뿔길 22-7",
+   "phone": "031-492-9962",
+   "hours": "",
+   "holiday": ""
+  }
+ ],
+ "hero": [
+  {
+   "img": "https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?w=2000&q=80&auto=format&fit=crop",
+   "title": "오늘 저녁 장보기,\n다온마트에서 가볍게",
+   "text": "이웃 가까이, 신선한 먹거리를 한곳에"
+  },
+  {
+   "img": "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=2000&q=80&auto=format&fit=crop",
+   "title": "제철 과일과 채소를\n보기 좋게 담았습니다",
+   "text": "이번 주 할인 상품을 휴대폰으로 먼저 확인하세요"
+  },
+  {
+   "img": "https://images.unsplash.com/photo-1609780447631-05b93e5a88ea?w=2000&q=80&auto=format&fit=crop",
+   "title": "가까운 동네 마트,\n늘 그 자리에서",
+   "text": "주소와 길찾기를 한 번에 확인하세요"
+  }
+ ],
+ "event": {
+  "title": "이번 주 할인 행사",
+  "period": "행사 기간은 매장에 확인 후 넣어요",
+  "text": "매주 바뀌는 행사 상품을 이 자리에 올려 드립니다. 종이 전단을 놓쳐도 휴대폰으로 확인하고 오시면 돼요.",
+  "img": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400&q=80&auto=format&fit=crop"
+ },
+ "delivery": {
+  "on": false,
+  "title": "배달·전화 주문 안내",
+  "lines": [
+   "배달 여부와 조건은 사장님께 확인 후 넣습니다"
+  ]
+ },
+ "items": [
+  {
+   "cat": "fruit",
+   "img": "https://images.unsplash.com/photo-1587393855524-087f83d95bc9?w=500&q=80&auto=format&fit=crop",
+   "name": "설향 딸기 500g",
+   "label": "주말",
+   "was": 8900,
+   "price": 5980
+  },
+  {
+   "cat": "fruit",
+   "img": "https://images.unsplash.com/photo-1630563451961-ac2ff27616ab?w=500&q=80&auto=format&fit=crop",
+   "name": "부사 사과 6입",
+   "label": "인기",
+   "was": 16800,
+   "price": 12800
+  },
+  {
+   "cat": "fruit",
+   "img": "https://images.unsplash.com/photo-1770678817191-c3f8d0c52496?w=500&q=80&auto=format&fit=crop",
+   "name": "제주 감귤 3kg",
+   "label": "제철",
+   "was": 19900,
+   "price": 13900
+  },
+  {
+   "cat": "fruit",
+   "img": "https://images.unsplash.com/photo-1579113800032-c38bd7635818?w=500&q=80&auto=format&fit=crop",
+   "name": "모둠 채소 꾸러미",
+   "label": "",
+   "was": 12900,
+   "price": 8900
+  },
+  {
+   "cat": "meat",
+   "img": "https://images.unsplash.com/photo-1772285466464-8ccda2c3be92?w=500&q=80&auto=format&fit=crop",
+   "name": "한우 등심 100g",
+   "label": "주말",
+   "was": 11400,
+   "price": 7980
+  },
+  {
+   "cat": "meat",
+   "img": "https://images.unsplash.com/photo-1623047437095-27418540c288?w=500&q=80&auto=format&fit=crop",
+   "name": "국내산 삼겹살 100g",
+   "label": "인기",
+   "was": 2990,
+   "price": 1990
+  },
+  {
+   "cat": "meat",
+   "img": "https://images.unsplash.com/photo-1772979919151-51fe768076c3?w=500&q=80&auto=format&fit=crop",
+   "name": "고등어 2손",
+   "label": "",
+   "was": 9800,
+   "price": 6900
+  },
+  {
+   "cat": "meat",
+   "img": "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=500&q=80&auto=format&fit=crop",
+   "name": "모둠 해산물 1kg",
+   "label": "",
+   "was": 29900,
+   "price": 21900
+  },
+  {
+   "cat": "dairy",
+   "img": "https://images.unsplash.com/photo-1498654077810-12c21d4d6dc3?w=500&q=80&auto=format&fit=crop",
+   "name": "특란 30구",
+   "label": "1인 1판",
+   "was": 9980,
+   "price": 6980
+  },
+  {
+   "cat": "dairy",
+   "img": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&q=80&auto=format&fit=crop",
+   "name": "우유 2.3L",
+   "label": "",
+   "was": 6480,
+   "price": 4980
+  },
+  {
+   "cat": "bread",
+   "img": "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=500&q=80&auto=format&fit=crop",
+   "name": "우유 식빵",
+   "label": "",
+   "was": 4500,
+   "price": 2900
+  },
+  {
+   "cat": "bread",
+   "img": "https://images.unsplash.com/photo-1686820740687-426a7b9b2043?w=500&q=80&auto=format&fit=crop",
+   "name": "햅쌀 10kg",
+   "label": "",
+   "was": 36900,
+   "price": 29900
+  }
+ ]
+}
