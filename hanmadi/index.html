@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나를 한마디로 테스트 | 너는 어떤 사람이야? 한마디로 답해 드려요 | 무비프로</title>
+<meta name="description" content="13가지 질문에 답하면 '나는 이런 사람이다'를 한마디로 알려 드립니다. 64가지 한마디 가운데 내 것을 찾고, 자기소개 문장과 결과 카드 그림까지 바로 받아 보세요. 무료.">
+<link rel="canonical" href="https://moviepro-kr.github.io/hanmadi/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#14110f">
+<meta property="og:type" content="website"><meta property="og:site_name" content="무비프로">
+<meta property="og:title" content="너는 어떤 사람이야? 나를 한마디로 테스트">
+<meta property="og:description" content="13가지 질문으로 찾는 나만의 한마디. 자기소개 문장과 결과 카드까지 무료로 받아 보세요.">
+<meta property="og:url" content="https://moviepro-kr.github.io/hanmadi/">
+<meta property="og:image" content="https://moviepro-kr.github.io/img/og-hanmadi.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://moviepro-kr.github.io/img/og-hanmadi.jpg"><meta property="og:locale" content="ko_KR">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Playfair+Display:ital,wght@1,600&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"나를 한마디로 테스트","url":"https://moviepro-kr.github.io/hanmadi/","applicationCategory":"EntertainmentApplication","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"무비프로","url":"https://moviepro-kr.github.io/"},"description":"13가지 질문에 답하면 나는 어떤 사람인지 한마디로 알려 주는 무료 테스트. 64가지 한마디, 자기소개 문장, 결과 카드 그림 제공."}</script>
+<style>
+:root{--ink:#1d1916;--mut:#6f655c;--bg:#faf7f2;--card:#fff;--rule:#ece4d8;--gold:#b8893b;--dk:#14110f;--c1:#e86a3a;--c2:#f3b45b}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.7;word-break:keep-all;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.serif{font-family:"Gowun Batang",serif}
+.en{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;letter-spacing:.02em}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.top{background:var(--dk);color:#f3ece2;font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:46px}
+.top a{text-decoration:none;color:#f3ece2;font-weight:700}
+.top span{opacity:.7}
+
+/* 첫 화면 */
+.hero{position:relative;background:radial-gradient(1200px 600px at 80% -10%,#3a2a1c 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#2b2240 0,transparent 60%),var(--dk);color:#fff;overflow:hidden}
+.hero .wrap{padding-top:56px;padding-bottom:64px;position:relative;z-index:1}
+.hero .en{color:var(--c2);font-size:20px}
+.hero h1{font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(36px,8vw,62px);line-height:1.25;margin:10px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ffcf86,#ff8a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(17px,3.6vw,20px);color:#e6ddd2;margin:0 0 26px;max-width:560px}
+.ex{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px}
+.ex span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:7px 15px;font-size:15px;color:#f6efe6}
+.namebox{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.namebox input{flex:1 1 220px;font-size:18px;padding:15px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;outline:none}
+.namebox input::placeholder{color:#bfb4a8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:17px 30px;font-size:19px;font-weight:800;background:linear-gradient(90deg,#ff8a4c,#ff5f3a);color:#fff;box-shadow:0 10px 26px rgba(255,95,58,.35);text-decoration:none}
+.btn.big{width:100%;font-size:21px;padding:20px}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--rule);box-shadow:none}
+.btn.dark{background:var(--dk);box-shadow:none}
+.meta{font-size:15px;color:#bfb4a8;margin-top:14px}
+.orb{position:absolute;right:-120px;top:40px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,207,134,.25);z-index:0}
+.orb:after{content:"";position:absolute;inset:40px;border-radius:50%;border:1px solid rgba(255,207,134,.15)}
+
+.why{padding:50px 0 60px}
+.why h2{font-family:"Gowun Batang",serif;font-size:clamp(26px,5vw,34px);margin:0 0 8px;line-height:1.35}
+.why .sub{color:var(--mut);margin:0 0 24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps div{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:20px}
+.steps b{display:block;font-size:30px;color:var(--gold);font-family:"Playfair Display",serif;font-style:italic;line-height:1}
+.steps strong{display:block;margin:10px 0 4px;font-size:18px}
+.steps p{margin:0;color:var(--mut);font-size:15.5px;line-height:1.6}
+@media(max-width:640px){.steps{grid-template-columns:1fr}}
+
+/* 질문 */
+#quiz{display:none;min-height:100vh;background:var(--bg)}
+.qtop{position:sticky;top:0;background:rgba(250,247,242,.95);backdrop-filter:blur(6px);z-index:5;border-bottom:1px solid var(--rule)}
+.qtop .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.qtop .back{border:0;background:none;font-size:16px;color:var(--mut);padding:8px 4px}
+.bar{flex:1;height:8px;border-radius:9px;background:#ebe2d5;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb36b,#ff5f3a);transition:width .3s}
+.qnum{font-weight:800;font-size:16px;color:var(--mut);min-width:52px;text-align:right}
+.qbody{padding-top:44px;padding-bottom:60px}
+.qbody .en{color:var(--gold);font-size:18px}
+.qbody h2{font-family:"Gowun Batang",serif;font-size:clamp(26px,6vw,36px);line-height:1.4;margin:8px 0 30px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);border-radius:18px;padding:22px 24px;margin:0 0 14px;font-size:19px;font-weight:500;color:var(--ink);transition:.15s;line-height:1.5}
+.opt:hover{border-color:#ffb36b;background:#fffaf3}
+.opt.on{border-color:#ff5f3a;background:#fff3ec}
+.opt small{display:block;color:var(--mut);font-size:15px;font-weight:400;margin-top:2px}
+
+/* 결과 */
+#result{display:none;padding-bottom:40px}
+.rhead{color:#fff;padding:46px 0 54px;position:relative;overflow:hidden}
+.rhead .who{font-size:17px;opacity:.85;margin:0 0 10px}
+.rhead .line{font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(30px,7.4vw,52px);line-height:1.38;margin:0}
+.rhead .line span{display:block}
+.rhead .line .mod{font-size:.62em;font-weight:400;opacity:.92;margin-bottom:6px}
+.rhead .tag{margin:20px 0 0;font-size:17px;opacity:.9}
+.rhead .badge{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 14px;font-size:14px;margin-bottom:18px}
+.rbody{margin-top:-26px;position:relative;z-index:2}
+.box{background:#fff;border:1px solid var(--rule);border-radius:22px;padding:26px 24px;margin-bottom:16px;box-shadow:0 6px 22px rgba(60,40,20,.06)}
+.box h3{margin:0 0 12px;font-size:20px;display:flex;align-items:center;gap:10px}
+.box h3 .en{color:var(--gold);font-size:16px;font-weight:600}
+.box p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#fff3ea;color:#a8461f;border-radius:999px;padding:7px 15px;font-weight:700;font-size:16px}
+.intro{background:#faf6ef;border-radius:14px;padding:16px 18px;margin:0 0 10px;font-size:17.5px;line-height:1.75}
+.intro b{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.copy{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:7px 14px;font-size:15px;font-weight:700;color:var(--ink);margin-top:8px}
+.cardimg{width:100%;max-width:420px;margin:0 auto 16px;display:block;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts .btn{font-size:17px;padding:16px 10px}
+@media(max-width:420px){.acts{grid-template-columns:1fr}}
+.more a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;padding:15px 0;border-top:1px solid var(--rule);font-weight:700}
+.more a:first-of-type{border-top:0}
+.more a small{display:block;font-weight:400;color:var(--mut);font-size:15px}
+.more a i{font-style:normal;color:var(--gold);font-size:22px}
+.friend{background:#fff7ef;border:1.5px dashed #f0b58a;border-radius:18px;padding:18px 20px;margin:0 0 16px;font-size:17px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 22px;border-radius:999px;font-size:16px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+#saveview{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:40;padding:20px;color:#fff;text-align:center}
+#saveview img{max-height:72vh;max-width:100%;border-radius:12px}
+#saveview p{margin:14px 0}
+footer{background:var(--dk);color:#bfb4a8;font-size:14px;padding:28px 0;text-align:center}
+footer a{color:#f3ece2}
+</style></head>
+<body>
+<div class="top"><div class="wrap"><a href="../">무비프로</a><span>나를 한마디로 테스트</span></div></div>
+
+<section id="intro">
+  <div class="hero"><div class="orb"></div><div class="wrap">
+    <div class="en">Who are you, in one word?</div>
+    <h1>너는 어떤 사람이야?<br><em>한마디로</em> 답해 보세요</h1>
+    <p class="lead">누가 물어도 바로 말할 수 있는 <b>나만의 한마디</b>. 13가지 질문에 답하면 64가지 한마디 가운데 꼭 맞는 하나를 찾아 드려요.</p>
+    <div class="ex"><span>“한 번 한 약속은 끝까지 지키는 등대”</span><span>“어제보다 오늘 더 자라는 불꽃”</span><span>“곁에 있는 사람을 먼저 챙기는 달”</span></div>
+    <div class="namebox"><input id="nm" maxlength="10" placeholder="이름이나 별명 (카드에 들어가요, 안 써도 돼요)"></div>
+    <button class="btn big" id="go">나의 한마디 찾기 →</button>
+    <div class="meta">약 2분 · 무료 · 결과 카드 그림과 자기소개 문장까지</div>
+  </div></div>
+  <div class="why"><div class="wrap">
+    <h2>자기소개가 어려울 때,<br>한마디면 충분해요</h2>
+    <p class="sub">모임, 면접, 소개팅, 새 직장 첫날. “어떤 사람이세요?”라는 말에 바로 답할 수 있게 만들어 드려요.</p>
+    <div class="steps">
+      <div><b>01</b><strong>13가지 질문</strong><p>정답 없는 질문에 마음 가는 대로 고르세요.</p></div>
+      <div><b>02</b><strong>나만의 한마디</strong><p>성향 16가지와 가장 아끼는 가치 4가지를 합쳐 64가지 한마디 중 하나.</p></div>
+      <div><b>03</b><strong>카드로 자랑하기</strong><p>결과 카드 그림을 저장해 카톡·인스타에 바로 올려 보세요.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section id="quiz">
+  <div class="qtop"><div class="wrap"><button class="back" id="back">← 이전</button><div class="bar"><i id="barI"></i></div><div class="qnum" id="qnum">1 / 13</div></div></div>
+  <div class="wrap qbody"><div class="en" id="qen">Question 01</div><h2 id="qt"></h2><div id="qo"></div></div>
+</section>
+
+<section id="result">
+  <div class="rhead" id="rhead"><div class="wrap">
+    <div class="badge" id="rbadge">나를 한마디로</div>
+    <p class="who" id="rwho"></p>
+    <h1 class="line" id="rline"></h1>
+    <p class="tag" id="rtag"></p>
+  </div></div>
+  <div class="wrap rbody">
+    <div class="friend" id="friend" style="display:none"></div>
+    <div class="box"><h3><span class="en">About</span>이런 사람이에요</h3><p id="rdesc"></p></div>
+    <div class="box"><h3><span class="en">Strength</span>나의 강점 3가지</h3><div class="chips" id="rstr"></div></div>
+    <div class="box"><h3><span class="en">Introduce</span>이렇게 소개해 보세요</h3>
+      <div class="intro"><b>한마디로 말할 때</b><span id="i1"></span></div>
+      <div class="intro"><b>조금 길게 말할 때</b><span id="i2"></span></div>
+      <button class="copy" id="cpIntro">자기소개 문장 복사</button>
+    </div>
+    <div class="box"><h3><span class="en">Fit</span>잘 어울리는 일</h3><p id="rjob"></p></div>
+    <div class="box"><h3><span class="en">Tip</span>이것만 조심하면 더 빛나요</h3><p id="rcare"></p></div>
+    <div class="box"><h3><span class="en">Card</span>결과 카드</h3>
+      <img class="cardimg" id="cardImg" alt="나를 한마디로 결과 카드">
+      <div class="acts"><button class="btn" id="save">카드 그림 저장</button><button class="btn line" id="share">친구에게 보내기</button></div>
+    </div>
+    <div class="box more"><h3><span class="en">More</span>더 알아보기</h3>
+      <a href="../tests-reports/"><span>연애·돈 습관·직장 성향 테스트<small>20문항 무료 테스트와 맞춤 결과지</small></span><i>→</i></a>
+      <a href="../memory-video/"><span>부모님 인생 노래 영상<small>칠순·팔순, 사진으로 만드는 세상에 하나뿐인 노래</small></span><i>→</i></a>
+      <a href="../"><span>무비프로 첫 화면<small>영상 제작·홈페이지 제작·해외 직구 대행</small></span><i>→</i></a>
+    </div>
+    <button class="btn big dark" id="again">처음부터 다시 하기</button>
+  </div>
+</section>
+
+<div id="saveview"><img id="svImg" alt="결과 카드"><p>그림을 손가락으로 꾹 누르면 저장할 수 있어요.</p><a class="btn" id="svDl" download="나를한마디로.png">파일로 내려받기</a><p><button class="btn line" id="svClose">닫기</button></p></div>
+<div class="toast" id="toast"></div>
+<footer><a href="../">무비프로</a> · 결과는 답을 바탕으로 한 성향 안내입니다.</footer>
+
+<script>
+// 축: E 밖(o)/안(i) · A 바로(q)/천천히(s) · H 마음(h)/머리(t) · C 새것(n)/지킴(k)
+const Q=[
+ ["쉬는 날, 기운이 나는 쪽은?","E",["사람들 만나 이야기하기","o"],["혼자 편하게 쉬기","i"]],
+ ["새 일을 맡으면?","A",["일단 시작하고, 하면서 고친다","q"],["충분히 알아보고 시작한다","s"]],
+ ["친구가 고민을 털어놓으면?","H",["먼저 마음을 알아주고 들어 준다","h"],["해결 방법을 같이 찾아 준다","t"]],
+ ["여행을 간다면?","C",["안 가 본 새로운 곳","n"],["좋았던 곳을 다시","k"]],
+ ["처음 보는 사람들 모임에서 나는?","E",["먼저 말을 거는 편","o"],["누가 말 걸어 주면 잘 받는 편","i"]],
+ ["물건을 살 때 나는?","A",["마음에 들면 바로 산다","q"],["여러 곳을 비교하고 산다","s"]],
+ ["결정을 내릴 때 더 믿는 것은?","H",["마음이 끌리는 쪽","h"],["따져 보고 맞는 쪽","t"]],
+ ["일하는 방식은?","C",["새로운 방법을 시도해 본다","n"],["해 왔던 방법을 꾸준히 지킨다","k"]],
+ ["좋은 일이 생기면?","E",["여러 사람에게 바로 알린다","o"],["가까운 한두 사람에게만 조용히","i"]],
+ ["갑자기 계획이 바뀌면?","A",["바로 새 방법을 찾아 움직인다","q"],["잠깐 멈추고 다시 생각해 본다","s"]],
+ ["더 듣고 싶은 칭찬은?","H",["“너랑 있으면 마음이 편해”","h"],["“역시 너는 일 처리가 확실해”","t"]],
+ ["나에게 더 가까운 말은?","C",["“해 보지 않으면 모른다”","n"],["“오래 함께한 것이 제일 좋다”","k"]],
+ ["살면서 가장 지키고 싶은 것은?","V",["사랑하는 사람들","0"],["내 뜻대로 사는 자유","1"],["어제보다 나아지는 나","2"],["한 번 한 약속","3"]]
+];
+const V=[
+ {mod:"곁에 있는 사람을 먼저 챙기는",s:"무엇보다 곁에 있는 사람을 소중히 여깁니다."},
+ {mod:"자기 길을 스스로 정하는",s:"무엇보다 내 길을 스스로 정하는 것을 소중히 여깁니다."},
+ {mod:"어제보다 오늘 더 자라는",s:"어제보다 나은 오늘을 만들려고 늘 배웁니다."},
+ {mod:"한 번 한 약속은 끝까지 지키는",s:"한 번 한 약속은 끝까지 지키려고 합니다."}
+];
+const T={
+ oqhn:{n:"불꽃",c:["#ff7a3d","#c2185b"],tag:"가는 곳마다 분위기에 불을 붙이는 사람",d:"사람을 좋아하고, 마음이 움직이면 바로 행동합니다. 새로운 일을 먼저 시작해 다른 사람까지 신나게 만드는 힘이 있습니다.",st:["분위기를 살리는 힘","빠른 실행력","사람을 끌어당기는 따뜻함"],cr:"시작한 일이 많아 마무리가 늦어질 수 있어요. 하나씩 끝내는 습관을 들이면 훨씬 크게 빛납니다.",j:"행사·이벤트 진행, 영업과 홍보, 강의처럼 사람 앞에 서서 기운을 나눠 주는 일"},
+ oqhk:{n:"모닥불",c:["#e8833a","#8a3b12"],tag:"사람들을 불러 모아 따뜻하게 챙기는 사람",d:"모임이 생기면 먼저 사람을 모으고, 누구 하나 빠지지 않게 챙깁니다. 정 있는 관계를 오래오래 이어 갑니다.",st:["사람 챙기기","추진력","끈끈한 의리"],cr:"남을 챙기느라 내 몸과 마음을 뒤로 미루기 쉬워요. 나를 챙기는 시간도 꼭 일정에 넣어 주세요.",j:"가게·모임 운영, 손님을 맞는 서비스, 단체를 돌보는 총무 같은 일"},
+ oqtn:{n:"번개",c:["#5b6cff","#1b1f5e"],tag:"빠르게 판단해 새 길을 여는 사람",d:"상황을 빨리 읽고 바로 결정합니다. 새로운 기회가 보이면 남보다 먼저 움직여 길을 엽니다.",st:["판단 속도","도전 정신","문제 해결력"],cr:"너무 빨라 주변이 따라오기 힘들 때가 있어요. 왜 그렇게 정했는지 한 번만 설명해 주면 팀이 더 강해집니다.",j:"창업과 새 사업, 기획, 영업 관리처럼 빠른 결정이 필요한 일"},
+ oqtk:{n:"선장",c:["#1f5f8b","#0b2238"],tag:"모두를 한 방향으로 이끄는 사람",d:"목표를 정하면 사람들을 모아 질서 있게 이끕니다. 책임감이 강해 맡은 일은 끝까지 해냅니다.",st:["리더십","책임감","정리하는 힘"],cr:"내 방식이 맞다고 밀어붙이기 쉬워요. 다른 의견을 한 번 더 들어 보면 배가 더 멀리 갑니다.",j:"관리자, 운영 책임자, 단체 대표처럼 사람과 일을 이끄는 자리"},
+ oshn:{n:"무지개",c:["#ff7eb3","#7a5cff"],tag:"서로 다른 사람들을 이어 주는 사람",d:"사람마다 다른 색을 알아보고 존중합니다. 천천히 마음을 열지만, 한 번 연결되면 여러 사람을 자연스럽게 어울리게 만듭니다.",st:["깊은 공감","풍부한 감성","사람을 잇는 힘"],cr:"모두를 맞춰 주다가 내 생각을 말하지 못할 때가 있어요. 내 색도 분명히 보여 주세요.",j:"디자인·영상 같은 콘텐츠, 교육, 사람을 돕는 복지 분야의 일"},
+ oshk:{n:"햇살",c:["#f5b13d","#d9622b"],tag:"늘 곁에서 따뜻하게 비춰 주는 사람",d:"큰 소리 내지 않아도 곁에 있는 것만으로 주변이 편해집니다. 오래 함께한 사람들을 한결같이 챙깁니다.",st:["한결같은 다정함","배려","믿음을 주는 태도"],cr:"싫은 말을 못 해 혼자 참을 때가 있어요. 부드럽게 거절하는 것도 다정함입니다.",j:"돌봄과 간호, 손님 응대, 아이들을 가르치는 일"},
+ ostn:{n:"다리",c:["#2aa198","#134e4a"],tag:"사람과 생각을 이어 길을 만드는 사람",d:"여러 사람의 말을 듣고 차분히 정리해 새로운 방법을 찾아냅니다. 서로 다른 생각 사이에 다리를 놓습니다.",st:["정리하는 힘","소통 능력","새로운 아이디어"],cr:"생각이 길어져 결정이 늦어질 수 있어요. 기한을 정해 두면 좋은 생각이 바로 결과가 됩니다.",j:"기획과 컨설팅, 중개, 협상처럼 사람과 생각을 연결하는 일"},
+ ostk:{n:"등대",c:["#34507a","#0e1622"],tag:"흔들릴 때 방향을 알려 주는 사람",d:"차분하고 믿음직해서 사람들이 길을 물으러 옵니다. 서두르지 않고 맞는 방향을 가리킵니다.",st:["믿음직함","바른 판단","꾸준함"],cr:"변화를 늦게 받아들일 수 있어요. 새로운 것도 한 번쯤 직접 겪어 보면 더 밝게 비춥니다.",j:"상담과 자문, 관리·행정, 교육처럼 방향을 잡아 주는 일"},
+ iqhn:{n:"바람",c:["#4fc3f7","#2b5876"],tag:"마음 가는 곳으로 자유롭게 떠나는 사람",d:"혼자만의 시간을 좋아하지만, 마음이 움직이면 망설이지 않고 떠납니다. 새로운 경험에서 힘을 얻습니다.",st:["자유로운 생각","망설임 없는 행동","섬세한 감성"],cr:"쉽게 싫증이 날 수 있어요. 좋아하는 일 하나는 오래 붙잡아 보세요.",j:"사진·영상·여행, 자유롭게 일하는 프리랜서, 예술 분야의 일"},
+ iqhk:{n:"우산",c:["#5c7cfa","#2e3a87"],tag:"필요할 때 조용히 펼쳐 주는 사람",d:"앞에 나서지는 않지만, 누군가 힘들 때 가장 먼저 달려갑니다. 말보다 행동으로 마음을 보여 줍니다.",st:["행동으로 보여 주는 배려","의리","든든함"],cr:"마음을 말로 하지 않아 오해를 받기도 해요. 고마움과 걱정을 한마디씩 말로 꺼내 보세요.",j:"의료·안전, 돌봄, 다른 사람을 받쳐 주는 지원 업무"},
+ iqtn:{n:"화살",c:["#ef476f","#3a0ca3"],tag:"목표를 향해 곧장 날아가는 사람",d:"목표가 정해지면 군더더기 없이 바로 갑니다. 혼자서도 빠르게 배우고 더 나은 방법을 찾아냅니다.",st:["집중력","실행력","효율"],cr:"결과만 보다가 사람 마음을 놓칠 수 있어요. 함께 가는 사람에게 고맙다는 말을 잊지 마세요.",j:"기술·개발, 자기 사업, 연구처럼 목표가 분명한 일"},
+ iqtk:{n:"시계",c:["#6d7b8d","#22303c"],tag:"정확하고 성실하게 제 몫을 해내는 사람",d:"할 일은 미루지 않고 정해진 대로 해냅니다. 말보다 결과로 믿음을 줍니다.",st:["성실함","정확함","책임감"],cr:"계획이 틀어지면 마음고생을 크게 할 수 있어요. 여유 칸 하나를 일정에 미리 넣어 두세요.",j:"회계·사무, 생산과 품질 관리, 정확함이 필요한 기술직"},
+ ishn:{n:"별",c:["#7b5cff","#1a1446"],tag:"조용히 큰 꿈을 품고 빛나는 사람",d:"혼자 생각하는 시간이 많고, 그 안에서 남들이 못 본 아름다움을 찾아냅니다. 상상력이 깊고 넓습니다.",st:["상상력","감수성","깊은 생각"],cr:"생각만 하고 시작을 미룰 수 있어요. 오늘 할 수 있는 아주 작은 한 걸음부터 시작해 보세요.",j:"글·그림·음악, 디자인, 새로운 것을 구상하는 기획"},
+ ishk:{n:"달",c:["#8e9cc9","#1f2547"],tag:"어두울 때 조용히 마음을 비춰 주는 사람",d:"말수는 적어도 다른 사람의 마음을 깊이 알아챕니다. 힘든 사람 곁에 조용히, 오래 있어 줍니다.",st:["깊은 공감","인내","한결같음"],cr:"서운한 마음을 쌓아 두기 쉬워요. 작은 서운함은 그날그날 털어놓으세요.",j:"상담, 돌봄, 마음을 다루는 글쓰기"},
+ istn:{n:"열쇠",c:["#d4a017","#3d2c00"],tag:"막힌 문제를 끝내 풀어내는 사람",d:"혼자 깊이 파고들어 남들이 포기한 문제의 답을 찾습니다. 새로운 원리를 알아내는 것을 즐깁니다.",st:["분석력","호기심","끈기"],cr:"설명이 짧아 주변이 못 따라올 때가 있어요. 쉬운 말로 한 번 더 풀어 주면 모두의 열쇠가 됩니다.",j:"연구·개발, 자료 분석, 고치고 만드는 기술"},
+ istk:{n:"뿌리",c:["#6b8e23","#2b3a12"],tag:"보이지 않는 곳에서 모두를 받쳐 주는 사람",d:"눈에 띄지 않아도 가장 중요한 바탕을 지킵니다. 쉽게 흔들리지 않고 오래 갑니다.",st:["꾸준함","신중함","흔들리지 않는 믿음"],cr:"내 공을 드러내지 않아 인정받지 못할 때가 있어요. 내가 한 일은 당당하게 알려도 됩니다.",j:"관리·행정, 재무, 오래 익힌 손기술이 필요한 일"}
+};
+const $=id=>document.getElementById(id);
+let cur=0,ans=[],name="";
+function show(id){["intro","quiz","result"].forEach(s=>$(s).style.display=s===id?"block":"none");scrollTo(0,0)}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+function renderQ(){
+  const q=Q[cur];$("qnum").textContent=(cur+1)+" / "+Q.length;$("barI").style.width=(cur/Q.length*100)+"%";
+  $("qen").textContent="Question "+String(cur+1).padStart(2,"0");$("qt").textContent=q[0];
+  const o=$("qo");o.innerHTML="";
+  q.slice(2).forEach(([t,v])=>{const b=document.createElement("button");b.className="opt"+(ans[cur]===v?" on":"");b.textContent=t;b.onclick=()=>{ans[cur]=v;b.classList.add("on");setTimeout(()=>{cur++;cur<Q.length?renderQ():finish()},180)};o.appendChild(b)});
+}
+function calc(){const s={E:{o:0,i:0},A:{q:0,s:0},H:{h:0,t:0},C:{n:0,k:0}};let v=0;
+  Q.forEach((q,i)=>{if(q[1]==="V")v=+ans[i];else s[q[1]][ans[i]]++});
+  const k=(s.E.o>s.E.i?"o":"i")+(s.A.q>s.A.s?"q":"s")+(s.H.h>s.H.t?"h":"t")+(s.C.n>s.C.k?"n":"k");return{k,v}}
+function finish(){const {k,v}=calc();const u=new URLSearchParams({r:k+v});if(name)u.set("n",name);history.replaceState(null,"","?"+u.toString());renderResult(k,v,false)}
+function josa(w,a,b){const c=w.charCodeAt(w.length-1);if(c<0xac00||c>0xd7a3)return w+a;return w+((c-0xac00)%28?a:b)}
+function renderResult(k,v,isFriend){
+  const t=T[k],val=V[v];
+  $("rhead").style.background=`radial-gradient(700px 400px at 90% 0,rgba(255,255,255,.18),transparent 60%),linear-gradient(135deg,${t.c[0]},${t.c[1]})`;
+  $("rwho").textContent=(name?josa(name+"님","은","는"):"나는")+" 한마디로,";
+  $("rline").innerHTML="";const m=document.createElement("span");m.className="mod";m.textContent=val.mod;const n=document.createElement("span");n.textContent=t.n+" 같은 사람";$("rline").append(m,n);
+  $("rtag").textContent="“"+t.tag+"”";
+  $("rdesc").textContent=t.d;
+  $("rstr").innerHTML="";t.st.forEach(s=>{const e=document.createElement("span");e.textContent=s;$("rstr").appendChild(e)});
+  const i1="저는 "+val.mod+" "+t.n+" 같은 사람입니다.";
+  const i2=i1+" "+t.d+" "+val.s;
+  $("i1").textContent=i1;$("i2").textContent=i2;$("cpIntro").onclick=()=>copy(i1+"\n"+i2,"자기소개 문장을 복사했어요");
+  $("rjob").textContent=t.j;$("rcare").textContent=t.cr;
+  const f=$("friend");
+  if(isFriend){f.style.display="block";f.innerHTML="";const p=document.createElement("div");p.textContent=(name?josa(name+"님","이","가"):"친구가")+" 보낸 한마디예요. 나는 어떤 사람일까요?";const b=document.createElement("button");b.className="btn";b.style.marginTop="12px";b.textContent="나도 해 보기 →";b.onclick=restart;f.append(p,b)}else f.style.display="none";
+  show("result");drawCard(t,val);
+}
+async function drawCard(t,val){
+  try{await Promise.all([document.fonts.load('700 80px "Gowun Batang"'),document.fonts.load('400 40px "Gowun Batang"'),document.fonts.load('700 30px "Noto Sans KR"'),document.fonts.load('italic 600 40px "Playfair Display"')])}catch(e){}
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,t.c[0]);gr.addColorStop(1,t.c[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
+  const rg=g.createRadialGradient(W*.85,H*.05,10,W*.85,H*.05,700);rg.addColorStop(0,"rgba(255,255,255,.28)");rg.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=rg;g.fillRect(0,0,W,H);
+  g.strokeStyle="rgba(255,255,255,.18)";g.lineWidth=2;[420,330].forEach(r=>{g.beginPath();g.arc(W-60,250,r,0,Math.PI*2);g.stroke()});
+  g.strokeStyle="rgba(255,255,255,.45)";g.lineWidth=3;g.strokeRect(40,40,W-80,H-80);
+  g.fillStyle="#fff";g.textBaseline="alphabetic";
+  g.font='italic 600 44px "Playfair Display",serif';g.globalAlpha=.85;g.fillText("Who am I, in one word?",100,180);g.globalAlpha=1;
+  g.font='700 40px "Noto Sans KR",sans-serif';g.fillText((name?josa(name+"님","은","는"):"나는")+" 한마디로,",100,280);
+  g.font='400 62px "Gowun Batang",serif';let y=wrap(g,val.mod,100,540,W-200,90);
+  g.font='700 120px "Gowun Batang",serif';y=wrap(g,t.n+" 같은 사람",100,y+165,W-200,150);
+  g.fillStyle="rgba(255,255,255,.9)";g.fillRect(100,y+60,120,5);
+  g.font='500 38px "Noto Sans KR",sans-serif';g.fillStyle="#fff";wrap(g,"“"+t.tag+"”",100,y+140,W-200,56);
+  let x=100;const cy=H-260;g.font='700 34px "Noto Sans KR",sans-serif';
+  t.st.forEach(s=>{const w=g.measureText(s).width+56;if(x+w>W-100)return;g.fillStyle="rgba(255,255,255,.18)";rr(g,x,cy,w,72,36);g.fill();g.fillStyle="#fff";g.fillText(s,x+28,cy+48);x+=w+16});
+  g.font='500 30px "Noto Sans KR",sans-serif';g.globalAlpha=.85;g.fillText("나도 해 보기 · moviepro-kr.github.io/hanmadi",100,H-110);g.globalAlpha=1;
+  const url=c.toDataURL("image/png");$("cardImg").src=url;window._card=c;
+}
+function wrap(g,s,x,y,mw,lh){const ws=s.split(" ");let line="";for(const w of ws){const tt=line?line+" "+w:w;if(g.measureText(tt).width>mw&&line){g.fillText(line,x,y);y+=lh;line=w}else line=tt}g.fillText(line,x,y);return y}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg)).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(msg)}catch(e){}a.remove()})}
+function shareUrl(){return location.origin+location.pathname+location.search}
+$("save").onclick=()=>{const c=window._card;if(!c)return;c.toBlob(async b=>{const file=new File([b],"나를한마디로.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
+  const u=c.toDataURL("image/png");$("svImg").src=u;$("svDl").href=u;$("saveview").style.display="flex"},"image/png")};
+$("svClose").onclick=()=>$("saveview").style.display="none";
+$("share").onclick=async()=>{const txt="나는 한마디로 "+$("i1").textContent.replace("저는 ","").replace(" 사람입니다."," 사람이래요! 너는 어떤 사람이야?");
+  if(navigator.share){try{await navigator.share({title:"나를 한마디로 테스트",text:txt,url:shareUrl()});return}catch(e){if(e.name==="AbortError")return}}
+  copy(txt+"\n"+shareUrl(),"링크를 복사했어요. 카톡에 붙여 넣어 보내세요")};
+function restart(){cur=0;ans=[];history.replaceState(null,"",location.pathname);show("intro")}
+$("again").onclick=restart;
+$("go").onclick=()=>{name=$("nm").value.trim().slice(0,10);cur=0;ans=[];show("quiz");renderQ()};
+$("back").onclick=()=>{if(cur>0){cur--;renderQ()}else show("intro")};
+(function(){const p=new URLSearchParams(location.search),r=p.get("r");if(r&&/^[oi][qs][ht][nk][0-3]$/.test(r)){name=(p.get("n")||"").slice(0,10);renderResult(r.slice(0,4),+r[4],true)}})();
+</script>
+</body></html>
